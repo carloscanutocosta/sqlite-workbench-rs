@@ -210,7 +210,7 @@ impl DatabaseManager {
 
         let mut stmt = self.conn.prepare(&query).map_err(|e| e.to_string())?;
         let col_count = stmt.column_count();
-        let col_names: Vec<String> = stmt.column_names().iter().map(|s| s.to_string()).collect();
+        let col_names: Vec<String> = stmt.column_names().map(|s| s.to_string()).collect();
 
         let rows: Vec<Vec<String>> = stmt
             .query_map(rusqlite::params_from_iter(params.iter()), |row| {
@@ -379,7 +379,7 @@ impl DatabaseManager {
     pub fn execute_query(&self, query: &str) -> Result<(Vec<String>, Vec<Vec<String>>), String> {
         let mut stmt = self.conn.prepare(query).map_err(|e| e.to_string())?;
         let col_count = stmt.column_count();
-        let col_names: Vec<String> = stmt.column_names().iter().map(|s| s.to_string()).collect();
+        let col_names: Vec<String> = stmt.column_names().map(|s| s.to_string()).collect();
         if col_names.is_empty() {
             drop(stmt);
             self.conn.execute(query, []).map_err(|e| e.to_string())?;
