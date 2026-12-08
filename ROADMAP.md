@@ -4,6 +4,10 @@ O que este projeto pretende implementar e em que estado está. Quando uma entrad
 
 Estados: `[ ]` planeado · `[~]` em curso (#issue) · `[x]` feito (#PR)
 
+## Essencial
+
+- [ ] **Executável de Windows sem o aviso do SmartScreen:** hoje, quem descarrega a aplicação vê «O Windows protegeu o computador» e tem de escolher «Executar mesmo assim», porque o executável não tem assinatura digital. Assinar o `.exe` no `release.yml` identifica o autor e protege contra ficheiros alterados. A escolha do serviço de assinatura (certificado de assinatura de código ou serviço na nuvem), o custo, a guarda da chave fora do repositório e o efeito real no SmartScreen decidem-se num ADR. Depois, o guia de instalação e o manual do utilizador deixam de mandar ignorar o aviso.
+
 ## Manutenção e segurança
 
 - [x] **Resolver as vulnerabilidades do `cargo audit`** (#7): `rusqlite` 0.43, `serde_json`, `url`; sai o `syntect`, que não era usado.
@@ -18,7 +22,6 @@ Estados: `[ ]` planeado · `[~]` em curso (#issue) · `[x]` feito (#PR)
 - [x] **Versão 0.1.3** (#15): a primeira com as correções de segurança e a documentação.
 - [ ] **Pacotes `.deb` e `.rpm`:** para instalar no Linux pelo gestor de pacotes.
 - [ ] **macOS (ARM64):** compilar e publicar com o mesmo `release.yml`.
-- [ ] **Assinatura digital do executável de Windows:** para o SmartScreen deixar de avisar.
 
 ## Aplicação
 
