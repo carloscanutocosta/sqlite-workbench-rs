@@ -14,8 +14,8 @@ Estados: `[ ]` planeado · `[~]` em curso (#issue) · `[x]` feito (#PR)
 
 ## Publicação
 
-- [~] **Releases com testes, `.exe` solto e `SHA256SUMS.txt`** (#12): o `release.yml` corre os testes antes de compilar e publica os ficheiros com a arquitetura no nome (`windows-x64`, `linux-x64`).
-- [ ] **Versão 0.1.3:** a primeira com as correções de segurança e a documentação.
+- [x] **Releases com testes, `.exe` solto e `SHA256SUMS.txt`** (#13): o `release.yml` corre os testes antes de compilar e publica os ficheiros com a arquitetura no nome (`windows-x64`, `linux-x64`).
+- [x] **Versão 0.1.3** (#15): a primeira com as correções de segurança e a documentação.
 - [ ] **Pacotes `.deb` e `.rpm`:** para instalar no Linux pelo gestor de pacotes.
 - [ ] **macOS (ARM64):** compilar e publicar com o mesmo `release.yml`.
 - [ ] **Assinatura digital do executável de Windows:** para o SmartScreen deixar de avisar.

@@ -4,6 +4,8 @@ As alterações deste projeto, da mais recente para a mais antiga. O formato seg
 
 ## [Não publicado]
 
+## [0.1.3] — 2026-12-08
+
 ### Acrescentado
 
 - Guia de instalação e manual do utilizador, em `docs/` (#10).
@@ -55,5 +57,6 @@ As alterações deste projeto, da mais recente para a mais antiga. O formato seg
 
 - Primeira versão: abrir bases de dados SQLite, consultar, filtrar e editar dados, esquema, estatísticas, editor SQL com histórico e favoritos, importar CSV, exportar CSV e JSON, criar, renomear e apagar tabelas, diagrama ER, compactar, tema claro e escuro, interface em português e em inglês.
 
-[Não publicado]: https://github.com/carloscanutocosta/sqlite-workbench-rs/compare/v0.1.2...HEAD
+[Não publicado]: https://github.com/carloscanutocosta/sqlite-workbench-rs/compare/v0.1.3...HEAD
+[0.1.3]: https://github.com/carloscanutocosta/sqlite-workbench-rs/releases/tag/v0.1.3
 [0.1.2]: https://github.com/carloscanutocosta/sqlite-workbench-rs/releases/tag/v0.1.2

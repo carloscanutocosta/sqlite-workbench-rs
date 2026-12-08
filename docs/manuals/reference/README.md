@@ -2,7 +2,7 @@
 
 A configuração, os ficheiros e os formatos, tal como estão na versão atual. Para aprender a usar o programa, vê o manual do utilizador (`../user/`). As mudanças entre versões estão no CHANGELOG.
 
-- Versão: v0.1.2 · Revisto em: 2026-12-08
+- Versão: v0.1.3 · Revisto em: 2026-12-08
 
 A aplicação não tem comandos, opções de linha de comandos nem variáveis de ambiente: tudo se faz na janela.
 
