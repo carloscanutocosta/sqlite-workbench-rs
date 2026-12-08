@@ -51,6 +51,9 @@ jobs:
 
     - uses: swatinem/rust-cache@v2
 
+    - name: Run tests
+      run: cargo test --locked
+
     - name: Build
       run: cargo build --release --locked
 
@@ -58,23 +61,22 @@ jobs:
       shell: bash
       run: |
         version=$(grep -m1 '^version' Cargo.toml | cut -d '"' -f2)
-        pkg="sqlite-workbench-rs-$version-${{ matrix.name }}"
-        mkdir -p "dist/$pkg"
+        pkg="sqlite-workbench-rs-$version-${{ matrix.name }}-x64"
+        mkdir -p "dist/$pkg" release
         cp LICENSE* "dist/$pkg/"
         if [ "$RUNNER_OS" = "Windows" ]; then
           cp target/release/sqlite-workbench-rs.exe "dist/$pkg/"
-          (cd dist && 7z a "$pkg.zip" "$pkg" > /dev/null)
-          echo "ASSET=dist/$pkg.zip" >> "$GITHUB_ENV"
+          cp target/release/sqlite-workbench-rs.exe "release/$pkg.exe"
+          (cd dist && 7z a "../release/$pkg.zip" "$pkg" > /dev/null)
         else
           cp target/release/sqlite-workbench-rs "dist/$pkg/"
-          tar -czf "dist/$pkg.tar.gz" -C dist "$pkg"
-          echo "ASSET=dist/$pkg.tar.gz" >> "$GITHUB_ENV"
+          tar -czf "release/$pkg.tar.gz" -C dist "$pkg"
         fi
 
     - uses: actions/upload-artifact@v7
       with:
         name: ${{ matrix.name }}
-        path: ${{ env.ASSET }}
+        path: release/*
         if-no-files-found: error
 
   release:
@@ -90,6 +92,10 @@ jobs:
       with:
         path: dist
         merge-multiple: true
+
+    - name: Compute checksums
+      working-directory: dist
+      run: sha256sum * > SHA256SUMS.txt
 
     - uses: softprops/action-gh-release@v3
       with:

@@ -22,7 +22,7 @@ A desktop GUI application for browsing and editing SQLite databases, built with 
 
 ## Install
 
-Download the latest version from [Releases](https://github.com/carloscanutocosta/sqlite-workbench-rs/releases): a ZIP for Windows or a TAR.GZ for Linux. The application is portable: extract it and open `sqlite-workbench-rs`. Step by step, in Portuguese: [installation guide](docs/guia-de-instalacao.md).
+Download the latest version from [Releases](https://github.com/carloscanutocosta/sqlite-workbench-rs/releases): the executable or a ZIP for Windows, or a TAR.GZ for Linux, with a `SHA256SUMS.txt` to check them. The application is portable: extract it and open `sqlite-workbench-rs`. Step by step, in Portuguese: [installation guide](docs/guia-de-instalacao.md).
 
 The Windows executable is not digitally signed, so SmartScreen may show a warning the first time.
 

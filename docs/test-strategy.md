@@ -25,7 +25,7 @@ O que se testa, como, e o que fica de fora. Hoje os testes automáticos cobrem o
 | Ambiente | Sistema | Para quê |
 | --- | --- | --- |
 | CI (`verificar.yml`) | Ubuntu | fmt, Clippy, testes, `cargo deny`, segredos, fins de linha |
-| Release (`release.yml`) | Windows e Ubuntu | compilação de release nos dois sistemas |
+| Release (`release.yml`) | Windows e Ubuntu | testes e compilação de release nos dois sistemas, em cada etiqueta `v*` e em cada PR que muda o `release.yml` |
 | Manual | Windows 11 | os fluxos principais, antes de cada versão |
 
 ## Como correr
@@ -49,7 +49,7 @@ cargo test escape_cancels   # um só teste
 ## Critérios para lançar uma versão
 
 - [ ] o `./scripts/verificar.sh` passa na CI
-- [ ] o `release.yml` compila nos dois sistemas
+- [ ] o `release.yml` testa e compila nos dois sistemas
 - [ ] a checklist manual foi feita na versão a lançar
 
 ## Registo de resultados
@@ -64,4 +64,4 @@ A evidência fica em `docs/evidence/`, um ficheiro por verificação. Estados: `
 ## Limitações conhecidas
 
 - `src/db.rs` não tem testes automáticos.
-- Os testes automáticos correm só em Linux; em Windows correm só no computador de quem desenvolve.
+- Em cada PR, os testes automáticos correm só em Linux; em Windows correm no `release.yml`, ao publicar uma versão, e no computador de quem desenvolve.

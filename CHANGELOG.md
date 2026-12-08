@@ -7,6 +7,11 @@ As alterações deste projeto, da mais recente para a mais antiga. O formato seg
 ### Acrescentado
 
 - Guia de instalação e manual do utilizador, em `docs/` (#10).
+- As Releases publicam também o executável de Windows à parte e um `SHA256SUMS.txt` para confirmar os ficheiros descarregados (#12).
+
+### Mudado
+
+- Os ficheiros das Releases têm a arquitetura no nome: `windows-x64` e `linux-x64` (#12).
 
 ### Corrigido
 
