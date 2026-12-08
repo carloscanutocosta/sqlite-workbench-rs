@@ -59,6 +59,8 @@ pub struct StatsState {
 }
 
 pub type AsyncStatsResult = Arc<Mutex<Option<Result<(Vec<(String, ColumnStats)>, i64), String>>>>;
+pub type AsyncTableData = Arc<Mutex<Option<Result<(Vec<String>, Vec<Vec<String>>), String>>>>;
+pub type AsyncRowCount = Arc<Mutex<Option<Result<i64, String>>>>;
 
 pub struct App {
     pub settings: Settings,
@@ -125,10 +127,9 @@ pub struct App {
     pub(super) about_icon: Option<egui::TextureHandle>,
 
     // Pending async data load
-    pub(super) pending_load:
-        Option<Arc<Mutex<Option<Result<(Vec<String>, Vec<Vec<String>>), String>>>>>,
+    pub(super) pending_load: Option<AsyncTableData>,
     pub(super) pending_page: usize,
-    pub(super) pending_total: Option<Arc<Mutex<Option<Result<i64, String>>>>>,
+    pub(super) pending_total: Option<AsyncRowCount>,
 }
 
 pub struct InputDialog {
