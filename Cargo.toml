@@ -2,6 +2,7 @@
 name = "sqlite-workbench-rs"
 version = "0.1.2"
 edition = "2021"
+license = "EUPL-1.2"
 
 [[bin]]
 name = "sqlite-workbench-rs"
