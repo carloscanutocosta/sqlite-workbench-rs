@@ -1,0 +1,54 @@
+# Changelog
+
+As alterações deste projeto, da mais recente para a mais antiga. O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/), e as versões seguem o [Versionamento Semântico](https://semver.org/lang/pt-BR/).
+
+## [Não publicado]
+
+### Acrescentado
+
+- Guia de instalação e manual do utilizador, em `docs/` (#10).
+
+### Corrigido
+
+- Vulnerabilidades em dependências, entre elas uma no SQLite embutido: `rusqlite` 0.43 (SQLite corrigido), `serde_json` 1.0.157 e `url` 2.5.9 (#7).
+
+## [0.1.2] — 2026-11-08
+
+### Acrescentado
+
+- «Ficheiro → Nova DB», para criar uma base de dados.
+- Pacotes para Windows (ZIP) e Linux (TAR.GZ) publicados nas Releases do GitHub (#4).
+
+### Mudado
+
+- egui e eframe atualizados para a 0.37 (#1).
+- O executável de Windows abre sem janela de consola (#4).
+
+### Corrigido
+
+- As ações destrutivas pedem confirmação explícita, e os menus de contexto fecham com um clique fora (#1).
+- O tema da tabela de dados segue o tema escolhido (#2).
+- O botão «Fechar» da janela «Acerca de» não fazia nada.
+- Vulnerabilidades em dependências (#1).
+
+## [0.1.1] — 2026-04-18
+
+### Acrescentado
+
+- Janela «Acerca de».
+- Menus da barra superior em português.
+
+### Corrigido
+
+- Os menus de contexto seguiam o ponteiro em vez de ficarem no sítio.
+- O fundo da grelha ignorava o tema claro.
+- O botão «Cancelar» dos diálogos de inserir e editar registos não fazia nada.
+
+## [0.1.0] — 2026-04-18
+
+### Acrescentado
+
+- Primeira versão: abrir bases de dados SQLite, consultar, filtrar e editar dados, esquema, estatísticas, editor SQL com histórico e favoritos, importar CSV, exportar CSV e JSON, criar, renomear e apagar tabelas, diagrama ER, compactar, tema claro e escuro, interface em português e em inglês.
+
+[Não publicado]: https://github.com/carloscanutocosta/sqlite-workbench-rs/compare/v0.1.2...HEAD
+[0.1.2]: https://github.com/carloscanutocosta/sqlite-workbench-rs/releases/tag/v0.1.2

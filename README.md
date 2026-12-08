@@ -20,35 +20,36 @@ A desktop GUI application for browsing and editing SQLite databases, built with 
 - **Dark / Light theme** — switchable at runtime
 - **Multilingual UI** — Portuguese and English
 
-## Requirements
+## Install
 
-- [Rust](https://rustup.rs/) 1.75 or later
+Download the latest version from [Releases](https://github.com/carloscanutocosta/sqlite-workbench-rs/releases): a ZIP for Windows or a TAR.GZ for Linux. The application is portable: extract it and open `sqlite-workbench-rs`. Step by step, in Portuguese: [installation guide](docs/guia-de-instalacao.md).
 
-## Build
+The Windows executable is not digitally signed, so SmartScreen may show a warning the first time.
 
-```bash
-cargo build --release
-```
+## Use
 
-The binary is produced at `target/release/sqlite-workbench-rs`.
-
-## Run
-
-```bash
-cargo run --release
-```
-
-Or execute the compiled binary directly and open a database from **File → Open database**.
-
-## Keyboard shortcuts
+Open a database from **File → Load .DB**. The tasks are described in the [user manual](docs/manuals/user/) (in Portuguese).
 
 | Shortcut | Action |
 |----------|--------|
 | `Ctrl+Enter` | Execute SQL query |
 
-## Settings
+Settings (language, theme, rows per page) are stored in `settings.json`, query history in `history.json` and favourites in `favorites.json`, in the current folder: next to the executable when you double-click it.
 
-Settings (language, theme, rows per page) are persisted in `settings.json` next to the binary. Query history is stored in `history.json` and favourites in `favorites.json`.
+## Develop
+
+Requires [Rust](https://rustup.rs/) 1.95 or later.
+
+```bash
+cargo run --release        # build and run
+./scripts/verificar.sh     # what CI checks: fmt, clippy, tests, cargo deny, secrets
+```
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) and the [development guide](docs/manuals/development/).
+
+## Documentation and decisions
+
+The project documentation is in [docs/](docs/README.md), in Portuguese. Decisions are recorded in [docs/adr](docs/adr); planned work is in the [ROADMAP](ROADMAP.md) and changes in the [CHANGELOG](CHANGELOG.md).
 
 ## License
 

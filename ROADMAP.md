@@ -1,0 +1,32 @@
+# Roadmap
+
+O que este projeto pretende implementar e em que estado está. Quando uma entrada começa, abre-se a issue (issue, branch e PR) e a entrada passa a «em curso», com a ligação à issue; quando o PR é integrado, passa a «feito», com a ligação ao PR, e fica aqui. O que mudou em cada versão está no [CHANGELOG](CHANGELOG.md).
+
+Estados: `[ ]` planeado · `[~]` em curso (#issue) · `[x]` feito (#PR)
+
+## Manutenção e segurança
+
+- [x] **Resolver as vulnerabilidades do `cargo audit`** (#7): `rusqlite` 0.43, `serde_json`, `url`; sai o `syntect`, que não era usado.
+- [x] **Verificar o projeto com o `scripts/verificar.sh`** (#9): fmt, Clippy, testes, `cargo deny`, segredos e fins de linha, na CI e localmente.
+- [~] **Documentar o projeto como o `project-starter`** (#10): perfil Standard, com as diretrizes de código, testes, arquitetura e acessibilidade.
+- [ ] **Rever as exceções do `cargo deny`:** quando o egui for atualizado, retirar as exceções do [ADR 0001](docs/adr/0001-aceitar-excecoes-do-cargo-deny-vindas-do-egui.md) que deixarem de ser precisas.
+- [ ] **Atualizar o egui para a 0.38:** confirmar se resolve os avisos de crates sem manutenção.
+
+## Publicação
+
+- [ ] **Releases com testes, `.exe` solto e `SHA256SUMS.txt`:** o `release.yml` corre os testes antes de compilar e publica os ficheiros com a arquitetura no nome (`windows-x64`, `linux-x64`).
+- [ ] **Versão 0.1.3:** a primeira com as correções de segurança e a documentação.
+- [ ] **Pacotes `.deb` e `.rpm`:** para instalar no Linux pelo gestor de pacotes.
+- [ ] **macOS (ARM64):** compilar e publicar com o mesmo `release.yml`.
+- [ ] **Assinatura digital do executável de Windows:** para o SmartScreen deixar de avisar.
+
+## Aplicação
+
+- [ ] **Guardar as preferências nas pastas do sistema:** `settings.json`, `history.json` e `favorites.json` passam da pasta atual para a pasta de configuração e de dados do sistema (`%APPDATA%`, `~/.config`, `~/.local/share`), como pede a convenção «Onde guardar os ficheiros» do engineering-handbook. Precisa da transição para quem já os tem ao lado do executável e da avaliação da dependência `directories`.
+- [ ] **Testes do `DatabaseManager`:** testes de integração do `src/db.rs` sobre uma base SQLite em memória, a começar pelos filtros e pelo escape de nomes.
+
+## Por confirmar
+
+- [ ] **Contraste das cores próprias da aplicação:** medir os pares do [design](docs/design.md#cor) nos dois temas (WCAG AA).
+- [ ] **Comportamento em tabelas `WITHOUT ROWID`:** a edição e o apagar de registos identificam as linhas pelo `rowid`.
+- [ ] **Exportar com várias páginas:** confirmar se «Exportar» no separador «Dados» leva só a página atual ou todas.

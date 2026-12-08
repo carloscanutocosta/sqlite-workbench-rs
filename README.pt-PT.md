@@ -20,35 +20,36 @@ Aplicação de ambiente de trabalho para explorar e editar bases de dados SQLite
 - **Tema Escuro / Claro** — alternável em tempo de execução
 - **Interface multilingue** — Português e Inglês
 
-## Requisitos
+## Instalar
 
-- [Rust](https://rustup.rs/) 1.75 ou superior
+Descarrega a versão mais recente em [Releases](https://github.com/carloscanutocosta/sqlite-workbench-rs/releases): um ZIP para Windows ou um TAR.GZ para Linux. A aplicação é portátil: extrai o ficheiro e abre o `sqlite-workbench-rs`. Passo a passo: [guia de instalação](docs/guia-de-instalacao.md).
 
-## Compilar
+O executável de Windows não tem assinatura digital, por isso o SmartScreen pode mostrar um aviso na primeira vez.
 
-```bash
-cargo build --release
-```
+## Usar
 
-O binário é gerado em `target/release/sqlite-workbench-rs`.
-
-## Executar
-
-```bash
-cargo run --release
-```
-
-Ou executar o binário diretamente e abrir uma base de dados em **Ficheiro → Carregar base de dados**.
-
-## Atalhos de teclado
+Abre uma base de dados em **Ficheiro → Carregar .DB**. As tarefas estão no [manual do utilizador](docs/manuals/user/).
 
 | Atalho | Ação |
 |--------|------|
 | `Ctrl+Enter` | Executar consulta SQL |
 
-## Definições
+As definições (idioma, tema, linhas por página) são guardadas em `settings.json`, o histórico de consultas em `history.json` e os favoritos em `favorites.json`, na pasta atual: ao lado do executável, quando o abres com duplo clique.
 
-As definições (idioma, tema, linhas por página) são guardadas em `settings.json` junto ao binário. O histórico de consultas é guardado em `history.json` e os favoritos em `favorites.json`.
+## Desenvolver
+
+Requer o [Rust](https://rustup.rs/) 1.95 ou superior.
+
+```bash
+cargo run --release        # compilar e executar
+./scripts/verificar.sh     # o que a CI verifica: fmt, Clippy, testes, cargo deny, segredos
+```
+
+Vê o [CONTRIBUTING.md](CONTRIBUTING.md) e o [guia de desenvolvimento](docs/manuals/development/).
+
+## Documentação e decisões
+
+A documentação do projeto está em [docs/](docs/README.md). As decisões estão em [docs/adr](docs/adr); o que se prevê fazer está no [ROADMAP](ROADMAP.md) e o que mudou no [CHANGELOG](CHANGELOG.md).
 
 ## Licença
 
