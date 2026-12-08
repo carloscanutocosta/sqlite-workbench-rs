@@ -1,0 +1,68 @@
+# Corre ./scripts/verificar.sh em cada pull request e em cada push para o main.
+# É o único gate: instala só as ferramentas das linguagens que o projeto usa, e o verificar.sh
+# decide o que corre. Com CI=true (definido pelo GitHub), uma ferramenta em falta conta como falha.
+# Fixar as versões das actions por SHA na primeira utilização.
+name: Verificar
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  verificar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: shellcheck e jq
+        run: command -v shellcheck >/dev/null && command -v jq >/dev/null || { sudo apt-get update -q && sudo apt-get install -y -q shellcheck jq; }
+
+      - name: gitleaks (binário oficial, com checksum)
+        env:
+          VERSAO: 8.30.1
+        run: |
+          base="https://github.com/gitleaks/gitleaks/releases/download/v$VERSAO"
+          f="gitleaks_${VERSAO}_linux_x64.tar.gz"
+          curl -sSfLO "$base/$f"
+          curl -sSfL "$base/gitleaks_${VERSAO}_checksums.txt" | grep " $f\$" | sha256sum -c -
+          tar -xzf "$f" gitleaks && sudo install gitleaks /usr/local/bin/ && rm -f gitleaks "$f"
+
+      - name: Rust
+        if: hashFiles('Cargo.toml') != ''
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+      - name: cargo-deny
+        if: hashFiles('deny.toml') != ''
+        uses: taiki-e/install-action@v2
+        with:
+          tool: cargo-deny
+
+      - name: Node
+        if: hashFiles('package.json') != ''
+        uses: actions/setup-node@v7
+        with:
+          node-version: lts/*
+      - name: Dependências do Node
+        if: hashFiles('package.json') != ''
+        run: npm ci --ignore-scripts
+
+      - name: Python
+        if: hashFiles('pyproject.toml', 'requirements.txt') != ''
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.x'
+      - name: Dependências do Python
+        if: hashFiles('pyproject.toml', 'requirements.txt') != ''
+        run: |
+          pip install ruff pytest
+          if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
+
+      - name: Go
+        if: hashFiles('go.mod') != ''
+        uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+
+      - run: ./scripts/verificar.sh
