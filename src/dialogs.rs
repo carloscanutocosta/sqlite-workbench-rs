@@ -302,7 +302,7 @@ impl ErdWindow {
         let n = tables_data.len();
         let center_x = 400.0f32;
         let center_y = 300.0f32;
-        let radius = (n as f32 * 30.0).min(280.0).max(100.0);
+        let radius = (n as f32 * 30.0).clamp(100.0, 280.0);
 
         let tables: Vec<ErdTable> = tables_data
             .into_iter()
@@ -404,11 +404,9 @@ impl ErdWindow {
             let interact_rect = egui::Rect::from_min_size(top_left, egui::Vec2::new(t.w, 25.0));
             let pointer = ui.input(|i| i.pointer.hover_pos());
             if let Some(pos) = pointer {
-                if interact_rect.contains(pos) {
-                    if ui.input(|i| i.pointer.primary_pressed()) {
-                        self.drag_idx = Some(i);
-                        self.drag_offset = pos - top_left;
-                    }
+                if interact_rect.contains(pos) && ui.input(|i| i.pointer.primary_pressed()) {
+                    self.drag_idx = Some(i);
+                    self.drag_offset = pos - top_left;
                 }
             }
         }

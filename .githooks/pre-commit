@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+# Verificação rápida antes de cada commit (opcional). Ativar uma vez por clone:
+#   git config core.hooksPath .githooks
+# É o mesmo gate da CI (scripts/verificar.sh), sem os testes. Verifica a pasta de trabalho,
+# não só o que está em stage. Saltar uma vez: git commit --no-verify (a CI verifica na mesma).
+exec "$(git rev-parse --show-toplevel)/scripts/verificar.sh" --rapido

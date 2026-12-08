@@ -1,0 +1,45 @@
+# MODELO — política de dependências (cargo-deny). Diretriz: docs/guidelines/seguranca.md
+# Licenças compatíveis com distribuição sob EUPL-1.2. Rever a lista com a skill/decisão do mantenedor;
+# GPL/AGPL/LGPL ficam de fora por omissão: entram só por decisão explícita (ADR).
+
+[licenses]
+allow = [
+  "MIT",
+  "Apache-2.0",
+  "Apache-2.0 WITH LLVM-exception",
+  "BSD-2-Clause",
+  "BSD-3-Clause",
+  "ISC",
+  "Zlib",
+  "Unicode-3.0",
+  "Unicode-DFS-2016",
+  "MPL-2.0",
+  "EUPL-1.2",
+  "CC0-1.0",
+  "BSL-1.0",
+]
+confidence-threshold = 0.93
+# Fontes embutidas no egui (Ubuntu Light, Hack, Noto Emoji, Emoji Icon Font). ADR 0001.
+exceptions = [
+  { crate = "epaint_default_fonts", allow = ["OFL-1.1", "Ubuntu-font-1.0"] },
+]
+
+[advisories]
+yanked = "deny"
+# Crates sem manutenção trazidas pelo egui (winit e accesskit), sem alternativa nesta versão. ADR 0001.
+ignore = [
+  { id = "RUSTSEC-2026-0192", reason = "ttf-parser, via winit/sctk-adwaita (egui)" },
+  { id = "RUSTSEC-2026-0370", reason = "zvariant, via accesskit_unix (egui)" },
+  { id = "RUSTSEC-2026-0371", reason = "zbus_names, via accesskit_unix (egui)" },
+  { id = "RUSTSEC-2026-0372", reason = "zvariant_derive, via accesskit_unix (egui)" },
+]
+
+[bans]
+multiple-versions = "warn"
+wildcards = "deny"
+allow-wildcard-paths = true   # dependências internas do workspace (crates com publish = false)
+
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"
+allow-registry = ["https://github.com/rust-lang/crates.io-index"]

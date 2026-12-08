@@ -153,7 +153,7 @@ impl App {
                 }
             }
         }
-        list.sort_by(|a, b| a.to_lowercase().cmp(&b.to_lowercase()));
+        list.sort_by_key(|a| a.to_lowercase());
         list.dedup();
         self.sql_autocomplete = list;
     }

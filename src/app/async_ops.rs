@@ -3,7 +3,7 @@ use std::thread;
 
 use crate::db::{DatabaseManager, FilterConfig};
 
-use super::{App, AsyncStatsResult, StatsState};
+use super::{App, AsyncStatsResult, AsyncTableData, StatsState};
 
 impl App {
     pub(super) fn start_data_load(&mut self, page: usize, recalc_total: bool) {
@@ -38,8 +38,7 @@ impl App {
             self.pending_total = Some(arc_total);
         }
 
-        let arc_data: Arc<Mutex<Option<Result<(Vec<String>, Vec<Vec<String>>), String>>>> =
-            Arc::new(Mutex::new(None));
+        let arc_data: AsyncTableData = Arc::new(Mutex::new(None));
         let arc_clone = arc_data.clone();
         thread::spawn(move || {
             let result = DatabaseManager::open(&db_path).and_then(|db| {
@@ -115,7 +114,7 @@ impl App {
                     Ok(n) => {
                         self.total_rows = n;
                         let rpp = self.settings.rows_per_page;
-                        self.total_pages = ((n as usize + rpp - 1) / rpp).max(1);
+                        self.total_pages = (n as usize).div_ceil(rpp).max(1);
                     }
                     Err(e) => self.toast(format!("{}: {e}", self.t().error)),
                 }

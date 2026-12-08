@@ -1,0 +1,24 @@
+# Quando o repositório passa de privado a público, abre uma issue com os comandos que o dono corre.
+# Não muda definições: isso pediria permissões de administração. Só corre se estiver no branch principal.
+# A verificação a sério faz-se antes de publicar (guia rápido de Git do engineering-handbook, A.4).
+name: Ao publicar
+on: public
+permissions:
+  issues: write
+jobs:
+  alerta:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Abrir a issue com o que falta
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh issue create --repo "$GITHUB_REPOSITORY" \
+            --title "Repositório público: ativar o reporte privado e confirmar" \
+            --body "Este repositório passou a público. Corre, no teu computador:
+
+          - [ ] \`gh api -X PUT repos/$GITHUB_REPOSITORY/private-vulnerability-reporting\`
+          - [ ] \`gh api repos/$GITHUB_REPOSITORY/private-vulnerability-reporting -q .enabled\` mostra \`true\`
+          - [ ] \`gh repo view $GITHUB_REPOSITORY --json licenseInfo -q .licenseInfo.key\` mostra a licença
+          - [ ] o SECURITY.md está na variante pública
+          - [ ] as regras de push e a proteção do branch principal estão como queres"

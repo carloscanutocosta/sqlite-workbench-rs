@@ -1,0 +1,4 @@
+# Fins de linha LF em todos os ficheiros de texto, também quando se trabalha em Windows.
+# Um .sh com CRLF falha no Git Bash e no Linux ("\r: command not found").
+* text=auto eol=lf
+*.sh text eol=lf
