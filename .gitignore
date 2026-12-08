@@ -1,5 +1,30 @@
-/.claude
-/target
-/dist
-/.TEST
+# Sistema e editores
+.DS_Store
+Thumbs.db
+*.swp
+*~
+.vscode/
+.idea/
+
+# Segredos: nunca no repositório
+.env
+.env.*
+*.pem
+*.key
+*.kdbx
+
+# Artefactos de compilação
+target/
+dist/
+
+# Locais, nunca versionados: temporários e memória (.tmp/TODO.md), artefactos de teste
+.tmp/
+.artifacts/
+
+# Ficheiros que a aplicação escreve na pasta atual (ver docs/manuals/reference/)
 settings.json
+history.json
+favorites.json
+
+# Bases de dados de teste locais
+.TEST/
