@@ -45,10 +45,22 @@ if tem gitleaks; then
     correr "gitleaks" gitleaks dir --no-banner .
 elif [ "${CI:-}" = true ]; then
     saltar "gitleaks" "gitleaks"
-elif printf '%s\0' "${ficheiros[@]}" | xargs -0 grep -nIE "$padrao" -- 2>/dev/null; then
-    echo "FALHOU: possível segredo nas linhas acima"; falhas=$((falhas + 1))
 else
-    echo "ok: nenhum padrão de segredo conhecido (instala o gitleaks para uma verificação completa)"
+    # Só os ficheiros que existem: o git ls-files inclui os apagados ainda sem stage.
+    # Decide pelo que o grep escreve, não pelo código de saída: o do xargs junta os lotes,
+    # e um erro de leitura (saída 2) esconderia um segredo encontrado.
+    existentes=()
+    for f in "${ficheiros[@]}"; do [ -f "$f" ] && existentes+=("$f"); done
+    erros_grep="$(mktemp)"
+    achados="$(printf '%s\0' "${existentes[@]}" | xargs -0 -r grep -nIHE "$padrao" -- 2>"$erros_grep")"
+    if [ -s "$erros_grep" ]; then
+        echo "FALHOU: a procura de segredos não leu todos os ficheiros:"; cat "$erros_grep"; falhas=$((falhas + 1))
+    elif [ -n "$achados" ]; then
+        printf '%s\n' "$achados"; echo "FALHOU: possível segredo nas linhas acima"; falhas=$((falhas + 1))
+    else
+        echo "ok: nenhum padrão de segredo conhecido (instala o gitleaks para uma verificação completa)"
+    fi
+    rm -f "$erros_grep"
 fi
 sensiveis="$(printf '%s\n' "${ficheiros[@]}" | grep -E '(^|/)(\.env(\.[^/]*)?|[^/]*\.(pem|key|p12|pfx))$' | grep -vE '\.(example|sample|template)$' || true)"
 if [ -n "$sensiveis" ]; then
