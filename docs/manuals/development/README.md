@@ -68,6 +68,19 @@ As regras estão na diretriz de arquitetura (`../../guidelines/arquitetura.md`).
 4. Atualiza a documentação afetada e o `CHANGELOG.md`.
 5. Abre o PR com o modelo.
 
+## Publicar uma versão
+
+O workflow `release.yml` publica uma versão quando chega ao GitHub uma etiqueta `v*`. O responsável pelo repositório:
+
+1. Abre o PR da versão, `chore(release): X.Y.Z`, que muda a `version` do `Cargo.toml` e do `Cargo.lock` e passa `## [Não publicado]` do `CHANGELOG.md` a `## [X.Y.Z] — AAAA-MM-DD`.
+2. Depois do merge, põe a etiqueta anotada `vX.Y.Z` no commit do `main` e envia-a para o GitHub.
+3. O workflow confirma que a etiqueta corresponde à versão do `Cargo.toml`, corre os testes, compila em Windows x64 e Linux x64 e publica a Release com:
+   - `sqlite-workbench-rs-X.Y.Z-windows-x64.exe` e `.zip`;
+   - `sqlite-workbench-rs-X.Y.Z-linux-x64.tar.gz`;
+   - `SHA256SUMS.txt`.
+
+Um PR que muda o `release.yml` compila e testa os pacotes sem os publicar. Uma etiqueta publicada nunca se move: um erro numa versão corrige-se com a seguinte.
+
 ## Depurar
 
 - A aplicação não escreve logs. Os erros aparecem na janela, como aviso temporário.

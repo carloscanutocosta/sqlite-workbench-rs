@@ -8,13 +8,13 @@ Estados: `[ ]` planeado · `[~]` em curso (#issue) · `[x]` feito (#PR)
 
 - [x] **Resolver as vulnerabilidades do `cargo audit`** (#7): `rusqlite` 0.43, `serde_json`, `url`; sai o `syntect`, que não era usado.
 - [x] **Verificar o projeto com o `scripts/verificar.sh`** (#9): fmt, Clippy, testes, `cargo deny`, segredos e fins de linha, na CI e localmente.
-- [~] **Documentar o projeto como o `project-starter`** (#10): perfil Standard, com as diretrizes de código, testes, arquitetura e acessibilidade.
+- [x] **Documentar o projeto como o `project-starter`** (#11): perfil Standard, com as diretrizes de código, testes, arquitetura e acessibilidade.
 - [ ] **Rever as exceções do `cargo deny`:** quando o egui for atualizado, retirar as exceções do [ADR 0001](docs/adr/0001-aceitar-excecoes-do-cargo-deny-vindas-do-egui.md) que deixarem de ser precisas.
 - [ ] **Atualizar o egui para a 0.38:** confirmar se resolve os avisos de crates sem manutenção.
 
 ## Publicação
 
-- [ ] **Releases com testes, `.exe` solto e `SHA256SUMS.txt`:** o `release.yml` corre os testes antes de compilar e publica os ficheiros com a arquitetura no nome (`windows-x64`, `linux-x64`).
+- [~] **Releases com testes, `.exe` solto e `SHA256SUMS.txt`** (#12): o `release.yml` corre os testes antes de compilar e publica os ficheiros com a arquitetura no nome (`windows-x64`, `linux-x64`).
 - [ ] **Versão 0.1.3:** a primeira com as correções de segurança e a documentação.
 - [ ] **Pacotes `.deb` e `.rpm`:** para instalar no Linux pelo gestor de pacotes.
 - [ ] **macOS (ARM64):** compilar e publicar com o mesmo `release.yml`.

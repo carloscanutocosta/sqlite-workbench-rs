@@ -22,7 +22,7 @@ Aplicação de ambiente de trabalho para explorar e editar bases de dados SQLite
 
 ## Instalar
 
-Descarrega a versão mais recente em [Releases](https://github.com/carloscanutocosta/sqlite-workbench-rs/releases): um ZIP para Windows ou um TAR.GZ para Linux. A aplicação é portátil: extrai o ficheiro e abre o `sqlite-workbench-rs`. Passo a passo: [guia de instalação](docs/guia-de-instalacao.md).
+Descarrega a versão mais recente em [Releases](https://github.com/carloscanutocosta/sqlite-workbench-rs/releases): o executável ou um ZIP para Windows, ou um TAR.GZ para Linux, com um `SHA256SUMS.txt` para os confirmar. A aplicação é portátil: extrai o ficheiro e abre o `sqlite-workbench-rs`. Passo a passo: [guia de instalação](docs/guia-de-instalacao.md).
 
 O executável de Windows não tem assinatura digital, por isso o SmartScreen pode mostrar um aviso na primeira vez.
 
