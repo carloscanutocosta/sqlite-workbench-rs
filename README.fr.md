@@ -20,35 +20,36 @@ Application de bureau pour explorer et éditer des bases de données SQLite, dé
 - **Thème sombre / clair** — basculable en cours d'exécution
 - **Interface multilingue** — Portugais et Anglais
 
-## Prérequis
+## Installation
 
-- [Rust](https://rustup.rs/) 1.75 ou supérieur
+Téléchargez la dernière version depuis [Releases](https://github.com/carloscanutocosta/sqlite-workbench-rs/releases) : un ZIP pour Windows ou un TAR.GZ pour Linux. L'application est portable : extrayez l'archive et lancez `sqlite-workbench-rs`. Pas à pas, en portugais : [guide d'installation](docs/guia-de-instalacao.md).
 
-## Compilation
+L'exécutable Windows n'a pas de signature numérique : SmartScreen peut afficher un avertissement la première fois.
 
-```bash
-cargo build --release
-```
+## Utilisation
 
-Le binaire est généré dans `target/release/sqlite-workbench-rs`.
-
-## Lancement
-
-```bash
-cargo run --release
-```
-
-Ou exécuter le binaire directement et ouvrir une base de données via **Fichier → Charger la base de données**.
-
-## Raccourcis clavier
+L'interface est disponible en portugais et en anglais. Ouvrez une base de données via **File → Load .DB**. Les tâches sont décrites dans le [manuel d'utilisation](docs/manuals/user/) (en portugais).
 
 | Raccourci | Action |
 |-----------|--------|
 | `Ctrl+Entrée` | Exécuter la requête SQL |
 
-## Paramètres
+Les paramètres (langue, thème, lignes par page) sont sauvegardés dans `settings.json`, l'historique des requêtes dans `history.json` et les favoris dans `favorites.json`, dans le dossier courant : à côté de l'exécutable lorsqu'il est lancé par double-clic.
 
-Les paramètres (langue, thème, lignes par page) sont sauvegardés dans `settings.json` à côté du binaire. L'historique des requêtes est stocké dans `history.json` et les favoris dans `favorites.json`.
+## Développement
+
+Nécessite [Rust](https://rustup.rs/) 1.95 ou supérieur.
+
+```bash
+cargo run --release        # compiler et lancer
+./scripts/verificar.sh     # ce que vérifie la CI : fmt, Clippy, tests, cargo deny, secrets
+```
+
+Voir [CONTRIBUTING.md](CONTRIBUTING.md) et le [guide de développement](docs/manuals/development/) (en portugais).
+
+## Documentation et décisions
+
+La documentation du projet se trouve dans [docs/](docs/README.md), en portugais. Les décisions sont dans [docs/adr](docs/adr) ; les travaux prévus dans le [ROADMAP](ROADMAP.md) et les changements dans le [CHANGELOG](CHANGELOG.md).
 
 ## Licence
 
