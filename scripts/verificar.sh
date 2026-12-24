@@ -99,7 +99,8 @@ if [ -f Cargo.toml ]; then
         correr "cargo clippy" cargo clippy --all-targets --quiet -- -D warnings
         testes "cargo test" cargo test --workspace --quiet
         if [ -f deny.toml ]; then
-            if tem cargo-deny; then correr "cargo deny" cargo deny check; else saltar "cargo deny" "cargo-deny"; fi
+            # -L error: os avisos (versões duplicadas) imprimiam a árvore de dependências em cada commit
+            if tem cargo-deny; then correr "cargo deny" cargo deny -L error check; else saltar "cargo deny" "cargo-deny"; fi
         fi
         # docs/guidelines/arquitetura.md: as camadas interiores não dependem de infraestrutura
         if [ -f scripts/camadas.conf ]; then
