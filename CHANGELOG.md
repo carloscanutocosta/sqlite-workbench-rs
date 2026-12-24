@@ -6,16 +6,14 @@ As alterações deste projeto, da mais recente para a mais antiga. O formato seg
 
 ### Mudado
 
-- A língua guarda-se como `pt-PT` ou `en-GB`, e a preferência já guardada mantém-se. Uma versão anterior não lê o valor novo: quem voltar atrás repõe a língua, o tema e as linhas por página (#21).
-- Os textos que ficavam sempre em inglês (temas, filtros das janelas de ficheiros, dica do editor SQL, favoritos) seguem a língua escolhida (#21).
-- As frases com quantidades concordam com o número («1 linha», «2 linhas»), e as médias e percentagens das estatísticas usam vírgula decimal em português (#21).
-- As mensagens de erro da própria aplicação sobre a base de dados e a importação de CSV aparecem na língua escolhida; o detalhe devolvido pelo SQLite ou pelo leitor de CSV continua em inglês (#21).
+- A interface fica toda na língua escolhida, incluindo temas, janelas de ficheiros e mensagens de erro, com plurais certos e vírgula decimal em português. O detalhe devolvido pelo SQLite ou pelo leitor de CSV continua em inglês (#21).
+- A língua guarda-se como `pt-PT` ou `en-GB`, e a preferência já guardada mantém-se. Quem voltar a uma versão anterior repõe a língua, o tema e as linhas por página (#21).
 
 ### Corrigido
 
-- Um valor de língua desconhecido em `settings.json` fazia perder também o tema e as linhas por página (#21).
-- O aviso de exportação das estatísticas passa a dizer para onde o ficheiro foi (#21).
 - Filtrar por uma coluna chamada `All` ou `Todos` pesquisava em todas as colunas (#21).
+- Uma língua desconhecida em `settings.json` fazia perder também o tema e as linhas por página (#21).
+- O aviso de exportação das estatísticas passa a dizer para onde o ficheiro foi (#21).
 
 ## [0.1.3] — 2026-12-08
 
