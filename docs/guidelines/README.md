@@ -21,7 +21,7 @@ Cada regra tem um nível:
 | [arquitetura.md](arquitetura.md) | Criar módulos, mexer no acesso aos dados ou em dependências entre módulos | Adaptada: um só crate; só o `db.rs` usa o SQLite; operações longas fora da interface |
 | [codigo.md](codigo.md) | Sempre | Nomes, funções, erros, `unsafe`, comentários, TypeScript |
 | [testes.md](testes.md) | Sempre que há comportamento novo ou defeito | Adaptada: teste primeiro; nomes em inglês; onde vivem os testes |
-| [acessibilidade.md](acessibilidade.md) | Qualquer alteração à interface | WCAG 2.1 AA (EN 301 549) |
+| [acessibilidade.md](acessibilidade.md) | Qualquer alteração à interface | WCAG 2.2 AA (EN 301 549) |
 
 As diretrizes referem-se umas às outras pelo nome do ficheiro, sem ligação, porque cada projeto inclui só as que se aplicam. Este índice lista as que existem.
 

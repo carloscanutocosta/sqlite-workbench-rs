@@ -48,7 +48,7 @@ Abrir qualquer ficheiro SQLite com um programa portátil (um só executável, se
 
 - Rust e egui, para um só executável em Windows e Linux.
 - Licença EUPL-1.2; as dependências passam pela política do `cargo deny` ([ADR 0001](adr/0001-aceitar-excecoes-do-cargo-deny-vindas-do-egui.md)).
-- Acessibilidade: WCAG 2.1 AA, na medida do que o egui permite (ver `guidelines/acessibilidade.md`).
+- Acessibilidade: WCAG 2.2 AA, na medida do que o egui permite (ver `guidelines/acessibilidade.md`).
 
 ## Riscos
 
