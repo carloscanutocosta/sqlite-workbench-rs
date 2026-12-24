@@ -1,7 +1,7 @@
 use std::sync::{Arc, Mutex};
 use std::thread;
 
-use crate::db::{DatabaseManager, FilterConfig};
+use crate::db::{DatabaseManager, DbError, FilterConfig};
 
 use super::{App, AsyncStatsResult, AsyncTableData, StatsState};
 
@@ -25,7 +25,7 @@ impl App {
         let sort_asc = self.sort_asc;
 
         if recalc_total {
-            let arc_total: Arc<Mutex<Option<Result<i64, String>>>> = Arc::new(Mutex::new(None));
+            let arc_total: Arc<Mutex<Option<Result<i64, DbError>>>> = Arc::new(Mutex::new(None));
             let arc_clone = arc_total.clone();
             let db_path2 = db_path.clone();
             let table2 = table.clone();
@@ -100,7 +100,7 @@ impl App {
                         self.rows = rows;
                         self.current_page = self.pending_page;
                     }
-                    Err(e) => self.toast(format!("{}: {e}", self.t().error)),
+                    Err(e) => self.toast_db_error(&e),
                 }
             } else {
                 self.pending_load = Some(arc);
@@ -116,7 +116,7 @@ impl App {
                         let rpp = self.settings.rows_per_page;
                         self.total_pages = (n as usize).div_ceil(rpp).max(1);
                     }
-                    Err(e) => self.toast(format!("{}: {e}", self.t().error)),
+                    Err(e) => self.toast_db_error(&e),
                 }
             } else {
                 self.pending_total = Some(arc);

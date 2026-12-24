@@ -142,7 +142,7 @@ impl App {
                                 self.toast(self.t().success.to_string());
                                 self.create_table_dialog = None;
                             }
-                            Err(e) => self.toast(format!("{}: {e}", self.t().error)),
+                            Err(e) => self.toast_db_error(&e),
                         }
                     }
                 }
@@ -198,7 +198,7 @@ impl App {
                                 self.edit_dialog = None;
                                 self.start_data_load(self.current_page, rowid.is_none());
                             }
-                            Err(e) => self.toast(format!("{}: {e}", self.t().error)),
+                            Err(e) => self.toast_db_error(&e),
                         }
                     }
                     Some(Err(())) => self.edit_dialog = None,
@@ -277,7 +277,7 @@ impl App {
                     self.toast(self.t().success.to_string());
                     self.start_data_load(self.current_page, true);
                 }
-                Err(e) => self.toast(format!("{}: {e}", self.t().error)),
+                Err(e) => self.toast_db_error(&e),
             }
         }
     }
@@ -294,7 +294,7 @@ impl App {
                     self.refresh_tables();
                     self.toast(self.t().success.to_string());
                 }
-                Err(e) => self.toast(format!("{}: {e}", self.t().error)),
+                Err(e) => self.toast_db_error(&e),
             }
         }
     }
@@ -312,7 +312,7 @@ impl App {
                                 self.refresh_tables();
                                 self.toast(self.t().success.to_string());
                             }
-                            Err(e) => self.toast(format!("{}: {e}", self.t().error)),
+                            Err(e) => self.toast_db_error(&e),
                         }
                     }
                 }
@@ -327,7 +327,7 @@ impl App {
                                 self.load_table(&name);
                                 self.toast(format!("{} ({n} rows)", self.t().success));
                             }
-                            Err(e) => self.toast(format!("{}: {e}", self.t().error)),
+                            Err(e) => self.toast_db_error(&e),
                         }
                     }
                 }

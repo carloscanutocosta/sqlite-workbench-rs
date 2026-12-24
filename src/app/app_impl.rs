@@ -1,6 +1,6 @@
 use std::collections::VecDeque;
 
-use crate::db::FilterConfig;
+use crate::db::{DbError, FilterConfig};
 use crate::localization;
 
 use super::{ActiveTab, App, AppTheme, StatsState};
@@ -74,7 +74,7 @@ impl App {
             sort_col: None,
             sort_asc: true,
             loading_data: false,
-            schema_text: String::new(),
+            schema_text: None,
             stats: StatsState::default(),
             stats_result_chan: None,
             stats_export_data: None,
@@ -132,6 +132,11 @@ impl App {
         }
     }
 
+    pub(super) fn toast_db_error(&mut self, error: &DbError) {
+        let t = self.t();
+        self.toast(format!("{}: {}", t.error, t.db_error(error)));
+    }
+
     pub(super) fn toast(&mut self, msg: impl Into<String>) {
         self.toast = Some((msg.into(), 3.0));
     }
@@ -173,9 +178,7 @@ impl App {
         if let Some(db) = &self.db {
             self.schema_text = db.get_table_schema(&name);
             let cols = db.get_columns(&name).unwrap_or_default();
-            self.filter_col_options = std::iter::once(self.t().all_columns.to_string())
-                .chain(cols)
-                .collect();
+            self.filter_col_options = cols;
         }
 
         self.active_tab = ActiveTab::Data;

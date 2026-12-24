@@ -4,6 +4,14 @@ As alterações deste projeto, da mais recente para a mais antiga. O formato seg
 
 ## [Não publicado]
 
+### Mudado
+
+- As mensagens de erro da própria aplicação sobre a base de dados e a importação de CSV aparecem na língua escolhida; o detalhe devolvido pelo SQLite ou pelo leitor de CSV continua em inglês (#21).
+
+### Corrigido
+
+- Filtrar por uma coluna chamada `All` ou `Todos` pesquisava em todas as colunas (#21).
+
 ## [0.1.3] — 2026-12-08
 
 ### Acrescentado

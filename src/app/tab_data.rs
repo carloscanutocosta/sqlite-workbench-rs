@@ -18,6 +18,8 @@ impl App {
                 })
                 .width(120.0)
                 .show_ui(ui, |ui| {
+                    // The empty column stands for all of them, whatever the language.
+                    ui.selectable_value(&mut self.filter.column, String::new(), &all_col);
                     for opt in &opts {
                         ui.selectable_value(&mut self.filter.column, opt.clone(), opt);
                     }

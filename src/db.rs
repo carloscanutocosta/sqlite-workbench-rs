@@ -1,6 +1,39 @@
 use rusqlite::{params, Connection, Result as SqlResult};
 use std::path::Path;
 
+/// Database failure: a stable code with its parameters. The interface translates it.
+#[derive(Debug, Clone, PartialEq)]
+pub enum DbError {
+    Open(String),
+    Pragmas(String),
+    NoData,
+    NotUpdated,
+    NotDeleted,
+    EmptyTableName,
+    NoColumns,
+    CsvNoHeaders,
+    NotInteger {
+        column: String,
+        col_type: String,
+        value: String,
+    },
+    NotNumber {
+        column: String,
+        col_type: String,
+        value: String,
+    },
+    Csv(String),
+    Engine(String),
+}
+
+fn engine(e: impl std::fmt::Display) -> DbError {
+    DbError::Engine(e.to_string())
+}
+
+fn csv_error(e: csv::Error) -> DbError {
+    DbError::Csv(e.to_string())
+}
+
 #[derive(Debug, Clone)]
 pub struct ColumnDef {
     pub name: String,
@@ -50,72 +83,71 @@ pub struct DatabaseManager {
 }
 
 impl DatabaseManager {
-    pub fn open(path: &str) -> Result<Self, String> {
-        let conn = Connection::open(Path::new(path))
-            .map_err(|e| format!("Failed to open database: {e}"))?;
+    pub fn open(path: &str) -> Result<Self, DbError> {
+        let conn = Connection::open(Path::new(path)).map_err(|e| DbError::Open(e.to_string()))?;
         conn.execute_batch("PRAGMA foreign_keys = ON;")
-            .map_err(|e| format!("Failed to set pragmas: {e}"))?;
+            .map_err(|e| DbError::Pragmas(e.to_string()))?;
         Ok(Self {
             conn,
             path: path.to_string(),
         })
     }
 
-    pub fn get_tables(&self) -> Result<Vec<String>, String> {
+    pub fn get_tables(&self) -> Result<Vec<String>, DbError> {
         let mut stmt = self
             .conn
             .prepare("SELECT name FROM sqlite_master WHERE type='table' ORDER BY name;")
-            .map_err(|e| e.to_string())?;
+            .map_err(engine)?;
         let tables = stmt
             .query_map([], |row| row.get::<_, String>(0))
-            .map_err(|e| e.to_string())?
+            .map_err(engine)?
             .filter_map(|r| r.ok())
             .collect();
         Ok(tables)
     }
 
-    pub fn get_columns(&self, table: &str) -> Result<Vec<String>, String> {
+    pub fn get_columns(&self, table: &str) -> Result<Vec<String>, DbError> {
         let mut stmt = self
             .conn
             .prepare(&format!(
                 "PRAGMA table_info('{}')",
                 table.replace('\'', "''")
             ))
-            .map_err(|e| e.to_string())?;
+            .map_err(engine)?;
         let cols = stmt
             .query_map([], |row| row.get::<_, String>(1))
-            .map_err(|e| e.to_string())?
+            .map_err(engine)?
             .filter_map(|r| r.ok())
             .collect();
         Ok(cols)
     }
 
-    pub fn get_column_types(&self, table: &str) -> Result<Vec<(String, String)>, String> {
+    pub fn get_column_types(&self, table: &str) -> Result<Vec<(String, String)>, DbError> {
         let mut stmt = self
             .conn
             .prepare(&format!(
                 "PRAGMA table_info('{}')",
                 table.replace('\'', "''")
             ))
-            .map_err(|e| e.to_string())?;
+            .map_err(engine)?;
         let pairs = stmt
             .query_map([], |row| {
                 Ok((row.get::<_, String>(1)?, row.get::<_, String>(2)?))
             })
-            .map_err(|e| e.to_string())?
+            .map_err(engine)?
             .filter_map(|r| r.ok())
             .collect();
         Ok(pairs)
     }
 
-    pub fn get_foreign_keys(&self, table: &str) -> Result<Vec<ForeignKey>, String> {
+    pub fn get_foreign_keys(&self, table: &str) -> Result<Vec<ForeignKey>, DbError> {
         let mut stmt = self
             .conn
             .prepare(&format!(
                 "PRAGMA foreign_key_list('{}');",
                 table.replace('\'', "''")
             ))
-            .map_err(|e| e.to_string())?;
+            .map_err(engine)?;
         let fks = stmt
             .query_map([], |row| {
                 Ok(ForeignKey {
@@ -124,7 +156,7 @@ impl DatabaseManager {
                     ref_col: row.get::<_, String>(4)?,
                 })
             })
-            .map_err(|e| e.to_string())?
+            .map_err(engine)?
             .filter_map(|r| r.ok())
             .collect();
         Ok(fks)
@@ -145,7 +177,8 @@ impl DatabaseManager {
             "LIKE"
         };
 
-        if filter.column == "All" || filter.column == "Todos" || filter.column.is_empty() {
+        // An empty column means every column.
+        if filter.column.is_empty() {
             if let Ok(cols) = self.get_columns(table) {
                 let wildcard = format!("%{}%", filter.value);
                 let conditions: Vec<String> = cols
@@ -167,16 +200,16 @@ impl DatabaseManager {
         (format!(" WHERE {col} {op} ?"), vec![val])
     }
 
-    pub fn get_row_count(&self, table: &str, filter: &FilterConfig) -> Result<i64, String> {
+    pub fn get_row_count(&self, table: &str, filter: &FilterConfig) -> Result<i64, DbError> {
         let safe_table = Self::escape(table);
         let (where_clause, params) = self.build_where(table, filter);
         let query = format!("SELECT COUNT(*) FROM {safe_table}{where_clause}");
-        let mut stmt = self.conn.prepare(&query).map_err(|e| e.to_string())?;
+        let mut stmt = self.conn.prepare(&query).map_err(engine)?;
         let count = stmt
             .query_row(rusqlite::params_from_iter(params.iter()), |row| {
                 row.get::<_, i64>(0)
             })
-            .map_err(|e| e.to_string())?;
+            .map_err(engine)?;
         Ok(count)
     }
 
@@ -188,7 +221,7 @@ impl DatabaseManager {
         filter: &FilterConfig,
         sort_col: Option<&str>,
         sort_asc: bool,
-    ) -> Result<(Vec<String>, Vec<Vec<String>>), String> {
+    ) -> Result<(Vec<String>, Vec<Vec<String>>), DbError> {
         let safe_table = Self::escape(table);
         let (where_clause, mut params) = self.build_where(table, filter);
 
@@ -208,7 +241,7 @@ impl DatabaseManager {
         params.push(limit.to_string());
         params.push(offset.to_string());
 
-        let mut stmt = self.conn.prepare(&query).map_err(|e| e.to_string())?;
+        let mut stmt = self.conn.prepare(&query).map_err(engine)?;
         let col_count = stmt.column_count();
         let col_names: Vec<String> = stmt.column_names().map(|s| s.to_string()).collect();
 
@@ -230,28 +263,25 @@ impl DatabaseManager {
                 }
                 Ok(vals)
             })
-            .map_err(|e| e.to_string())?
+            .map_err(engine)?
             .filter_map(|r| r.ok())
             .collect();
 
         Ok((col_names, rows))
     }
 
-    pub fn get_table_schema(&self, table: &str) -> String {
+    pub fn get_table_schema(&self, table: &str) -> Option<String> {
         let result: SqlResult<Option<String>> = self.conn.query_row(
             "SELECT sql FROM sqlite_master WHERE type='table' AND name=?;",
             params![table],
             |row| row.get(0),
         );
-        match result {
-            Ok(Some(s)) => s,
-            _ => String::from("-- Schema not available."),
-        }
+        result.ok().flatten()
     }
 
-    pub fn insert_record(&self, table: &str, data: &[(String, String)]) -> Result<(), String> {
+    pub fn insert_record(&self, table: &str, data: &[(String, String)]) -> Result<(), DbError> {
         if data.is_empty() {
-            return Err("No data provided.".into());
+            return Err(DbError::NoData);
         }
         self.validate_data(table, data)?;
         let safe_table = Self::escape(table);
@@ -265,7 +295,7 @@ impl DatabaseManager {
         );
         self.conn
             .execute(&query, rusqlite::params_from_iter(vals.iter()))
-            .map_err(|e| e.to_string())?;
+            .map_err(engine)?;
         Ok(())
     }
 
@@ -274,9 +304,9 @@ impl DatabaseManager {
         table: &str,
         rowid: i64,
         data: &[(String, String)],
-    ) -> Result<(), String> {
+    ) -> Result<(), DbError> {
         if data.is_empty() {
-            return Err("No data provided.".into());
+            return Err(DbError::NoData);
         }
         self.validate_data(table, data)?;
         let safe_table = Self::escape(table);
@@ -293,21 +323,18 @@ impl DatabaseManager {
         let affected = self
             .conn
             .execute(&query, rusqlite::params_from_iter(vals.iter()))
-            .map_err(|e| e.to_string())?;
+            .map_err(engine)?;
         if affected == 0 {
-            return Err("No record was updated. rowid may be invalid.".into());
+            return Err(DbError::NotUpdated);
         }
         Ok(())
     }
 
-    pub fn delete_record(&self, table: &str, rowid: i64) -> Result<(), String> {
+    pub fn delete_record(&self, table: &str, rowid: i64) -> Result<(), DbError> {
         let query = format!("DELETE FROM {} WHERE rowid = ?", Self::escape(table));
-        let affected = self
-            .conn
-            .execute(&query, params![rowid])
-            .map_err(|e| e.to_string())?;
+        let affected = self.conn.execute(&query, params![rowid]).map_err(engine)?;
         if affected == 0 {
-            return Err("No record was deleted. rowid may be invalid.".into());
+            return Err(DbError::NotDeleted);
         }
         Ok(())
     }
@@ -317,12 +344,12 @@ impl DatabaseManager {
         name: &str,
         cols: &[ColumnDef],
         fks: &[ForeignKeyDef],
-    ) -> Result<(), String> {
+    ) -> Result<(), DbError> {
         if name.trim().is_empty() {
-            return Err("Table name cannot be empty.".into());
+            return Err(DbError::EmptyTableName);
         }
         if cols.is_empty() {
-            return Err("Table must have at least one column.".into());
+            return Err(DbError::NoColumns);
         }
         let safe_name = Self::escape(name);
         let mut defs: Vec<String> = cols
@@ -350,39 +377,37 @@ impl DatabaseManager {
             ));
         }
         let query = format!("CREATE TABLE {safe_name} ({})", defs.join(", "));
-        self.conn.execute(&query, []).map_err(|e| e.to_string())?;
+        self.conn.execute(&query, []).map_err(engine)?;
         Ok(())
     }
 
-    pub fn rename_table(&self, old: &str, new: &str) -> Result<(), String> {
+    pub fn rename_table(&self, old: &str, new: &str) -> Result<(), DbError> {
         let query = format!(
             "ALTER TABLE {} RENAME TO {}",
             Self::escape(old),
             Self::escape(new)
         );
-        self.conn.execute(&query, []).map_err(|e| e.to_string())?;
+        self.conn.execute(&query, []).map_err(engine)?;
         Ok(())
     }
 
-    pub fn drop_table(&self, name: &str) -> Result<(), String> {
+    pub fn drop_table(&self, name: &str) -> Result<(), DbError> {
         let query = format!("DROP TABLE {}", Self::escape(name));
-        self.conn.execute(&query, []).map_err(|e| e.to_string())?;
+        self.conn.execute(&query, []).map_err(engine)?;
         Ok(())
     }
 
-    pub fn vacuum(&self) -> Result<(), String> {
-        self.conn
-            .execute_batch("VACUUM;")
-            .map_err(|e| e.to_string())
+    pub fn vacuum(&self) -> Result<(), DbError> {
+        self.conn.execute_batch("VACUUM;").map_err(engine)
     }
 
-    pub fn execute_query(&self, query: &str) -> Result<(Vec<String>, Vec<Vec<String>>), String> {
-        let mut stmt = self.conn.prepare(query).map_err(|e| e.to_string())?;
+    pub fn execute_query(&self, query: &str) -> Result<(Vec<String>, Vec<Vec<String>>), DbError> {
+        let mut stmt = self.conn.prepare(query).map_err(engine)?;
         let col_count = stmt.column_count();
         let col_names: Vec<String> = stmt.column_names().map(|s| s.to_string()).collect();
         if col_names.is_empty() {
             drop(stmt);
-            self.conn.execute(query, []).map_err(|e| e.to_string())?;
+            self.conn.execute(query, []).map_err(engine)?;
             return Ok((vec![], vec![]));
         }
         let rows: Vec<Vec<String>> = stmt
@@ -403,27 +428,27 @@ impl DatabaseManager {
                 }
                 Ok(vals)
             })
-            .map_err(|e| e.to_string())?
+            .map_err(engine)?
             .filter_map(|r| r.ok())
             .collect();
         Ok((col_names, rows))
     }
 
-    pub fn import_csv(&self, csv_path: &str, table_name: &str) -> Result<usize, String> {
+    pub fn import_csv(&self, csv_path: &str, table_name: &str) -> Result<usize, DbError> {
         let mut rdr = csv::ReaderBuilder::new()
             .delimiter(b';')
             .from_path(csv_path)
-            .map_err(|e| e.to_string())?;
+            .map_err(csv_error)?;
 
         let headers: Vec<String> = rdr
             .headers()
-            .map_err(|e| e.to_string())?
+            .map_err(csv_error)?
             .iter()
             .map(|h| h.trim().to_string())
             .collect();
 
         if headers.is_empty() {
-            return Err("CSV file is empty or has no headers.".into());
+            return Err(DbError::CsvNoHeaders);
         }
 
         let safe_table = Self::escape(table_name);
@@ -432,9 +457,7 @@ impl DatabaseManager {
             .map(|h| format!("{} TEXT", Self::escape(h)))
             .collect();
         let create_q = format!("CREATE TABLE {safe_table} ({})", col_defs.join(", "));
-        self.conn
-            .execute(&create_q, [])
-            .map_err(|e| e.to_string())?;
+        self.conn.execute(&create_q, []).map_err(engine)?;
 
         let escaped_cols: Vec<String> = headers.iter().map(|h| Self::escape(h)).collect();
         let placeholders = vec!["?"; headers.len()].join(", ");
@@ -445,17 +468,17 @@ impl DatabaseManager {
 
         let mut count = 0;
         for result in rdr.records() {
-            let record = result.map_err(|e| e.to_string())?;
+            let record = result.map_err(csv_error)?;
             let vals: Vec<&str> = record.iter().collect();
             self.conn
                 .execute(&insert_q, rusqlite::params_from_iter(vals.iter()))
-                .map_err(|e| e.to_string())?;
+                .map_err(engine)?;
             count += 1;
         }
         Ok(count)
     }
 
-    pub fn get_column_stats(&self, table: &str, col: &str) -> Result<ColumnStats, String> {
+    pub fn get_column_stats(&self, table: &str, col: &str) -> Result<ColumnStats, DbError> {
         let safe_table = Self::escape(table);
         let safe_col = Self::escape(col);
 
@@ -478,13 +501,13 @@ impl DatabaseManager {
                 stats.avg_value = row.get::<_, Option<f64>>(6).unwrap_or(None);
                 Ok(())
             })
-            .map_err(|e| e.to_string())?;
+            .map_err(engine)?;
 
         let top_query = format!(
             "SELECT {safe_col}, COUNT(*) as freq FROM {safe_table} \
              WHERE {safe_col} IS NOT NULL GROUP BY {safe_col} ORDER BY freq DESC LIMIT 10"
         );
-        let mut stmt = self.conn.prepare(&top_query).map_err(|e| e.to_string())?;
+        let mut stmt = self.conn.prepare(&top_query).map_err(engine)?;
         stats.top_values = stmt
             .query_map([], |row| {
                 Ok((
@@ -492,14 +515,14 @@ impl DatabaseManager {
                     row.get::<_, i64>(1).unwrap_or(0),
                 ))
             })
-            .map_err(|e| e.to_string())?
+            .map_err(engine)?
             .filter_map(|r| r.ok())
             .collect();
 
         Ok(stats)
     }
 
-    fn validate_data(&self, table: &str, data: &[(String, String)]) -> Result<(), String> {
+    fn validate_data(&self, table: &str, data: &[(String, String)]) -> Result<(), DbError> {
         let types = self.get_column_types(table).unwrap_or_default();
         for (col, val) in data {
             if val.is_empty() {
@@ -508,15 +531,19 @@ impl DatabaseManager {
             if let Some((_, dtype)) = types.iter().find(|(c, _)| c == col) {
                 let up = dtype.to_uppercase();
                 if up.contains("INT") {
-                    val.parse::<i64>().map_err(|_| {
-                        format!("Column '{col}' ({dtype}) expects an integer, got '{val}'.")
+                    val.parse::<i64>().map_err(|_| DbError::NotInteger {
+                        column: col.clone(),
+                        col_type: dtype.clone(),
+                        value: val.clone(),
                     })?;
                 } else if ["REAL", "FLOAT", "DOUBLE", "DECIMAL", "NUMERIC"]
                     .iter()
                     .any(|t| up.contains(t))
                 {
-                    val.parse::<f64>().map_err(|_| {
-                        format!("Column '{col}' ({dtype}) expects a number, got '{val}'.")
+                    val.parse::<f64>().map_err(|_| DbError::NotNumber {
+                        column: col.clone(),
+                        col_type: dtype.clone(),
+                        value: val.clone(),
                     })?;
                 }
             }
@@ -524,3 +551,7 @@ impl DatabaseManager {
         Ok(())
     }
 }
+
+#[cfg(test)]
+#[path = "db_tests.rs"]
+mod tests;

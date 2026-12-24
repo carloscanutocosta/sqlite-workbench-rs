@@ -18,10 +18,9 @@ Correções, testes, traduções e melhorias à documentação são bem-vindos. 
 ## Roadmap e ficheiros locais
 
 - O [ROADMAP.md](ROADMAP.md) diz o que o projeto prevê implementar e o estado de cada entrada: `[ ]` planeado, `[~]` em curso (com a issue), `[x]` feito (com o PR). Uma ideia nova entra por PR no roadmap; quando começa, abre-se a issue.
-- `.tmp/` guarda ficheiros temporários (textos de commit e de PR, planos) e a memória local do projeto, em `.tmp/NOTES.md`. As bases de dados de teste locais ficam em `.tmp/test/`.
-- `.artifacts/` guarda o que os testes geram, como PDF e outros documentos.
-- As duas pastas estão no `.gitignore`: nunca são versionadas. O que tiver de ser partilhado vai para o roadmap ou para uma issue.
-- **Limpa o `.tmp/` à medida:** apaga o que criaste logo que deixe de ser preciso: o texto de uma issue, de um commit ou de um PR, depois de usado; um plano, depois de o PR ser integrado (antes, passa as decisões para um ADR e as lições para onde couberem). Ficam a memória (`.tmp/NOTES.md`), as bases de teste (`.tmp/test/`), os modelos (`_modelo.md`) e os registos que se acumulam (`metricas.csv`).
+- `.tmp/` guarda ficheiros temporários (textos de commit e de PR, planos) e a memória local do projeto, em `.tmp/NOTES.md`. As bases de dados de teste locais e o que os testes geram, como PDF e outros documentos, ficam em `.tmp/test/`.
+- O `.tmp/` está no `.gitignore`: nunca é versionado. O que tiver de ser partilhado vai para o roadmap ou para uma issue.
+- **Limpa o `.tmp/` à medida:** apaga o que criaste logo que deixe de ser preciso: o texto de uma issue, de um commit ou de um PR, depois de usado; um plano, depois de o PR ser integrado (antes, passa as decisões para um ADR e as lições para onde couberem). Ficam a memória (`.tmp/NOTES.md`), a pasta de testes (`.tmp/test/`), os modelos (`_modelo.md`) e os registos que se acumulam (`metricas.csv`).
 
 ## Branches e commits
 
