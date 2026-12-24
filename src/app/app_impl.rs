@@ -171,7 +171,7 @@ impl App {
         };
 
         if let Some(db) = &self.db {
-            self.schema_text = db.get_table_schema(&name);
+            self.schema_text = db.get_table_schema(&name).unwrap_or_default();
             let cols = db.get_columns(&name).unwrap_or_default();
             self.filter_col_options = std::iter::once(self.t().all_columns.to_string())
                 .chain(cols)

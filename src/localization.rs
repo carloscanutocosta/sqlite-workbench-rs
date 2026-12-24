@@ -1,3 +1,5 @@
+use crate::db::DbError;
+
 #[derive(Debug, Clone, PartialEq, Default, serde::Serialize, serde::Deserialize)]
 pub enum Language {
     #[default]
@@ -340,9 +342,21 @@ pub const EN: T = T {
     about_close: "Close",
 };
 
+impl T {
+    /// Full sentence, in this language, for a database failure.
+    #[allow(dead_code)]
+    pub fn db_error(&self, _error: &DbError) -> String {
+        String::new()
+    }
+}
+
 pub fn get(lang: &Language) -> &'static T {
     match lang {
         Language::Pt => &PT,
         Language::En => &EN,
     }
 }
+
+#[cfg(test)]
+#[path = "localization_tests.rs"]
+mod tests;

@@ -3,7 +3,7 @@ use std::sync::{Arc, Mutex};
 
 use serde::{Deserialize, Serialize};
 
-use crate::db::{ColumnStats, DatabaseManager, FilterConfig};
+use crate::db::{ColumnStats, DatabaseManager, DbError, FilterConfig};
 use crate::dialogs::{CreateTableDialog, EditRecordDialog, ErdWindow};
 use crate::localization::Language;
 
@@ -55,12 +55,12 @@ pub struct StatsState {
     pub current_col: String,
     pub result: Option<Vec<(String, ColumnStats)>>,
     pub total_rows: i64,
-    pub error: Option<String>,
+    pub error: Option<DbError>,
 }
 
-pub type AsyncStatsResult = Arc<Mutex<Option<Result<(Vec<(String, ColumnStats)>, i64), String>>>>;
-pub type AsyncTableData = Arc<Mutex<Option<Result<(Vec<String>, Vec<Vec<String>>), String>>>>;
-pub type AsyncRowCount = Arc<Mutex<Option<Result<i64, String>>>>;
+pub type AsyncStatsResult = Arc<Mutex<Option<Result<(Vec<(String, ColumnStats)>, i64), DbError>>>>;
+pub type AsyncTableData = Arc<Mutex<Option<Result<(Vec<String>, Vec<Vec<String>>), DbError>>>>;
+pub type AsyncRowCount = Arc<Mutex<Option<Result<i64, DbError>>>>;
 
 pub struct App {
     pub settings: Settings,
@@ -101,7 +101,7 @@ pub struct App {
     pub(super) sql_input: String,
     pub(super) sql_columns: Vec<String>,
     pub(super) sql_rows: Vec<Vec<String>>,
-    pub(super) sql_error: Option<String>,
+    pub(super) sql_error: Option<DbError>,
     pub(super) sql_autocomplete: Vec<String>,
     pub(super) history: VecDeque<String>,
     pub(super) favorites: Vec<String>,
