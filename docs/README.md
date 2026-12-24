@@ -2,7 +2,7 @@
 
 Esta pasta guarda a documentação do projeto: a conceção, a arquitetura, as decisões, os guias e os manuais.
 
-Na raiz do repositório ficam só os ficheiros que as ferramentas e as convenções procuram lá: o `README.md`, o `CONTRIBUTING.md`, o `SECURITY.md`, o `CHANGELOG.md`, o `ROADMAP.md` e o `ARCHITECTURE.md`. O `ARCHITECTURE.md` é o resumo da arquitetura e liga para o detalhe, que fica em `architecture/`.
+Na raiz do repositório ficam só os ficheiros que as ferramentas e as convenções procuram lá: o `README.md`, o `CONTRIBUTING.md`, o `SECURITY.md`, o `CHANGELOG.md`, o `ROADMAP.md` e o `ARCHITECTURE.md`. O `ARCHITECTURE.md` é o resumo da arquitetura e liga para o detalhe, que fica em `architecture/`. A licença existe só em inglês (`LICENSE`): as outras versões linguísticas da EUPL têm igual valor e estão na [página oficial](https://interoperable-europe.ec.europa.eu/collection/eupl/eupl-text-eupl-12).
 
 ## O que vai para aqui
 
@@ -16,6 +16,7 @@ Na raiz do repositório ficam só os ficheiros que as ferramentas e as convenç�
 | Manuais | `manuals/user/`, `manuals/reference/`, `manuals/development/` | usar o programa (tarefas); consultar a configuração e os ficheiros; preparar o ambiente e contribuir |
 | Testes e evidência | `test-strategy.md`, `evidence/` | o que se testa e como; o que foi verificado, onde e com que resultado |
 | Operação | `runbooks/` | o que fazer quando algo acontece |
+| Traduções | `i18n/` | o README noutras línguas, com o código da língua no nome |
 
 **Manuais:** cada um é uma pasta com um `README.md` de entrada. Com mais de três capítulos, o `README.md` fica com o índice e os capítulos passam a `NN-<tema>.md`. Os manuais descrevem o estado atual; as mudanças vão para o `CHANGELOG.md`.
 
@@ -37,4 +38,5 @@ Na raiz do repositório ficam só os ficheiros que as ferramentas e as convenç�
 - [Guia de instalação](guia-de-instalacao.md): descarregar e abrir a aplicação
 - [Manual do utilizador](manuals/user/): as tarefas, passo a passo
 - [Referência](manuals/reference/): a configuração, os ficheiros, os formatos e os atalhos
+- README em [português](i18n/README.pt-PT.md) e em [francês](i18n/README.fr.md): traduções do [README](../README.md)
 - [Roadmap](../ROADMAP.md) e [Changelog](../CHANGELOG.md): o que se prevê e o que mudou

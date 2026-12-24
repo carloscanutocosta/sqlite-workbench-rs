@@ -1,6 +1,6 @@
 # SQLite Workbench
 
-> **Português** · **[English](README.md)** · **[Français](README.fr.md)**
+> **Português** · **[English](../../README.md)** · **[Français](README.fr.md)**
 
 Aplicação de ambiente de trabalho para explorar e editar bases de dados SQLite, desenvolvida em Rust com [egui](https://github.com/emilk/egui).
 
@@ -22,13 +22,13 @@ Aplicação de ambiente de trabalho para explorar e editar bases de dados SQLite
 
 ## Instalar
 
-Descarrega a versão mais recente em [Releases](https://github.com/carloscanutocosta/sqlite-workbench-rs/releases): o executável ou um ZIP para Windows, ou um TAR.GZ para Linux, com um `SHA256SUMS.txt` para os confirmar. A aplicação é portátil: extrai o ficheiro e abre o `sqlite-workbench-rs`. Passo a passo: [guia de instalação](docs/guia-de-instalacao.md).
+Descarrega a versão mais recente em [Releases](https://github.com/carloscanutocosta/sqlite-workbench-rs/releases): o executável ou um ZIP para Windows, ou um TAR.GZ para Linux, com um `SHA256SUMS.txt` para os confirmar. A aplicação é portátil: extrai o ficheiro e abre o `sqlite-workbench-rs`. Passo a passo: [guia de instalação](../guia-de-instalacao.md).
 
 O executável de Windows não tem assinatura digital, por isso o SmartScreen pode mostrar um aviso na primeira vez.
 
 ## Usar
 
-Abre uma base de dados em **Ficheiro → Carregar .DB**. As tarefas estão no [manual do utilizador](docs/manuals/user/).
+Abre uma base de dados em **Ficheiro → Carregar .DB**. As tarefas estão no [manual do utilizador](../manuals/user/).
 
 | Atalho | Ação |
 |--------|------|
@@ -45,12 +45,12 @@ cargo run --release        # compilar e executar
 ./scripts/verificar.sh     # o que a CI verifica: fmt, Clippy, testes, cargo deny, segredos
 ```
 
-Vê o [CONTRIBUTING.md](CONTRIBUTING.md) e o [guia de desenvolvimento](docs/manuals/development/).
+Vê o [CONTRIBUTING.md](../../CONTRIBUTING.md) e o [guia de desenvolvimento](../manuals/development/).
 
 ## Documentação e decisões
 
-A documentação do projeto está em [docs/](docs/README.md). As decisões estão em [docs/adr](docs/adr); o que se prevê fazer está no [ROADMAP](ROADMAP.md) e o que mudou no [CHANGELOG](CHANGELOG.md).
+A documentação do projeto está em [docs/](../README.md). As decisões estão em [docs/adr](../adr); o que se prevê fazer está no [ROADMAP](../../ROADMAP.md) e o que mudou no [CHANGELOG](../../CHANGELOG.md).
 
 ## Licença
 
-Licenciado ao abrigo da [Licença Pública da União Europeia v1.2](LICENSE.pt-PT) (EUPL-1.2).
+Licenciado ao abrigo da [Licença Pública da União Europeia v1.2](https://interoperable-europe.ec.europa.eu/collection/eupl/eupl-text-eupl-12) (EUPL-1.2).
