@@ -77,7 +77,7 @@ fn wrong_types_carry_column_type_and_value() {
 
 #[test]
 fn importing_an_empty_csv_reports_missing_headers() {
-    let dir = Path::new(env!("CARGO_MANIFEST_DIR")).join(".artifacts");
+    let dir = Path::new(env!("CARGO_MANIFEST_DIR")).join(".tmp/test");
     std::fs::create_dir_all(&dir).unwrap();
     let path = dir.join("empty.csv");
     std::fs::write(&path, "").unwrap();

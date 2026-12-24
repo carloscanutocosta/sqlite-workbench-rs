@@ -17,9 +17,8 @@ Thumbs.db
 target/
 dist/
 
-# Locais, nunca versionados: temporários e memória (.tmp/NOTES.md), artefactos de teste
+# Locais, nunca versionados: temporários, memória (.tmp/NOTES.md) e artefactos de teste
 .tmp/
-.artifacts/
 
 # Ficheiros que a aplicação escreve na pasta atual (ver docs/manuals/reference/)
 settings.json
