@@ -6,10 +6,13 @@ As alterações deste projeto, da mais recente para a mais antiga. O formato seg
 
 ### Mudado
 
+- Os textos que ficavam sempre em inglês (temas, filtros das janelas de ficheiros, dica do editor SQL, favoritos) seguem a língua escolhida (#21).
+- As frases com quantidades concordam com o número («1 linha», «2 linhas»), e as médias e percentagens das estatísticas usam vírgula decimal em português (#21).
 - As mensagens de erro da própria aplicação sobre a base de dados e a importação de CSV aparecem na língua escolhida; o detalhe devolvido pelo SQLite ou pelo leitor de CSV continua em inglês (#21).
 
 ### Corrigido
 
+- O aviso de exportação das estatísticas passa a dizer para onde o ficheiro foi (#21).
 - Filtrar por uma coluna chamada `All` ou `Todos` pesquisava em todas as colunas (#21).
 
 ## [0.1.3] — 2026-12-08

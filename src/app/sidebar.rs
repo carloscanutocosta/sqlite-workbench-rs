@@ -1,6 +1,7 @@
 use egui::{Color32, RichText, ScrollArea, Ui};
 
 use super::App;
+use crate::localization::fill;
 
 impl App {
     pub(super) fn show_sidebar(&mut self, ui: &mut Ui, _ctx: &egui::Context) {
@@ -37,7 +38,7 @@ impl App {
                 .map(|n| n.to_string_lossy().to_string())
                 .unwrap_or_default();
             ui.label(
-                RichText::new(format!("{} {filename}", self.t().file_loaded))
+                RichText::new(fill(self.t().file_loaded, &[("file", &filename)]))
                     .small()
                     .color(Color32::GRAY),
             );

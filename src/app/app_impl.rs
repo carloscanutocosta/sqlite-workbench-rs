@@ -3,6 +3,7 @@ use std::collections::VecDeque;
 use crate::db::{DbError, FilterConfig};
 use crate::localization;
 
+use super::error_text::db_error;
 use super::{ActiveTab, App, AppTheme, StatsState};
 
 impl App {
@@ -49,6 +50,10 @@ impl App {
 
         let rows_per_page_str = settings.rows_per_page.to_string();
 
+        let sql_input = format!(
+            "-- {}\nSELECT * FROM sqlite_master;",
+            localization::get(&settings.language).sql_hint
+        );
         Self {
             settings,
             settings_path,
@@ -79,7 +84,7 @@ impl App {
             stats_result_chan: None,
             stats_export_data: None,
             stats_total_rows: 0,
-            sql_input: "-- SQL Query\nSELECT * FROM sqlite_master;".into(),
+            sql_input,
             sql_columns: vec![],
             sql_rows: vec![],
             sql_error: None,
@@ -133,8 +138,15 @@ impl App {
     }
 
     pub(super) fn toast_db_error(&mut self, error: &DbError) {
-        let t = self.t();
-        self.toast(format!("{}: {}", t.error, t.db_error(error)));
+        self.toast_error(&db_error(self.t(), error));
+    }
+
+    pub(super) fn toast_error(&mut self, detail: &dyn std::fmt::Display) {
+        let detail = detail.to_string();
+        self.toast(localization::fill(
+            self.t().error_with_detail,
+            &[("detail", &detail)],
+        ));
     }
 
     pub(super) fn toast(&mut self, msg: impl Into<String>) {

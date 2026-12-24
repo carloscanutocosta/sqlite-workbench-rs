@@ -74,7 +74,7 @@ A pessoa usa a aplicação para abrir um ficheiro SQLite no seu computador. A ap
 ## Riscos e questões em aberto
 
 - Os ficheiros de preferências ficam na pasta atual, contra a convenção de onde guardar os ficheiros.
-- `src/db.rs` não tem testes automáticos.
+- Os testes do `src/db.rs` cobrem os erros e o filtro, não todas as operações.
 
 ## Onde está no código
 
@@ -83,6 +83,6 @@ A pessoa usa a aplicação para abrir um ficheiro SQLite no seu computador. A ap
 | Arranque e janela | `src/main.rs` | — |
 | Interface | `src/app/` (um ficheiro por separador e painel) | `cargo test` (menus de contexto e confirmação, em `src/app/dialogs_ui.rs`) |
 | Diálogos e diagrama ER | `src/dialogs.rs` | — |
-| Acesso aos dados | `src/db.rs` | — |
-| Textos da interface | `src/localization.rs` | — |
+| Acesso aos dados | `src/db.rs` | `cargo test` (`src/db_tests.rs`) |
+| Textos da interface | `src/localization.rs` | `cargo test` (`src/localization_tests.rs`) |
 | Ícone do Windows | `build.rs` | — |

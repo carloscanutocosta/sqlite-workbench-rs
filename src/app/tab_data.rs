@@ -82,15 +82,7 @@ impl App {
                 self.start_data_load(p, false);
             }
 
-            ui.label(format!(
-                "{} {} {} {}  ({} {})",
-                t.tab_data,
-                self.current_page,
-                t.page_of,
-                self.total_pages,
-                self.total_rows,
-                t.lines
-            ));
+            ui.label(t.page_summary(self.current_page, self.total_pages, self.total_rows));
 
             if ui
                 .add_enabled(

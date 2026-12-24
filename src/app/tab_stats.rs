@@ -1,17 +1,15 @@
 use egui::{Color32, RichText, ScrollArea, Ui};
 
+use super::error_text::db_error;
 use super::App;
+use crate::localization::fill;
 
 impl App {
     pub(super) fn show_stats_tab(&mut self, ui: &mut Ui) {
         if self.stats.loading {
             ui.horizontal(|ui| {
                 ui.spinner();
-                ui.label(format!(
-                    "{} {}",
-                    self.t().calculating_stats,
-                    self.stats.current_col
-                ));
+                ui.label(self.t().calculating_stats);
             });
             if ui.button(self.t().cancel).clicked() {
                 self.stats.cancelled = true;
@@ -22,7 +20,10 @@ impl App {
         if let Some(ref err) = self.stats.error.clone() {
             ui.colored_label(
                 Color32::RED,
-                format!("{} {}", self.t().stats_error, self.t().db_error(err)),
+                fill(
+                    self.t().stats_error,
+                    &[("detail", &db_error(self.t(), err))],
+                ),
             );
             return;
         }
@@ -38,28 +39,33 @@ impl App {
         if let Some(ref data) = self.stats.result.clone() {
             let total = self.stats.total_rows;
             ScrollArea::vertical().show(ui, |ui| {
-                ui.label(
-                    RichText::new(format!(
-                        "{} {table}  —  {total} {}",
-                        self.t().stats_table,
-                        self.t().lines
-                    ))
-                    .strong(),
-                );
+                ui.label(RichText::new(self.t().stats_title(&table, total)).strong());
                 ui.separator();
                 for (col, s) in data {
                     ui.collapsing(format!("[{col}]"), |ui| {
-                        ui.label(format!("{} {}", self.t().stats_filled, s.non_null_count));
-                        ui.label(format!("{} {}", self.t().stats_empty, s.null_count));
-                        ui.label(format!("{} {}", self.t().stats_unique, s.unique_count));
+                        ui.label(fill(
+                            self.t().stats_filled,
+                            &[("count", &s.non_null_count.to_string())],
+                        ));
+                        ui.label(fill(
+                            self.t().stats_empty,
+                            &[("count", &s.null_count.to_string())],
+                        ));
+                        ui.label(fill(
+                            self.t().stats_unique,
+                            &[("count", &s.unique_count.to_string())],
+                        ));
                         if let Some(ref v) = s.min_value {
-                            ui.label(format!("{} {v}", self.t().stats_min));
+                            ui.label(fill(self.t().stats_min, &[("value", v)]));
                         }
                         if let Some(ref v) = s.max_value {
-                            ui.label(format!("{} {v}", self.t().stats_max));
+                            ui.label(fill(self.t().stats_max, &[("value", v)]));
                         }
                         if let Some(a) = s.avg_value {
-                            ui.label(format!("{} {:.4}", self.t().stats_avg, a));
+                            ui.label(fill(
+                                self.t().stats_avg,
+                                &[("value", &self.t().decimal(a, 4))],
+                            ));
                         }
                         if !s.top_values.is_empty() {
                             ui.label(self.t().stats_top_values);
@@ -69,7 +75,10 @@ impl App {
                                 } else {
                                     0.0
                                 };
-                                ui.label(format!("  {val:<15}  {count}  ({pct:.1}%)"));
+                                ui.label(format!(
+                                    "  {val:<15}  {count}  ({}%)",
+                                    self.t().decimal(pct, 1)
+                                ));
                             }
                         }
                     });

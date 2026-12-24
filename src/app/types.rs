@@ -52,7 +52,6 @@ pub enum ActiveTab {
 pub struct StatsState {
     pub loading: bool,
     pub cancelled: bool,
-    pub current_col: String,
     pub result: Option<Vec<(String, ColumnStats)>>,
     pub total_rows: i64,
     pub error: Option<DbError>,

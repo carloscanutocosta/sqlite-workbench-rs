@@ -1,5 +1,3 @@
-use crate::db::DbError;
-
 #[derive(Debug, Clone, PartialEq, Default, serde::Serialize, serde::Deserialize)]
 pub enum Language {
     #[default]
@@ -7,12 +5,30 @@ pub enum Language {
     En,
 }
 
-/// Declares the catalogue struct and lets every entry be visited by its key.
+/// Declares the catalogue struct, so that every entry can be visited by its key.
 macro_rules! catalogue {
     ($($key:ident),* $(,)?) => {
         #[allow(dead_code)]
         pub struct T {
+            /// Not a text: kept out of the entries and of the pseudolocale.
+            pub decimal_mark: char,
             $(pub $key: &'static str,)*
+        }
+
+        impl T {
+            /// Every key with its text in this language.
+            #[cfg(test)]
+            pub fn entries(&self) -> Vec<(&'static str, &'static str)> {
+                vec![$((stringify!($key), self.$key),)*]
+            }
+
+            #[cfg(any(debug_assertions, test))]
+            fn map(&self, change: impl Fn(&str) -> &'static str) -> T {
+                T {
+                    decimal_mark: self.decimal_mark,
+                    $($key: change(self.$key),)*
+                }
+            }
         }
     };
 }
@@ -41,8 +57,6 @@ catalogue! {
     clear_btn,
     prev,
     next,
-    page_of,
-    lines,
     exec_sql,
     tab_history,
     tab_favorites,
@@ -55,7 +69,6 @@ catalogue! {
     success,
     confirm,
     db_empty_warning,
-    restart_msg,
     load_db_first,
     enter_table_name,
     vacuum_confirm,
@@ -74,7 +87,6 @@ catalogue! {
     edit_values,
     fill_values,
     rename_table_prompt,
-    stats_table,
     stats_filled,
     stats_empty,
     stats_top_values,
@@ -86,7 +98,6 @@ catalogue! {
     select_csv_title,
     table_name_title,
     calculating_stats,
-    processing_column,
     op_cancelled,
     stats_unique,
     stats_min,
@@ -139,9 +150,25 @@ catalogue! {
     err_csv,
     err_engine,
     schema_unavailable,
+    theme_dark,
+    theme_light,
+    add_to_favorites,
+    sql_hint,
+    filter_sqlite,
+    filter_csv,
+    filter_all_files,
+    new_db_file,
+    error_with_detail,
+    page_summary,
+    rows_one,
+    rows_other,
+    imported_one,
+    imported_other,
+    stats_title,
 }
 
 pub const PT: T = T {
+    decimal_mark: ',',
     app_title: "SQLite Workbench",
     db_explorer: "Explorador DB",
     new_db: "Nova DB",
@@ -165,8 +192,6 @@ pub const PT: T = T {
     clear_btn: "Limpar",
     prev: "Anterior",
     next: "Próxima",
-    page_of: "de",
-    lines: "linhas",
     exec_sql: "Executar",
     tab_history: "Histórico",
     tab_favorites: "Favoritos",
@@ -179,13 +204,12 @@ pub const PT: T = T {
     success: "Sucesso",
     confirm: "Confirmar",
     db_empty_warning: "A base de dados está vazia. Pode importar um CSV.",
-    restart_msg: "Reinicie a aplicação para aplicar o novo idioma.",
     load_db_first: "Carregue uma base de dados primeiro.",
     enter_table_name: "Nome da nova tabela:",
     vacuum_confirm: "Deseja compactar a base de dados (VACUUM)?",
     vacuum_success: "A base de dados foi compactada com sucesso.",
-    confirm_delete_record: "Tem a certeza que quer apagar o registo com rowid {}?",
-    confirm_delete_table: "Tem a certeza que quer apagar a tabela '{}'?",
+    confirm_delete_record: "Tem a certeza que quer apagar o registo com rowid {rowid}?",
+    confirm_delete_table: "Tem a certeza que quer apagar a tabela '{table}'?",
     drop_table_warning: "Esta ação é irreversível: a tabela e todos os seus dados serão apagados.",
     delete_record_warning: "Esta ação é irreversível: o registo será apagado definitivamente.",
     record_updated: "Registo atualizado.",
@@ -197,26 +221,24 @@ pub const PT: T = T {
     insert: "Inserir",
     edit_values: "Editar Valores",
     fill_values: "Preencher Valores",
-    rename_table_prompt: "Novo nome para a tabela:",
-    stats_table: "Tabela:",
-    stats_filled: "preenchidos:",
-    stats_empty: "vazios:",
+    rename_table_prompt: "Novo nome para a tabela '{table}':",
+    stats_filled: "preenchidos: {count}",
+    stats_empty: "vazios: {count}",
     stats_top_values: "top valores:",
     stats_no_data: "sem dados",
-    stats_error: "Erro ao gerar estatísticas:",
-    export_error: "Erro ao exportar:",
-    file_loaded: "Ficheiro:",
-    table_label: "Tabela:",
+    stats_error: "Erro ao gerar estatísticas: {detail}",
+    export_error: "Erro ao exportar: {detail}",
+    file_loaded: "Ficheiro: {file}",
+    table_label: "Tabela: {table}",
     select_csv_title: "Selecionar Ficheiro CSV",
     table_name_title: "Nome da Tabela",
     calculating_stats: "A calcular estatísticas...",
-    processing_column: "A processar coluna:",
     op_cancelled: "Operação cancelada.",
-    stats_unique: "únicos:",
-    stats_min: "min:",
-    stats_max: "max:",
-    stats_avg: "média:",
-    stats_saved: "Estatísticas exportadas para:",
+    stats_unique: "únicos: {count}",
+    stats_min: "min: {value}",
+    stats_max: "max: {value}",
+    stats_avg: "média: {value}",
+    stats_saved: "Estatísticas exportadas para: {path}",
     create_table_title: "Criar Nova Tabela",
     columns: "Colunas",
     add_column: "+ Coluna",
@@ -265,9 +287,25 @@ pub const PT: T = T {
     err_csv: "Erro no ficheiro CSV: {detail}",
     err_engine: "{detail}",
     schema_unavailable: "-- Esquema não disponível.",
+    theme_dark: "Escuro",
+    theme_light: "Claro",
+    add_to_favorites: "Adicionar aos favoritos",
+    sql_hint: "Consulta SQL",
+    filter_sqlite: "Base de dados SQLite",
+    filter_csv: "Ficheiros CSV",
+    filter_all_files: "Todos os ficheiros",
+    new_db_file: "nova_base.db",
+    error_with_detail: "Erro: {detail}",
+    page_summary: "Página {page} de {pages} ({rows})",
+    rows_one: "{count} linha",
+    rows_other: "{count} linhas",
+    imported_one: "{count} linha importada",
+    imported_other: "{count} linhas importadas",
+    stats_title: "Tabela: {table} — {rows}",
 };
 
 pub const EN: T = T {
+    decimal_mark: '.',
     app_title: "SQLite Workbench",
     db_explorer: "DB Explorer",
     new_db: "New DB",
@@ -291,8 +329,6 @@ pub const EN: T = T {
     clear_btn: "Clear",
     prev: "Previous",
     next: "Next",
-    page_of: "of",
-    lines: "lines",
     exec_sql: "Execute",
     tab_history: "History",
     tab_favorites: "Favorites",
@@ -305,13 +341,12 @@ pub const EN: T = T {
     success: "Success",
     confirm: "Confirm",
     db_empty_warning: "The database is empty. You can import a CSV.",
-    restart_msg: "Restart the application to apply the new language.",
     load_db_first: "Please load a database first.",
     enter_table_name: "New table name:",
     vacuum_confirm: "Do you want to vacuum the database?",
     vacuum_success: "Database vacuumed successfully.",
-    confirm_delete_record: "Are you sure you want to delete record with rowid {}?",
-    confirm_delete_table: "Are you sure you want to delete table '{}'?",
+    confirm_delete_record: "Are you sure you want to delete record with rowid {rowid}?",
+    confirm_delete_table: "Are you sure you want to delete table '{table}'?",
     drop_table_warning: "This cannot be undone: the table and all its data will be deleted.",
     delete_record_warning: "This cannot be undone: the record will be permanently deleted.",
     record_updated: "Record updated.",
@@ -323,26 +358,24 @@ pub const EN: T = T {
     insert: "Insert",
     edit_values: "Edit Values",
     fill_values: "Fill in Values",
-    rename_table_prompt: "New name for table:",
-    stats_table: "Table:",
-    stats_filled: "filled:",
-    stats_empty: "empty:",
+    rename_table_prompt: "New name for table '{table}':",
+    stats_filled: "filled: {count}",
+    stats_empty: "empty: {count}",
     stats_top_values: "top values:",
     stats_no_data: "no data",
-    stats_error: "Error generating statistics:",
-    export_error: "Error exporting:",
-    file_loaded: "File:",
-    table_label: "Table:",
+    stats_error: "Error generating statistics: {detail}",
+    export_error: "Error exporting: {detail}",
+    file_loaded: "File: {file}",
+    table_label: "Table: {table}",
     select_csv_title: "Select CSV File",
     table_name_title: "Table Name",
     calculating_stats: "Calculating statistics...",
-    processing_column: "Processing column:",
     op_cancelled: "Operation cancelled.",
-    stats_unique: "unique:",
-    stats_min: "min:",
-    stats_max: "max:",
-    stats_avg: "avg:",
-    stats_saved: "Statistics exported to:",
+    stats_unique: "unique: {count}",
+    stats_min: "min: {value}",
+    stats_max: "max: {value}",
+    stats_avg: "avg: {value}",
+    stats_saved: "Statistics exported to: {path}",
     create_table_title: "Create New Table",
     columns: "Columns",
     add_column: "+ Column",
@@ -389,77 +422,108 @@ pub const EN: T = T {
     err_csv: "CSV file error: {detail}",
     err_engine: "{detail}",
     schema_unavailable: "-- Schema not available.",
+    theme_dark: "Dark",
+    theme_light: "Light",
+    add_to_favorites: "Add to favorites",
+    sql_hint: "SQL query",
+    filter_sqlite: "SQLite database",
+    filter_csv: "CSV files",
+    filter_all_files: "All files",
+    new_db_file: "new_database.db",
+    error_with_detail: "Error: {detail}",
+    page_summary: "Page {page} of {pages} ({rows})",
+    rows_one: "{count} row",
+    rows_other: "{count} rows",
+    imported_one: "{count} row imported",
+    imported_other: "{count} rows imported",
+    stats_title: "Table: {table} — {rows}",
 };
 
 impl T {
-    /// Full sentence, in this language, for a database failure.
-    pub fn db_error(&self, error: &DbError) -> String {
-        match error {
-            DbError::Open(detail) => fill(self.err_open, &[("detail", detail)]),
-            DbError::Pragmas(detail) => fill(self.err_pragmas, &[("detail", detail)]),
-            DbError::NoData => self.err_no_data.into(),
-            DbError::NotUpdated => self.err_not_updated.into(),
-            DbError::NotDeleted => self.err_not_deleted.into(),
-            DbError::EmptyTableName => self.err_empty_table_name.into(),
-            DbError::NoColumns => self.err_no_columns.into(),
-            DbError::CsvNoHeaders => self.err_csv_no_headers.into(),
-            DbError::NotInteger {
-                column,
-                col_type,
-                value,
-            } => fill(
-                self.err_not_integer,
-                &[("column", column), ("col_type", col_type), ("value", value)],
-            ),
-            DbError::NotNumber {
-                column,
-                col_type,
-                value,
-            } => fill(
-                self.err_not_number,
-                &[("column", column), ("col_type", col_type), ("value", value)],
-            ),
-            DbError::Csv(detail) => fill(self.err_csv, &[("detail", detail)]),
-            DbError::Engine(detail) => fill(self.err_engine, &[("detail", detail)]),
-        }
-    }
-}
-
-// Stubs for the tests; not implemented yet.
-#[allow(dead_code)]
-impl T {
-    /// Every key with its text in this language.
-    pub fn entries(&self) -> Vec<(&'static str, &'static str)> {
-        Vec::new()
+    pub fn page_summary(&self, page: usize, pages: usize, rows: i64) -> String {
+        fill(
+            self.page_summary,
+            &[
+                ("page", &page.to_string()),
+                ("pages", &pages.to_string()),
+                ("rows", &self.rows(rows)),
+            ],
+        )
     }
 
-    pub fn page_summary(&self, _page: usize, _pages: usize, _rows: i64) -> String {
-        String::new()
+    pub fn imported_summary(&self, rows: usize) -> String {
+        let template = if rows == 1 {
+            self.imported_one
+        } else {
+            self.imported_other
+        };
+        fill(template, &[("count", &rows.to_string())])
     }
 
-    pub fn imported_summary(&self, _rows: usize) -> String {
-        String::new()
-    }
-
-    pub fn stats_title(&self, _table: &str, _rows: i64) -> String {
-        String::new()
+    pub fn stats_title(&self, table: &str, rows: i64) -> String {
+        fill(
+            self.stats_title,
+            &[("table", table), ("rows", &self.rows(rows))],
+        )
     }
 
     /// A number computed by the application, with the decimal mark of the language.
-    pub fn decimal(&self, _value: f64, _decimals: usize) -> String {
-        String::new()
+    pub fn decimal(&self, value: f64, decimals: usize) -> String {
+        format!("{value:.decimals$}").replace('.', &self.decimal_mark.to_string())
+    }
+
+    /// In `pt-PT` and in English only 1 is singular; 0 takes the plural.
+    fn rows(&self, count: i64) -> String {
+        let template = if count == 1 {
+            self.rows_one
+        } else {
+            self.rows_other
+        };
+        fill(template, &[("count", &count.to_string())])
     }
 }
 
 /// Pseudolocalised copy of a catalogue: accented, longer and marked at both ends.
-#[allow(dead_code)]
-pub fn pseudo(_base: &T) -> &'static T {
-    &EN
+/// Text that stays plain on screen is not coming from the catalogue.
+#[cfg(any(debug_assertions, test))]
+pub fn pseudo(base: &T) -> &'static T {
+    Box::leak(Box::new(base.map(|text| pseudo_text(text).leak())))
+}
+
+#[cfg(any(debug_assertions, test))]
+fn pseudo_text(text: &str) -> String {
+    let mut in_parameter = false;
+    let accented: String = text
+        .chars()
+        .map(|c| {
+            match c {
+                '{' => in_parameter = true,
+                '}' => in_parameter = false,
+                _ if !in_parameter => return accent(c),
+                _ => {}
+            }
+            c
+        })
+        .collect();
+    let padding = "~".repeat(text.chars().count() * 2 / 5 + 1);
+    format!("[!! {accented}{padding} !!]")
+}
+
+/// Latin-1 only, so that the default egui fonts can draw every result.
+#[cfg(any(debug_assertions, test))]
+fn accent(c: char) -> char {
+    const PLAIN: &str = "aeiouyAEIOUYcnCN";
+    const ACCENTED: &str = "áéíóúýÁÉÍÓÚÝçñÇÑ";
+    PLAIN
+        .chars()
+        .position(|plain| plain == c)
+        .and_then(|i| ACCENTED.chars().nth(i))
+        .unwrap_or(c)
 }
 
 /// Replaces each `{name}` of the template in a single pass, so that braces inside a
 /// value are kept as they are.
-fn fill(template: &str, params: &[(&str, &str)]) -> String {
+pub fn fill(template: &str, params: &[(&str, &str)]) -> String {
     let mut out = String::new();
     let mut rest = template;
     while let Some(start) = rest.find('{') {
@@ -484,11 +548,20 @@ fn fill(template: &str, params: &[(&str, &str)]) -> String {
     out
 }
 
+/// The catalogue of a language. In debug builds, the `SQLITE_WORKBENCH_PSEUDO`
+/// environment variable replaces it with its pseudolocalised copy.
 pub fn get(lang: &Language) -> &'static T {
-    match lang {
+    let catalogue = match lang {
         Language::Pt => &PT,
         Language::En => &EN,
+    };
+    #[cfg(debug_assertions)]
+    if std::env::var_os("SQLITE_WORKBENCH_PSEUDO").is_some() {
+        static PSEUDO: std::sync::OnceLock<[&'static T; 2]> = std::sync::OnceLock::new();
+        let both = PSEUDO.get_or_init(|| [pseudo(&PT), pseudo(&EN)]);
+        return both[usize::from(*lang == Language::En)];
     }
+    catalogue
 }
 
 #[cfg(test)]

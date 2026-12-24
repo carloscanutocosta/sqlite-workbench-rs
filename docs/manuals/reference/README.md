@@ -12,7 +12,7 @@ As preferências guardam-se em `settings.json`, sempre que mudam em «Definiçõ
 
 | Chave | Tipo | Valores | Valor por omissão | Efeito |
 | --- | --- | --- | --- | --- |
-| `language` | texto | `"Pt"`, `"En"` | `"Pt"` | língua da interface; aplica-se depois de reiniciar |
+| `language` | texto | `"Pt"`, `"En"` | `"Pt"` | língua da interface |
 | `theme` | texto | `"Dark"`, `"Light"` | `"Dark"` | tema escuro ou claro |
 | `rows_per_page` | número | `100`, `500`, `1000`, `5000` | `1000` | linhas por página no separador «Dados» |
 
