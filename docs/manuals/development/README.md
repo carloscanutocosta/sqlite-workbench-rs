@@ -85,6 +85,7 @@ Um PR que muda o `release.yml` compila e testa os pacotes sem os publicar. Uma e
 
 - A aplicação não escreve logs. Os erros aparecem na janela, como aviso temporário.
 - A versão de desenvolvimento (`cargo run`) abre também a consola, em Windows; a de release não.
+- **Pseudolocalização:** `SQLITE_WORKBENCH_PSEUDO=1 cargo run` (Git Bash) ou `$env:SQLITE_WORKBENCH_PSEUDO=1; cargo run` (PowerShell) mostra os textos do catálogo acentuados, mais longos e entre `[!!` e `!!]`. Um texto que aparece normal está fora do catálogo; um que aparece sem o fim está cortado. Só existe na versão de desenvolvimento.
 
 ## Problemas conhecidos
 

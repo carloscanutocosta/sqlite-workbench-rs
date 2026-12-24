@@ -2,6 +2,7 @@ mod actions;
 mod app_impl;
 mod async_ops;
 mod dialogs_ui;
+mod error_text;
 mod sidebar;
 mod tab_data;
 mod tab_sql;

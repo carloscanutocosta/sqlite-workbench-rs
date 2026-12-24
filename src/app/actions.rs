@@ -1,19 +1,20 @@
 use super::{ActiveTab, App, InputAction, InputDialog};
 use crate::db::DatabaseManager;
 use crate::dialogs::{EditRecordDialog, ErdWindow};
+use crate::localization::fill;
 
 impl App {
     pub(super) fn create_new_db(&mut self) {
         let path = rfd::FileDialog::new()
-            .add_filter("SQLite Database", &["db", "sqlite", "sqlite3"])
-            .set_file_name("new_database.db")
+            .add_filter(self.t().filter_sqlite, &["db", "sqlite", "sqlite3"])
+            .set_file_name(self.t().new_db_file)
             .save_file();
 
         if let Some(p) = path {
             let path_str = p.to_string_lossy().to_string();
             if p.exists() {
                 if let Err(e) = std::fs::remove_file(&p) {
-                    self.toast(format!("{}: {e}", self.t().error));
+                    self.toast_error(&e);
                     return;
                 }
             }
@@ -35,8 +36,8 @@ impl App {
 
     pub(super) fn open_db_file(&mut self) {
         let path = rfd::FileDialog::new()
-            .add_filter("SQLite Database", &["db", "sqlite", "sqlite3"])
-            .add_filter("All Files", &["*"])
+            .add_filter(self.t().filter_sqlite, &["db", "sqlite", "sqlite3"])
+            .add_filter(self.t().filter_all_files, &["*"])
             .pick_file();
 
         if let Some(p) = path {
@@ -65,8 +66,8 @@ impl App {
             return;
         }
         let path = rfd::FileDialog::new()
-            .add_filter("CSV Files", &["csv"])
-            .add_filter("All Files", &["*"])
+            .add_filter(self.t().filter_csv, &["csv"])
+            .add_filter(self.t().filter_all_files, &["*"])
             .set_title(self.t().select_csv_title)
             .pick_file();
 
@@ -184,7 +185,7 @@ impl App {
             };
             match result {
                 Ok(()) => self.toast(self.t().export_success.to_string()),
-                Err(e) => self.toast(format!("{}: {e}", self.t().export_error)),
+                Err(e) => self.toast(fill(self.t().export_error, &[("detail", &e)])),
             }
         }
     }
@@ -256,10 +257,13 @@ impl App {
                     .collect();
                 match serde_json::to_string_pretty(&obj) {
                     Ok(s) => match std::fs::write(&p, s) {
-                        Ok(()) => self.toast(self.t().stats_saved.to_string()),
-                        Err(e) => self.toast(format!("{}: {e}", self.t().error)),
+                        Ok(()) => {
+                            let path = p.display().to_string();
+                            self.toast(fill(self.t().stats_saved, &[("path", &path)]))
+                        }
+                        Err(e) => self.toast_error(&e),
                     },
-                    Err(e) => self.toast(format!("{}: {e}", self.t().error)),
+                    Err(e) => self.toast_error(&e),
                 }
             }
         }

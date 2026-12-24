@@ -16,8 +16,8 @@ O que se testa, como, e o que fica de fora. Hoje os testes automáticos cobrem o
 
 | Nível | O que verifica | Ferramenta | Onde corre |
 | --- | --- | --- | --- |
-| Unitário | interação dos menus e diálogos, sem janela | `cargo test` | local e CI |
-| Integração | `src/db.rs` sobre uma base SQLite em memória | `cargo test` | por fazer |
+| Unitário | interação dos menus e diálogos, sem janela; frases, plurais e parâmetros do catálogo | `cargo test` | local e CI |
+| Integração | `src/db.rs` sobre uma base SQLite em memória: erros e filtro | `cargo test` | local e CI; as restantes operações por fazer |
 | Manual | os fluxos do [manual do utilizador](manuals/user/), os dois temas e as duas línguas | checklist abaixo | antes de cada versão |
 
 ## Ambientes
@@ -45,6 +45,7 @@ cargo test escape_cancels   # um só teste
 - [ ] importar um CSV e exportar para CSV e JSON
 - [ ] criar, renomear e apagar uma tabela; ver o diagrama ER
 - [ ] mudar de tema e de língua, e reiniciar
+- [ ] percorrer a interface com `SQLITE_WORKBENCH_PSEUDO=1`, à procura de texto fora do catálogo ou cortado
 
 ## Critérios para lançar uma versão
 
@@ -63,5 +64,5 @@ A evidência fica em `docs/evidence/`, um ficheiro por verificação. Estados: `
 
 ## Limitações conhecidas
 
-- `src/db.rs` não tem testes automáticos.
+- Os testes do `src/db.rs` cobrem os erros e o filtro, não todas as operações.
 - Em cada PR, os testes automáticos correm só em Linux; em Windows correm no `release.yml`, ao publicar uma versão, e no computador de quem desenvolve.

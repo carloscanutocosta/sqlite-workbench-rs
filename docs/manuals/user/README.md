@@ -26,7 +26,7 @@ Abre o executável. A janela mostra:
 - à esquerda, o «Explorador DB», com as ações rápidas e a lista de tabelas;
 - ao centro, «Nenhum ficheiro carregado.», até abrires uma base de dados.
 
-Em «Definições» escolhes a língua (português ou inglês), o tema (escuro ou claro) e as linhas por página. A língua nova aplica-se depois de reiniciar a aplicação.
+Em «Definições» escolhes a língua (português ou inglês), o tema (escuro ou claro) e as linhas por página. A língua nova aplica-se logo.
 
 ## Acessibilidade
 

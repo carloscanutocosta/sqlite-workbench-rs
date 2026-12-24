@@ -13,7 +13,7 @@ Correções, testes, traduções e melhorias à documentação são bem-vindos. 
 
 - Documentação em português de Portugal. O README tem também versões em inglês e em francês, que mudam no mesmo PR.
 - Mensagens de commit, títulos de PR e nomes no código em inglês. Os commits anteriores a dezembro de 2026 estão em português e ficam como estão.
-- A interface da aplicação existe em português e em inglês: um texto novo entra nas duas línguas, em `src/localization.rs`.
+- A interface da aplicação existe em português e em inglês: um texto novo entra nas duas línguas, em `src/localization.rs`, como frase completa com parâmetros nomeados (`{table}`).
 
 ## Roadmap e ficheiros locais
 

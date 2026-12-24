@@ -1,6 +1,7 @@
 use egui::{Color32, FontId, RichText, ScrollArea, Ui};
 use egui_extras::{Column, TableBuilder};
 
+use super::error_text::db_error;
 use super::App;
 
 impl App {
@@ -11,6 +12,7 @@ impl App {
 
         ui.columns(2, |cols| {
             cols[0].vertical(|ui| {
+                let hint = format!("-- {}", self.t().sql_hint);
                 ScrollArea::vertical()
                     .id_salt("sql_editor_scroll")
                     .max_height(editor_height)
@@ -20,7 +22,7 @@ impl App {
                                 .font(FontId::monospace(13.0))
                                 .desired_width(f32::INFINITY)
                                 .desired_rows(10)
-                                .hint_text("-- SQL Query"),
+                                .hint_text(hint.as_str()),
                         );
 
                         if resp.has_focus()
@@ -37,7 +39,11 @@ impl App {
                     {
                         self.run_query();
                     }
-                    if ui.button("★").on_hover_text("Add to favorites").clicked() {
+                    if ui
+                        .button("★")
+                        .on_hover_text(self.t().add_to_favorites)
+                        .clicked()
+                    {
                         let q = self.sql_input.trim().to_string();
                         if !q.is_empty() && !self.favorites.contains(&q) {
                             self.favorites.push(q);
@@ -47,7 +53,7 @@ impl App {
                 });
 
                 if let Some(ref err) = self.sql_error.clone() {
-                    ui.colored_label(Color32::RED, self.t().db_error(err));
+                    ui.colored_label(Color32::RED, db_error(self.t(), err));
                 }
 
                 ScrollArea::both()

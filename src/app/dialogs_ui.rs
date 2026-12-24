@@ -2,6 +2,7 @@ use egui::{Color32, RichText, Vec2};
 
 use super::{App, InputAction, InputDialog};
 use crate::db::{ColumnDef, ForeignKeyDef};
+use crate::localization::fill;
 
 /// Shows a floating popup at `pos`. Returns `true` when a click landed outside
 /// it, unless `just_opened` says that click is the one that opened the popup.
@@ -232,7 +233,7 @@ impl App {
         // ── Drop table confirmation ───────────────────────────────────────────
         if let Some(table) = self.confirm_drop_table.clone() {
             let t = self.t();
-            let message = t.confirm_delete_table.replace("{}", &table);
+            let message = fill(t.confirm_delete_table, &[("table", &table)]);
             let answer = show_destructive_confirm(
                 ctx,
                 t.warning,
@@ -252,7 +253,7 @@ impl App {
         // ── Delete record confirmation ────────────────────────────────────────
         if let Some((table, rowid)) = self.confirm_delete_record.clone() {
             let t = self.t();
-            let message = t.confirm_delete_record.replace("{}", &rowid.to_string());
+            let message = fill(t.confirm_delete_record, &[("rowid", &rowid.to_string())]);
             let answer = show_destructive_confirm(
                 ctx,
                 t.warning,
@@ -325,7 +326,7 @@ impl App {
                             Ok(n) => {
                                 self.refresh_tables();
                                 self.load_table(&name);
-                                self.toast(format!("{} ({n} rows)", self.t().success));
+                                self.toast(self.t().imported_summary(n));
                             }
                             Err(e) => self.toast_db_error(&e),
                         }
@@ -345,7 +346,7 @@ impl App {
                 if ui.button(self.t().rename).clicked() {
                     self.input_dialog = Some(InputDialog {
                         title: self.t().rename.to_string(),
-                        label: format!("{} {table}:", self.t().rename_table_prompt),
+                        label: fill(self.t().rename_table_prompt, &[("table", table)]),
                         value: table.clone(),
                         action: InputAction::RenameTable(table.clone()),
                     });

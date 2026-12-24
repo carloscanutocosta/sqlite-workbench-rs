@@ -1,6 +1,7 @@
 use egui::{Color32, FontId, RichText, ScrollArea, Ui};
 
 use super::{ActiveTab, App};
+use crate::localization::fill;
 
 impl App {
     pub(super) fn show_main(&mut self, ui: &mut Ui, ctx: &egui::Context) {
@@ -20,7 +21,9 @@ impl App {
             if table_name.is_empty() {
                 ui.label(RichText::new(self.t().no_file).color(Color32::GRAY));
             } else {
-                ui.label(RichText::new(format!("{} {table_name}", self.t().table_label)).strong());
+                ui.label(
+                    RichText::new(fill(self.t().table_label, &[("table", &table_name)])).strong(),
+                );
             }
             ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
                 if ui

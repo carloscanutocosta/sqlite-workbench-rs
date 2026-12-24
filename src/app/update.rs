@@ -84,7 +84,7 @@ impl eframe::App for App {
                     ui.separator();
                     ui.label(t.theme);
                     if ui
-                        .selectable_label(self.settings.theme == AppTheme::Dark, "Dark")
+                        .selectable_label(self.settings.theme == AppTheme::Dark, t.theme_dark)
                         .clicked()
                     {
                         self.settings.theme = AppTheme::Dark;
@@ -92,7 +92,7 @@ impl eframe::App for App {
                         self.save_settings();
                     }
                     if ui
-                        .selectable_label(self.settings.theme == AppTheme::Light, "Light")
+                        .selectable_label(self.settings.theme == AppTheme::Light, t.theme_light)
                         .clicked()
                     {
                         self.settings.theme = AppTheme::Light;
