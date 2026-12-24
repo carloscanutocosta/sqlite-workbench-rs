@@ -70,6 +70,7 @@ A pessoa usa a aplicação para abrir um ficheiro SQLite no seu computador. A ap
 | [0001](docs/adr/0001-aceitar-excecoes-do-cargo-deny-vindas-do-egui.md) | aceitar as exceções do `cargo deny` que vêm do egui | aceite |
 | [0002](docs/adr/0002-trabalhar-so-com-o-main-e-branches-temporarios.md) | trabalhar só com o `main` e branches temporários | aceite |
 | [0003](docs/adr/0003-manter-a-aplicacao-num-so-crate.md) | manter a aplicação num só crate, sem camadas hexagonais | aceite |
+| [0004](docs/adr/0004-manter-um-catalogo-proprio-de-textos.md) | manter um catálogo próprio de textos, com línguas em BCP 47 | aceite |
 
 ## Riscos e questões em aberto
 

@@ -12,11 +12,13 @@ As preferências guardam-se em `settings.json`, sempre que mudam em «Definiçõ
 
 | Chave | Tipo | Valores | Valor por omissão | Efeito |
 | --- | --- | --- | --- | --- |
-| `language` | texto | `"Pt"`, `"En"` | `"Pt"` | língua da interface |
+| `language` | texto | `"pt-PT"`, `"en-GB"` | `"pt-PT"` | língua da interface |
 | `theme` | texto | `"Dark"`, `"Light"` | `"Dark"` | tema escuro ou claro |
 | `rows_per_page` | número | `100`, `500`, `1000`, `5000` | `1000` | linhas por página no separador «Dados» |
 
 Se o ficheiro não existir ou não for válido, a aplicação usa os valores por omissão.
+
+A língua é reconhecida pela primeira parte do código (BCP 47), sem ligar a maiúsculas nem à região: `en-US` conta como inglês. Os valores `"Pt"` e `"En"`, das versões até à 0.1.3, continuam a ser lidos. Uma língua que a aplicação não tem dá `pt-PT`, a língua de recurso, sem alterar as outras preferências.
 
 ## Pastas e ficheiros
 

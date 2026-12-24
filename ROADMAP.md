@@ -13,7 +13,8 @@ Estados: `[ ]` planeado · `[~]` em curso (#issue) · `[x]` feito (#PR)
 - [x] **Resolver as vulnerabilidades do `cargo audit`** (#7): `rusqlite` 0.43, `serde_json`, `url`; sai o `syntect`, que não era usado.
 - [x] **Verificar o projeto com o `scripts/verificar.sh`** (#9): fmt, Clippy, testes, `cargo deny`, segredos e fins de linha, na CI e localmente.
 - [x] **Documentar o projeto como o `project-starter`** (#11): perfil Standard, com as diretrizes de código, testes, arquitetura e acessibilidade.
-- [~] **Harmonizar com o `project-starter` e o `engineering-handbook`** (#21): memória local em `.tmp/NOTES.md` e internacionalização (catálogo completo, códigos de erro, BCP 47).
+- [x] **Harmonizar com o `project-starter` e o `engineering-handbook`** (#23, #24, #25, #27): memória local em `.tmp/NOTES.md` e internacionalização (catálogo completo, códigos de erro, BCP 47).
+- [ ] **Aplicar o que falta do `project-starter` e do `engineering-handbook`** (#26): os pontos que dependem de alterações ainda não integradas lá.
 - [ ] **Rever as exceções do `cargo deny`:** quando o egui for atualizado, retirar as exceções do [ADR 0001](docs/adr/0001-aceitar-excecoes-do-cargo-deny-vindas-do-egui.md) que deixarem de ser precisas.
 - [ ] **Atualizar o egui para a 0.38:** confirmar se resolve os avisos de crates sem manutenção.
 

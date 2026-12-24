@@ -132,3 +132,45 @@ fn pseudolocalisation_marks_lengthens_and_keeps_parameters() {
     }
     assert!(!entry(pseudo(&EN), "cancel").contains("Cancel"));
 }
+
+fn read_language(tag: &str) -> Language {
+    serde_json::from_value(serde_json::Value::from(tag)).unwrap_or_else(|e| panic!("{tag:?}: {e}"))
+}
+
+#[test]
+fn languages_are_saved_as_bcp_47_tags() {
+    assert_eq!(serde_json::to_value(Language::Pt).unwrap(), "pt-PT");
+    assert_eq!(serde_json::to_value(Language::En).unwrap(), "en-GB");
+}
+
+#[test]
+fn preferences_saved_by_earlier_versions_are_kept() {
+    assert_eq!(read_language("Pt"), Language::Pt);
+    assert_eq!(read_language("En"), Language::En);
+}
+
+#[test]
+fn tags_are_matched_by_language_whatever_the_case_or_region() {
+    for tag in ["pt-PT", "pt-pt", "pt", "pt-BR"] {
+        assert_eq!(read_language(tag), Language::Pt, "{tag}");
+    }
+    for tag in ["en-GB", "EN-gb", "en", "en-US"] {
+        assert_eq!(read_language(tag), Language::En, "{tag}");
+    }
+}
+
+#[test]
+fn an_unknown_language_falls_back_to_portuguese_and_keeps_other_preferences() {
+    #[derive(serde::Deserialize)]
+    struct Preferences {
+        language: Language,
+        rows_per_page: usize,
+    }
+    for tag in ["fr-FR", "eng", ""] {
+        let json = format!(r#"{{"language":"{tag}","rows_per_page":500}}"#);
+        let saved: Preferences =
+            serde_json::from_str(&json).unwrap_or_else(|e| panic!("{tag:?}: {e}"));
+        assert_eq!(saved.language, Language::Pt, "{tag}");
+        assert_eq!(saved.rows_per_page, 500);
+    }
+}

@@ -170,7 +170,7 @@ Os requisitos abaixo descrevem o que a versão 0.1.2 já faz. Quase todos ainda 
 
 **Necessidade.** Usar a aplicação na língua e com o contraste que cada pessoa prefere.
 
-**Comportamento.** «Definições» escolhe a língua (português ou inglês), o tema (escuro ou claro) e as linhas por página. As preferências, o histórico e os favoritos guardam-se entre sessões (ver a [referência](manuals/reference/)). A língua nova aplica-se depois de reiniciar.
+**Comportamento.** «Definições» escolhe a língua (português ou inglês), o tema (escuro ou claro) e as linhas por página. As preferências, o histórico e os favoritos guardam-se entre sessões (ver a [referência](manuals/reference/)). A língua nova aplica-se logo; a língua de recurso é o português europeu (`pt-PT`).
 
 **Critérios de aceitação.**
 
