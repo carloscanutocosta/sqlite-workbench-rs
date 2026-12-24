@@ -2,7 +2,7 @@
 
 Cada requisito tem um identificador estável (`REQ-NNN`) que nunca se reutiliza. Um requisito que deixa de valer fica com o estado `retirado`; não se apaga.
 
-Os requisitos abaixo descrevem o que a versão 0.1.2 já faz. Quase todos ainda não têm testes automáticos: a coluna «Testes» diz o que existe, e o que falta está na [estratégia de testes](test-strategy.md).
+Os requisitos abaixo descrevem o que a versão 0.1.2 já faz. Quase todos ainda não têm testes automáticos: a coluna «Testes» diz o que existe, e o que falta está na [plano de testes](test-plan.md).
 
 ## REQ-001 — Abrir e criar uma base de dados
 

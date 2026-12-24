@@ -1,6 +1,6 @@
 # Arquitetura de SQLite Workbench
 
-Uma aplicação de _desktop_ num só executável, em Rust com egui, que abre ficheiros SQLite locais. Este documento resume; as decisões estão em [docs/adr/](docs/adr/), e as regras para mexer na estrutura em [docs/guidelines/arquitetura.md](docs/guidelines/arquitetura.md).
+Uma aplicação de _desktop_ num só executável, em Rust com egui, que abre ficheiros SQLite locais. Este documento resume; as decisões estão em [docs/adr/](docs/adr/), e as regras para mexer na estrutura em [docs/guidelines/module-boundaries.md](docs/guidelines/module-boundaries.md).
 
 - Revisto em: 2026-12-08, na versão v0.1.2 (commit de5dc89)
 
@@ -75,15 +75,17 @@ A pessoa usa a aplicação para abrir um ficheiro SQLite no seu computador. A ap
 ## Riscos e questões em aberto
 
 - Os ficheiros de preferências ficam na pasta atual, contra a convenção de onde guardar os ficheiros.
-- Os testes do `src/db.rs` cobrem os erros e o filtro, não todas as operações.
 
 ## Onde está no código
 
-| Parte | Caminho | Testes |
-| --- | --- | --- |
-| Arranque e janela | `src/main.rs` | — |
-| Interface | `src/app/` (um ficheiro por separador e painel) | `cargo test` (menus de contexto e confirmação, em `src/app/dialogs_ui.rs`) |
-| Diálogos e diagrama ER | `src/dialogs.rs` | — |
-| Acesso aos dados | `src/db.rs` | `cargo test` (`src/db_tests.rs`) |
-| Textos da interface | `src/localization.rs` | `cargo test` (`src/localization_tests.rs`) |
-| Ícone do Windows | `build.rs` | — |
+| Parte | Caminho |
+| --- | --- |
+| Arranque e janela | `src/main.rs` |
+| Interface | `src/app/` (um ficheiro por separador e painel) |
+| Diálogos e diagrama ER | `src/dialogs.rs` |
+| Acesso aos dados | `src/db.rs` |
+| Textos da interface | `src/localization.rs` |
+| Ícone do Windows | `build.rs` |
+
+Onde estão os testes e o que cobrem: [plano de testes](docs/test-plan.md).
+

@@ -45,20 +45,11 @@ Em Windows, os scripts PowerShell de `scripts/` fazem o mesmo e guardam cópias 
 cargo test escape_cancels         # um só teste
 ```
 
-Os testes da interface simulam frames do egui sem abrir janela: estão em `src/app/dialogs_ui.rs`, no módulo `tests`.
+O que os testes cobrem e onde estão: [plano de testes](../../test-plan.md).
 
 ## Organização do código
 
-| Caminho | O que contém | Pode depender de |
-| --- | --- | --- |
-| `src/main.rs` | arranque, janela e ícone | `app` |
-| `src/app/` | a interface: um ficheiro por painel ou separador, ações e operações em segundo plano | `db`, `dialogs`, `localization`, egui |
-| `src/dialogs.rs` | diálogos de criar tabela, editar registo e o diagrama ER | `db`, egui |
-| `src/db.rs` | o `DatabaseManager`: todo o acesso ao SQLite | `rusqlite`; nunca o egui |
-| `src/localization.rs` | os textos da interface, em português e em inglês | nada |
-| `build.rs` | o ícone do executável de Windows | — |
-
-As regras estão na diretriz de arquitetura (`../../guidelines/arquitetura.md`).
+Onde está cada parte: [arquitetura](../../../ARCHITECTURE.md). O que cada módulo pode depender: diretriz [module-boundaries.md](../../guidelines/module-boundaries.md).
 
 ## Fazer uma alteração
 

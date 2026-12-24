@@ -6,6 +6,7 @@ Correções, testes, traduções e melhorias à documentação são bem-vindos. 
 
 - Para correções pequenas, abre diretamente um pull request.
 - Para funcionalidades novas, ou mudanças de API ou de formato, abre primeiro uma issue com o problema e a proposta.
+- Vê na [arquitetura](ARCHITECTURE.md) como o projeto está feito.
 - Lê as [diretrizes do projeto](docs/guidelines/README.md) da área em que vais mexer.
 - Para preparar o ambiente, segue o [guia de desenvolvimento](docs/manuals/development/).
 

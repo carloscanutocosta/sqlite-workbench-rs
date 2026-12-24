@@ -1,6 +1,6 @@
-# Estratégia de testes de SQLite Workbench
+# Plano de testes de SQLite Workbench
 
-O que se testa, como, e o que fica de fora. Hoje os testes automáticos cobrem os menus de contexto e a confirmação das ações destrutivas; o resto verifica-se à mão antes de cada versão.
+O que se testa neste projeto, onde, e o que fica de fora. As regras para escrever testes estão em [guidelines/test-writing.md](guidelines/test-writing.md); os comandos, no [guia de desenvolvimento](manuals/development/#testar).
 
 ## Riscos que os testes cobrem
 
@@ -8,7 +8,7 @@ O que se testa, como, e o que fica de fora. Hoje os testes automáticos cobrem o
 | --- | --- | --- |
 | Uma ação destrutiva corre sem confirmação explícita | perda de dados | unitário, com frames do egui simulados (REQ-008) |
 | Um menu de contexto executa uma opção sem clique nela | ação não pedida | unitário, com frames do egui simulados (REQ-007) |
-| Uma consulta do `DatabaseManager` devolve dados errados | dados errados mostrados ou gravados | integração com uma base em memória (por fazer) |
+| Uma consulta do `DatabaseManager` devolve dados errados | dados errados mostrados ou gravados | integração com uma base em memória (só erros e filtro) |
 | Um filtro ou nome de tabela quebra o SQL | erro ou injeção de SQL | integração (por fazer) |
 | Uma dependência com aviso de segurança ou licença incompatível | risco para quem usa ou para a distribuição | `cargo deny`, na CI |
 
@@ -20,6 +20,15 @@ O que se testa, como, e o que fica de fora. Hoje os testes automáticos cobrem o
 | Integração | `src/db.rs` sobre uma base SQLite em memória: erros e filtro | `cargo test` | local e CI; as restantes operações por fazer |
 | Manual | os fluxos do [manual do utilizador](manuals/user/), os dois temas e as duas línguas | checklist abaixo | antes de cada versão |
 
+## Onde estão os testes
+
+| Ficheiro | O que cobre |
+| --- | --- |
+| `src/db_tests.rs` | os erros e o filtro do `DatabaseManager`, sobre uma base em memória |
+| `src/localization_tests.rs` | paridade das línguas, plurais, parâmetros, BCP 47 e pseudolocalização |
+| `src/app/error_text_tests.rs` | a frase de cada erro dos dados, nas duas línguas |
+| `src/app/dialogs_ui.rs`, módulo `tests` | menus de contexto e confirmação, com frames do egui simulados, sem abrir janela |
+
 ## Ambientes
 
 | Ambiente | Sistema | Para quê |
@@ -27,14 +36,6 @@ O que se testa, como, e o que fica de fora. Hoje os testes automáticos cobrem o
 | CI (`verificar.yml`) | Ubuntu | fmt, Clippy, testes, `cargo deny`, segredos, fins de linha |
 | Release (`release.yml`) | Windows e Ubuntu | testes e compilação de release nos dois sistemas, em cada etiqueta `v*` e em cada PR que muda o `release.yml` |
 | Manual | Windows 11 | os fluxos principais, antes de cada versão |
-
-## Como correr
-
-```bash
-./scripts/verificar.sh   # tudo, como na CI
-cargo test               # só os testes
-cargo test escape_cancels   # um só teste
-```
 
 ## Checklist manual antes de uma versão
 
