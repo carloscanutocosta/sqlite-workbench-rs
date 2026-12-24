@@ -84,9 +84,14 @@ impl App {
     }
 
     pub(super) fn show_schema_tab(&mut self, ui: &mut Ui) {
+        let mut schema = match &self.schema_text {
+            Some(sql) => sql.clone(),
+            None if self.selected_table.is_some() => self.t().schema_unavailable.to_string(),
+            None => String::new(),
+        };
         ScrollArea::both().show(ui, |ui| {
             ui.add(
-                egui::TextEdit::multiline(&mut self.schema_text.clone())
+                egui::TextEdit::multiline(&mut schema)
                     .font(FontId::monospace(13.0))
                     .desired_width(f32::INFINITY)
                     .interactive(false),

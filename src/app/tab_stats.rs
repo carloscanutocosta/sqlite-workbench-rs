@@ -20,7 +20,10 @@ impl App {
         }
 
         if let Some(ref err) = self.stats.error.clone() {
-            ui.colored_label(Color32::RED, format!("{} {err}", self.t().stats_error));
+            ui.colored_label(
+                Color32::RED,
+                format!("{} {}", self.t().stats_error, self.t().db_error(err)),
+            );
             return;
         }
 

@@ -3,7 +3,6 @@ use std::path::Path;
 
 /// Database failure: a stable code with its parameters. The interface translates it.
 #[derive(Debug, Clone, PartialEq)]
-#[allow(dead_code)]
 pub enum DbError {
     Open(String),
     Pragmas(String),
@@ -27,17 +26,12 @@ pub enum DbError {
     Engine(String),
 }
 
-impl std::fmt::Display for DbError {
-    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        match self {
-            Self::Engine(detail) => f.write_str(detail),
-            other => write!(f, "{other:?}"),
-        }
-    }
-}
-
 fn engine(e: impl std::fmt::Display) -> DbError {
     DbError::Engine(e.to_string())
+}
+
+fn csv_error(e: csv::Error) -> DbError {
+    DbError::Csv(e.to_string())
 }
 
 #[derive(Debug, Clone)]
@@ -90,10 +84,9 @@ pub struct DatabaseManager {
 
 impl DatabaseManager {
     pub fn open(path: &str) -> Result<Self, DbError> {
-        let conn = Connection::open(Path::new(path))
-            .map_err(|e| DbError::Engine(format!("Failed to open database: {e}")))?;
+        let conn = Connection::open(Path::new(path)).map_err(|e| DbError::Open(e.to_string()))?;
         conn.execute_batch("PRAGMA foreign_keys = ON;")
-            .map_err(|e| DbError::Engine(format!("Failed to set pragmas: {e}")))?;
+            .map_err(|e| DbError::Pragmas(e.to_string()))?;
         Ok(Self {
             conn,
             path: path.to_string(),
@@ -184,7 +177,8 @@ impl DatabaseManager {
             "LIKE"
         };
 
-        if filter.column == "All" || filter.column == "Todos" || filter.column.is_empty() {
+        // An empty column means every column.
+        if filter.column.is_empty() {
             if let Ok(cols) = self.get_columns(table) {
                 let wildcard = format!("%{}%", filter.value);
                 let conditions: Vec<String> = cols
@@ -282,15 +276,12 @@ impl DatabaseManager {
             params![table],
             |row| row.get(0),
         );
-        match result {
-            Ok(Some(s)) => Some(s),
-            _ => Some(String::from("-- Schema not available.")),
-        }
+        result.ok().flatten()
     }
 
     pub fn insert_record(&self, table: &str, data: &[(String, String)]) -> Result<(), DbError> {
         if data.is_empty() {
-            return Err(DbError::Engine("No data provided.".into()));
+            return Err(DbError::NoData);
         }
         self.validate_data(table, data)?;
         let safe_table = Self::escape(table);
@@ -315,7 +306,7 @@ impl DatabaseManager {
         data: &[(String, String)],
     ) -> Result<(), DbError> {
         if data.is_empty() {
-            return Err(DbError::Engine("No data provided.".into()));
+            return Err(DbError::NoData);
         }
         self.validate_data(table, data)?;
         let safe_table = Self::escape(table);
@@ -334,9 +325,7 @@ impl DatabaseManager {
             .execute(&query, rusqlite::params_from_iter(vals.iter()))
             .map_err(engine)?;
         if affected == 0 {
-            return Err(DbError::Engine(
-                "No record was updated. rowid may be invalid.".into(),
-            ));
+            return Err(DbError::NotUpdated);
         }
         Ok(())
     }
@@ -345,9 +334,7 @@ impl DatabaseManager {
         let query = format!("DELETE FROM {} WHERE rowid = ?", Self::escape(table));
         let affected = self.conn.execute(&query, params![rowid]).map_err(engine)?;
         if affected == 0 {
-            return Err(DbError::Engine(
-                "No record was deleted. rowid may be invalid.".into(),
-            ));
+            return Err(DbError::NotDeleted);
         }
         Ok(())
     }
@@ -359,12 +346,10 @@ impl DatabaseManager {
         fks: &[ForeignKeyDef],
     ) -> Result<(), DbError> {
         if name.trim().is_empty() {
-            return Err(DbError::Engine("Table name cannot be empty.".into()));
+            return Err(DbError::EmptyTableName);
         }
         if cols.is_empty() {
-            return Err(DbError::Engine(
-                "Table must have at least one column.".into(),
-            ));
+            return Err(DbError::NoColumns);
         }
         let safe_name = Self::escape(name);
         let mut defs: Vec<String> = cols
@@ -453,19 +438,17 @@ impl DatabaseManager {
         let mut rdr = csv::ReaderBuilder::new()
             .delimiter(b';')
             .from_path(csv_path)
-            .map_err(engine)?;
+            .map_err(csv_error)?;
 
         let headers: Vec<String> = rdr
             .headers()
-            .map_err(engine)?
+            .map_err(csv_error)?
             .iter()
             .map(|h| h.trim().to_string())
             .collect();
 
         if headers.is_empty() {
-            return Err(DbError::Engine(
-                "CSV file is empty or has no headers.".into(),
-            ));
+            return Err(DbError::CsvNoHeaders);
         }
 
         let safe_table = Self::escape(table_name);
@@ -485,7 +468,7 @@ impl DatabaseManager {
 
         let mut count = 0;
         for result in rdr.records() {
-            let record = result.map_err(engine)?;
+            let record = result.map_err(csv_error)?;
             let vals: Vec<&str> = record.iter().collect();
             self.conn
                 .execute(&insert_q, rusqlite::params_from_iter(vals.iter()))
@@ -548,19 +531,19 @@ impl DatabaseManager {
             if let Some((_, dtype)) = types.iter().find(|(c, _)| c == col) {
                 let up = dtype.to_uppercase();
                 if up.contains("INT") {
-                    val.parse::<i64>().map_err(|_| {
-                        DbError::Engine(format!(
-                            "Column '{col}' ({dtype}) expects an integer, got '{val}'."
-                        ))
+                    val.parse::<i64>().map_err(|_| DbError::NotInteger {
+                        column: col.clone(),
+                        col_type: dtype.clone(),
+                        value: val.clone(),
                     })?;
                 } else if ["REAL", "FLOAT", "DOUBLE", "DECIMAL", "NUMERIC"]
                     .iter()
                     .any(|t| up.contains(t))
                 {
-                    val.parse::<f64>().map_err(|_| {
-                        DbError::Engine(format!(
-                            "Column '{col}' ({dtype}) expects a number, got '{val}'."
-                        ))
+                    val.parse::<f64>().map_err(|_| DbError::NotNumber {
+                        column: col.clone(),
+                        col_type: dtype.clone(),
+                        value: val.clone(),
                     })?;
                 }
             }

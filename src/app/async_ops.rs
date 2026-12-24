@@ -100,7 +100,7 @@ impl App {
                         self.rows = rows;
                         self.current_page = self.pending_page;
                     }
-                    Err(e) => self.toast(format!("{}: {e}", self.t().error)),
+                    Err(e) => self.toast_db_error(&e),
                 }
             } else {
                 self.pending_load = Some(arc);
@@ -116,7 +116,7 @@ impl App {
                         let rpp = self.settings.rows_per_page;
                         self.total_pages = (n as usize).div_ceil(rpp).max(1);
                     }
-                    Err(e) => self.toast(format!("{}: {e}", self.t().error)),
+                    Err(e) => self.toast_db_error(&e),
                 }
             } else {
                 self.pending_total = Some(arc);

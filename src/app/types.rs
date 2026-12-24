@@ -89,7 +89,7 @@ pub struct App {
     pub(super) loading_data: bool,
 
     // Schema tab
-    pub(super) schema_text: String,
+    pub(super) schema_text: Option<String>,
 
     // Stats tab
     pub(super) stats: StatsState,

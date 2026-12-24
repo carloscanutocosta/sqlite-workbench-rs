@@ -47,7 +47,7 @@ impl App {
                 });
 
                 if let Some(ref err) = self.sql_error.clone() {
-                    ui.colored_label(Color32::RED, err.to_string());
+                    ui.colored_label(Color32::RED, self.t().db_error(err));
                 }
 
                 ScrollArea::both()

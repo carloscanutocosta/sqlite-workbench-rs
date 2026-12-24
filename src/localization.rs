@@ -117,6 +117,19 @@ pub struct T {
     pub about_copyright: &'static str,
     pub about_repository: &'static str,
     pub about_close: &'static str,
+    pub err_open: &'static str,
+    pub err_pragmas: &'static str,
+    pub err_no_data: &'static str,
+    pub err_not_updated: &'static str,
+    pub err_not_deleted: &'static str,
+    pub err_empty_table_name: &'static str,
+    pub err_no_columns: &'static str,
+    pub err_csv_no_headers: &'static str,
+    pub err_not_integer: &'static str,
+    pub err_not_number: &'static str,
+    pub err_csv: &'static str,
+    pub err_engine: &'static str,
+    pub schema_unavailable: &'static str,
 }
 
 pub const PT: T = T {
@@ -229,6 +242,20 @@ pub const PT: T = T {
     about_copyright: "© 2025 NORMAXIS. Todos os direitos reservados.",
     about_repository: "Repositório",
     about_close: "Fechar",
+    err_open: "Não foi possível abrir a base de dados: {detail}",
+    err_pragmas: "Não foi possível configurar a base de dados: {detail}",
+    err_no_data: "Não há dados para gravar.",
+    err_not_updated: "Nenhum registo foi atualizado. O rowid pode ser inválido.",
+    err_not_deleted: "Nenhum registo foi apagado. O rowid pode ser inválido.",
+    err_empty_table_name: "O nome da tabela não pode estar vazio.",
+    err_no_columns: "A tabela tem de ter pelo menos uma coluna.",
+    err_csv_no_headers: "O ficheiro CSV está vazio ou não tem cabeçalhos.",
+    err_not_integer:
+        "A coluna «{column}» ({col_type}) espera um número inteiro, mas recebeu «{value}».",
+    err_not_number: "A coluna «{column}» ({col_type}) espera um número, mas recebeu «{value}».",
+    err_csv: "Erro no ficheiro CSV: {detail}",
+    err_engine: "{detail}",
+    schema_unavailable: "-- Esquema não disponível.",
 };
 
 pub const EN: T = T {
@@ -340,14 +367,80 @@ pub const EN: T = T {
     about_copyright: "© 2025 NORMAXIS. All rights reserved.",
     about_repository: "Repository",
     about_close: "Close",
+    err_open: "Could not open the database: {detail}",
+    err_pragmas: "Could not configure the database: {detail}",
+    err_no_data: "There is no data to save.",
+    err_not_updated: "No record was updated. The rowid may be invalid.",
+    err_not_deleted: "No record was deleted. The rowid may be invalid.",
+    err_empty_table_name: "The table name cannot be empty.",
+    err_no_columns: "The table must have at least one column.",
+    err_csv_no_headers: "The CSV file is empty or has no headers.",
+    err_not_integer: "Column '{column}' ({col_type}) expects an integer, but got '{value}'.",
+    err_not_number: "Column '{column}' ({col_type}) expects a number, but got '{value}'.",
+    err_csv: "CSV file error: {detail}",
+    err_engine: "{detail}",
+    schema_unavailable: "-- Schema not available.",
 };
 
 impl T {
     /// Full sentence, in this language, for a database failure.
-    #[allow(dead_code)]
-    pub fn db_error(&self, _error: &DbError) -> String {
-        String::new()
+    pub fn db_error(&self, error: &DbError) -> String {
+        match error {
+            DbError::Open(detail) => fill(self.err_open, &[("detail", detail)]),
+            DbError::Pragmas(detail) => fill(self.err_pragmas, &[("detail", detail)]),
+            DbError::NoData => self.err_no_data.into(),
+            DbError::NotUpdated => self.err_not_updated.into(),
+            DbError::NotDeleted => self.err_not_deleted.into(),
+            DbError::EmptyTableName => self.err_empty_table_name.into(),
+            DbError::NoColumns => self.err_no_columns.into(),
+            DbError::CsvNoHeaders => self.err_csv_no_headers.into(),
+            DbError::NotInteger {
+                column,
+                col_type,
+                value,
+            } => fill(
+                self.err_not_integer,
+                &[("column", column), ("col_type", col_type), ("value", value)],
+            ),
+            DbError::NotNumber {
+                column,
+                col_type,
+                value,
+            } => fill(
+                self.err_not_number,
+                &[("column", column), ("col_type", col_type), ("value", value)],
+            ),
+            DbError::Csv(detail) => fill(self.err_csv, &[("detail", detail)]),
+            DbError::Engine(detail) => fill(self.err_engine, &[("detail", detail)]),
+        }
     }
+}
+
+/// Replaces each `{name}` of the template in a single pass, so that braces inside a
+/// value are kept as they are.
+fn fill(template: &str, params: &[(&str, &str)]) -> String {
+    let mut out = String::new();
+    let mut rest = template;
+    while let Some(start) = rest.find('{') {
+        out.push_str(&rest[..start]);
+        rest = &rest[start..];
+        let found = params.iter().find_map(|(name, value)| {
+            let after = rest[1..].strip_prefix(name)?.strip_prefix('}')?;
+            Some((*value, after))
+        });
+        match found {
+            Some((value, after)) => {
+                out.push_str(value);
+                rest = after;
+            }
+            None => {
+                out.push('{');
+                rest = &rest[1..];
+            }
+        }
+    }
+    out.push_str(rest);
+    out
 }
 
 pub fn get(lang: &Language) -> &'static T {

@@ -24,11 +24,11 @@ impl App {
                     self.selected_table = None;
                     self.columns.clear();
                     self.rows.clear();
-                    self.schema_text.clear();
+                    self.schema_text = None;
                     self.tables.clear();
                     self.toast(self.t().success.to_string());
                 }
-                Err(e) => self.toast(format!("{}: {e}", self.t().error)),
+                Err(e) => self.toast_db_error(&e),
             }
         }
     }
@@ -48,13 +48,13 @@ impl App {
                     self.selected_table = None;
                     self.columns.clear();
                     self.rows.clear();
-                    self.schema_text.clear();
+                    self.schema_text = None;
                     self.refresh_tables();
                     if self.tables.is_empty() {
                         self.toast(self.t().db_empty_warning.to_string());
                     }
                 }
-                Err(e) => self.toast(format!("{}: {e}", self.t().error)),
+                Err(e) => self.toast_db_error(&e),
             }
         }
     }
@@ -85,7 +85,7 @@ impl App {
         if let Some(db) = &self.db {
             match db.vacuum() {
                 Ok(()) => self.toast(self.t().vacuum_success.to_string()),
-                Err(e) => self.toast(format!("{}: {e}", self.t().error)),
+                Err(e) => self.toast_db_error(&e),
             }
         }
     }
