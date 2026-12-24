@@ -1,6 +1,6 @@
 # SQLite Workbench
 
-> **[Português](README.pt-PT.md)** · **English** · **[Français](README.fr.md)**
+> **[Português](docs/i18n/README.pt-PT.md)** · **English** · **[Français](docs/i18n/README.fr.md)**
 
 A desktop GUI application for browsing and editing SQLite databases, built with Rust and [egui](https://github.com/emilk/egui).
 

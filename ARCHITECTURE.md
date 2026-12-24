@@ -1,6 +1,6 @@
 # Arquitetura de SQLite Workbench
 
-Uma aplicação de secretária num só executável, em Rust com egui, que abre ficheiros SQLite locais. Este documento resume; as decisões estão em [docs/adr/](docs/adr/), e as regras para mexer na estrutura em [docs/guidelines/arquitetura.md](docs/guidelines/arquitetura.md).
+Uma aplicação de _desktop_ num só executável, em Rust com egui, que abre ficheiros SQLite locais. Este documento resume; as decisões estão em [docs/adr/](docs/adr/), e as regras para mexer na estrutura em [docs/guidelines/arquitetura.md](docs/guidelines/arquitetura.md).
 
 - Revisto em: 2026-12-08, na versão v0.1.2 (commit de5dc89)
 
@@ -24,7 +24,7 @@ A pessoa usa a aplicação para abrir um ficheiro SQLite no seu computador. A ap
 
 | Container | Tecnologia | Responsabilidade |
 | --- | --- | --- |
-| Aplicação de secretária | Rust, egui/eframe | interface, regras de interação e acesso aos dados |
+| Aplicação de _desktop_ | Rust, egui/eframe | interface, regras de interação e acesso aos dados |
 | Base de dados | SQLite embutido (`rusqlite`, `bundled`) | os dados de quem usa; o ficheiro é escolhido por quem usa |
 | Preferências | ficheiros JSON na pasta atual | língua, tema, linhas por página, histórico e favoritos |
 

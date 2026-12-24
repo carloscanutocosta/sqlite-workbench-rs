@@ -1,6 +1,6 @@
 # SQLite Workbench
 
-> **[Português](README.pt-PT.md)** · **[English](README.md)** · **Français**
+> **[Português](README.pt-PT.md)** · **[English](../../README.md)** · **Français**
 
 Application de bureau pour explorer et éditer des bases de données SQLite, développée en Rust avec [egui](https://github.com/emilk/egui).
 
@@ -22,13 +22,13 @@ Application de bureau pour explorer et éditer des bases de données SQLite, dé
 
 ## Installation
 
-Téléchargez la dernière version depuis [Releases](https://github.com/carloscanutocosta/sqlite-workbench-rs/releases) : l'exécutable ou un ZIP pour Windows, ou un TAR.GZ pour Linux, avec un `SHA256SUMS.txt` pour les vérifier. L'application est portable : extrayez l'archive et lancez `sqlite-workbench-rs`. Pas à pas, en portugais : [guide d'installation](docs/guia-de-instalacao.md).
+Téléchargez la dernière version depuis [Releases](https://github.com/carloscanutocosta/sqlite-workbench-rs/releases) : l'exécutable ou un ZIP pour Windows, ou un TAR.GZ pour Linux, avec un `SHA256SUMS.txt` pour les vérifier. L'application est portable : extrayez l'archive et lancez `sqlite-workbench-rs`. Pas à pas, en portugais : [guide d'installation](../guia-de-instalacao.md).
 
 L'exécutable Windows n'a pas de signature numérique : SmartScreen peut afficher un avertissement la première fois.
 
 ## Utilisation
 
-L'interface est disponible en portugais et en anglais. Ouvrez une base de données via **File → Load .DB**. Les tâches sont décrites dans le [manuel d'utilisation](docs/manuals/user/) (en portugais).
+L'interface est disponible en portugais et en anglais. Ouvrez une base de données via **File → Load .DB**. Les tâches sont décrites dans le [manuel d'utilisation](../manuals/user/) (en portugais).
 
 | Raccourci | Action |
 |-----------|--------|
@@ -45,12 +45,12 @@ cargo run --release        # compiler et lancer
 ./scripts/verificar.sh     # ce que vérifie la CI : fmt, Clippy, tests, cargo deny, secrets
 ```
 
-Voir [CONTRIBUTING.md](CONTRIBUTING.md) et le [guide de développement](docs/manuals/development/) (en portugais).
+Voir [CONTRIBUTING.md](../../CONTRIBUTING.md) et le [guide de développement](../manuals/development/) (en portugais).
 
 ## Documentation et décisions
 
-La documentation du projet se trouve dans [docs/](docs/README.md), en portugais. Les décisions sont dans [docs/adr](docs/adr) ; les travaux prévus dans le [ROADMAP](ROADMAP.md) et les changements dans le [CHANGELOG](CHANGELOG.md).
+La documentation du projet se trouve dans [docs/](../README.md), en portugais. Les décisions sont dans [docs/adr](../adr) ; les travaux prévus dans le [ROADMAP](../../ROADMAP.md) et les changements dans le [CHANGELOG](../../CHANGELOG.md).
 
 ## Licence
 
-Distribué sous la [Licence Publique de l'Union Européenne v1.2](LICENSE.fr) (EUPL-1.2).
+Distribué sous la [Licence Publique de l'Union Européenne v1.2](https://interoperable-europe.ec.europa.eu/collection/eupl/eupl-text-eupl-12) (EUPL-1.2).
