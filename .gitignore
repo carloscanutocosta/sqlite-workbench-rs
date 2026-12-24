@@ -17,7 +17,7 @@ Thumbs.db
 target/
 dist/
 
-# Locais, nunca versionados: temporários e memória (.tmp/TODO.md), artefactos de teste
+# Locais, nunca versionados: temporários e memória (.tmp/NOTES.md), artefactos de teste
 .tmp/
 .artifacts/
 
@@ -25,6 +25,3 @@ dist/
 settings.json
 history.json
 favorites.json
-
-# Bases de dados de teste locais
-.TEST/
