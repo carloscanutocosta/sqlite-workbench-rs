@@ -16,6 +16,7 @@ Estados: `[ ]` planeado · `[~]` em curso (#issue) · `[x]` feito (#PR)
 - [x] **Harmonizar com o `project-starter` e o `engineering-handbook`** (#23, #24, #25, #27): memória local em `.tmp/NOTES.md` e internacionalização (catálogo completo, códigos de erro, BCP 47).
 - [ ] **Aplicar o que falta do `project-starter` e do `engineering-handbook`** (#26): os pontos que dependem de alterações ainda não integradas lá.
 - [ ] **Rever as exceções do `cargo deny`:** quando o egui for atualizado, retirar as exceções do [ADR 0001](docs/adr/0001-aceitar-excecoes-do-cargo-deny-vindas-do-egui.md) que deixarem de ser precisas.
+- [ ] **Dividir os ficheiros de código grandes:** `dialogs_ui.rs`, `localization.rs`, `db.rs` e `dialogs.rs` passam das 400 linhas de referência da diretriz [coding.md](docs/guidelines/coding.md). Divide-se por assunto, só a mover código.
 - [ ] **Atualizar o egui para a 0.38:** confirmar se resolve os avisos de crates sem manutenção.
 
 ## Publicação
@@ -33,5 +34,6 @@ Estados: `[ ]` planeado · `[~]` em curso (#issue) · `[x]` feito (#PR)
 ## Por confirmar
 
 - [ ] **Contraste das cores próprias da aplicação:** medir os pares do [design](docs/design.md#cor) nos dois temas (WCAG AA).
+- [ ] **Arrastar no diagrama ER (WCAG 2.5.7):** as tabelas só se organizam a arrastar; confirmar se é essencial ou se precisa de uma alternativa com um clique ([regras](docs/guidelines/accessibility.md)).
 - [ ] **Comportamento em tabelas `WITHOUT ROWID`:** a edição e o apagar de registos identificam as linhas pelo `rowid`.
 - [ ] **Exportar com várias páginas:** confirmar se «Exportar» no separador «Dados» leva só a página atual ou todas.
