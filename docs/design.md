@@ -46,10 +46,7 @@ As cores são as dos temas do egui, com quatro exceções definidas no código. 
 | «Apagar» nos menus de contexto | `Color32::RED` | `src/app/dialogs_ui.rs` | <a confirmar, no tema claro> |
 | cabeçalho das tabelas no diagrama ER | `rgb(31, 83, 141)` com texto claro | `src/dialogs.rs` | <a confirmar> |
 
-Regras:
-
-- Vermelho só para o que apaga dados.
-- Uma cor nunca é o único sinal: «Apagar» tem sempre o texto, e as confirmações têm o aviso escrito.
+As regras para usar a cor estão em [guidelines/user-interface.md](guidelines/user-interface.md) e em [guidelines/accessibility.md](guidelines/accessibility.md).
 
 ## Tipografia
 
@@ -83,7 +80,9 @@ Regras:
 - As mensagens de resultado aparecem como aviso temporário («Registo atualizado.», «Exportado!»).
 - Ações destrutivas: claras, deliberadas e com confirmação.
 
-## Acessibilidade
+## Estado da acessibilidade
+
+O que esta interface já cumpre das [regras de acessibilidade](guidelines/accessibility.md).
 
 - [ ] Contraste AA verificado em todos os pares, nos dois temas.
 - [ ] Foco de teclado visível em todas as zonas interativas.
@@ -91,26 +90,7 @@ Regras:
 - [ ] Tudo alcançável por teclado. <a confirmar: menus de contexto e cabeçalhos da tabela>
 - [x] Os dois temas mantêm a mesma hierarquia.
 
-## Fazer e evitar
-
-**Fazer:**
-
-- pôr cada texto novo nas duas línguas, em `src/localization.rs`;
-- confirmar qualquer ação nova que apague ou substitua dados.
-
-**Evitar:**
-
-- cores fixas que só funcionam num dos temas;
-- diálogos encadeados.
-
-## Intenções para agentes de IA
-
-- Escolher os componentes do egui antes de desenhar à mão.
-- Escolher a estrutura existente (menus, barra lateral, separadores) antes de zonas novas.
-
-Em caso de dúvida: a tabela de dados é o centro, e nada se apaga sem confirmação.
-
 ## Ligações
 
 - Arquitetura: [ARCHITECTURE.md](../ARCHITECTURE.md)
-- Diretriz de acessibilidade: [guidelines/acessibilidade.md](guidelines/acessibilidade.md)
+- Regras: [interface](guidelines/user-interface.md) e [acessibilidade](guidelines/accessibility.md)

@@ -1,4 +1,4 @@
-# Testes
+# Escrita de testes
 
 Os testes são a especificação executável do projeto. Escrevê-los primeiro (TDD) obriga a decidir o comportamento antes da implementação e deixa uma prova de que o comportamento existe.
 
@@ -9,16 +9,7 @@ Os testes são a especificação executável do projeto. Escrevê-los primeiro (
 - **Sem `#[ignore]` novos** sem referência a uma issue aberta (`#[ignore = "issue #123"]`). **Obrigatório** (CI).
 - **Dados de teste sintéticos.** Nunca dados pessoais reais, documentos reais, certificados ou chaves reais. **Obrigatório.**
 
-## Onde vivem
-
-| Tipo | Local | Para quê |
-|---|---|---|
-| Aceitação | `crates/<crate>/tests/*.rs` | Comportamento observável pela API pública; é o contrato |
-| Unitários | `#[cfg(test)] mod tests` em `src/` | Detalhes internos; podem mudar com refatorações |
-| Contrato de portas | `crates/aplicacao/tests/contratos/` | Corridos por todos os adaptadores (diretriz de arquitetura, `arquitetura.md`) |
-| Propriedades | junto dos de aceitação, com `proptest` | Invariantes: "para qualquer data válida, o prazo nunca termina num sábado" |
-| Snapshots | `insta`, em `snapshots/` | Saídas grandes e estáveis; cada alteração de snapshot é revista no PR |
-| Interface | `core-ui/src/**/*.test.tsx` | Comportamento de componentes; acessibilidade com `axe` |
+Onde estão os testes deste projeto e o que cobrem: `test-plan.md`.
 
 ## Nomes
 

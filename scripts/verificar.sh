@@ -87,7 +87,7 @@ fi
 
 if [ -f Cargo.toml ]; then
     secao "Rust"
-    # docs/guidelines/testes.md: #[ignore] só com referência a issue (#[ignore = "issue #123"])
+    # docs/guidelines/test-writing.md: #[ignore] só com referência a issue (#[ignore = "issue #123"])
     ignorados="$(git grep --untracked -nE '#\[ignore' -- '*.rs' | grep -vE 'issue #[0-9]+' || true)"
     if [ -n "$ignorados" ]; then
         echo "FALHOU: #[ignore] sem referência a issue:"; echo "$ignorados"; falhas=$((falhas + 1))
@@ -102,7 +102,7 @@ if [ -f Cargo.toml ]; then
             # -L error: os avisos (versões duplicadas) imprimiam a árvore de dependências em cada commit
             if tem cargo-deny; then correr "cargo deny" cargo deny -L error check; else saltar "cargo deny" "cargo-deny"; fi
         fi
-        # docs/guidelines/arquitetura.md: as camadas interiores não dependem de infraestrutura
+        # docs/guidelines/module-boundaries.md: as camadas interiores não dependem de infraestrutura
         if [ -f scripts/camadas.conf ]; then
             interiores="$(sed -n 's/^interiores *= *//p' scripts/camadas.conf)"
             proibidas="$(sed -n 's/^proibidas *= *//p' scripts/camadas.conf)"

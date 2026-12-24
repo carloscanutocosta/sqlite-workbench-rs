@@ -1,4 +1,4 @@
-# Arquitetura
+# Fronteiras entre módulos
 
 Diretriz adaptada: a norma prevê portas e adaptadores em crates separados; este projeto é uma aplicação pequena num só crate ([ADR 0003](../adr/0003-manter-a-aplicacao-num-so-crate.md)). Mantém-se a ideia central: o acesso aos dados fica separado da interface, e as dependências apontam num só sentido.
 
@@ -29,7 +29,6 @@ Diretriz adaptada: a norma prevê portas e adaptadores em crates separados; este
 - **Só o `db.rs` usa o `rusqlite`.** A interface chama o `DatabaseManager`, nunca escreve SQL para os seus próprios dados. **Regra.**
 - **Valores de quem usa entram como parâmetros** (`?`), nunca concatenados no SQL. Nomes de tabelas e colunas passam pelo escape do `DatabaseManager`. **Regra.**
 - **As operações longas não bloqueiam a interface:** correm numa thread com a sua própria ligação ao ficheiro e devolvem o resultado por um tipo `Async*` (`src/app/types.rs`). **Regra.**
-- **Ações destrutivas passam pela confirmação partilhada** (`show_destructive_confirm`), com teste. **Regra.**
 
 ## SOLID, aplicado a Rust
 
