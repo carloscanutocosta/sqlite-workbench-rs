@@ -24,6 +24,7 @@ Estados: `[ ]` planeado · `[~]` em curso (#issue) · `[x]` feito (#PR)
 
 - [x] **Releases com testes, `.exe` solto e `SHA256SUMS.txt`** (#13): o `release.yml` corre os testes antes de compilar e publica os ficheiros com a arquitetura no nome (`windows-x64`, `linux-x64`).
 - [x] **Versão 0.1.3** (#15): a primeira com as correções de segurança e a documentação.
+- [x] **Versão 0.2.0** (#43): verificação de integridade, letra maior e dependências atualizadas.
 - [ ] **Pacotes `.deb` e `.rpm`:** para instalar no Linux pelo gestor de pacotes.
 - [ ] **macOS (ARM64):** compilar e publicar com o mesmo `release.yml`.
 

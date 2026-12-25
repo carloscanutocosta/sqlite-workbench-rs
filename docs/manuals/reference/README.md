@@ -2,7 +2,7 @@
 
 A configuração, os ficheiros e os formatos, tal como estão na versão atual. Para aprender a usar o programa, vê o manual do utilizador (`../user/`). As mudanças entre versões estão no CHANGELOG.
 
-- Versão: v0.1.3 · Revisto em: 2026-12-08
+- Versão: v0.2.0 · Revisto em: 2026-12-25
 
 A aplicação não tem comandos, opções de linha de comandos nem variáveis de ambiente: tudo se faz na janela.
 
@@ -37,8 +37,8 @@ Para levar as preferências para outro computador, copia os três ficheiros para
 | Operação | Formato | Notas |
 | --- | --- | --- |
 | Abrir e criar | SQLite 3 (`.db`, `.sqlite`, `.sqlite3`) | o SQLite vem embutido na aplicação |
-| Importar | CSV, com cabeçalho | cria uma tabela nova com as colunas do cabeçalho. <a confirmar: separador e codificação aceites> |
-| Exportar dados | CSV ou JSON | o separador «Dados» ou o resultado do «SQL». <a confirmar: estrutura do JSON> |
+| Importar | CSV, com cabeçalho | cria uma tabela nova com as colunas do cabeçalho. Separador `;` e codificação UTF-8 |
+| Exportar dados | CSV ou JSON | o separador «Dados» ou o resultado do «SQL»; o CSV usa `;`. <a confirmar: estrutura do JSON> |
 | Exportar estatísticas | JSON | «Guardar JSON» no separador «Estatísticas» |
 
 ## Atalhos de teclado
@@ -47,4 +47,5 @@ Para levar as preferências para outro computador, copia os três ficheiros para
 | --- | --- | --- |
 | `Ctrl+Enter` | editor SQL | executa a consulta |
 | `Enter` | campo de pesquisa do separador «Dados» | aplica o filtro |
-| `Escape` | confirmação de uma ação destrutiva | cancela |
+| `Escape` | confirmação | cancela |
+| `Ctrl` + `+` e `Ctrl` + `-` | em toda a janela | amplia e reduz; o valor não fica guardado |

@@ -5,7 +5,7 @@
 **Antes de começar:** um ficheiro SQLite (`.db`, `.sqlite` ou `.sqlite3`).
 
 1. Abre «Ficheiro → Carregar .DB», ou carrega em «Carregar .DB» na barra lateral.
-2. Escolhe o ficheiro. Para ficheiros com outra extensão, escolhe «All Files» no tipo de ficheiro.
+2. Escolhe o ficheiro. Para ficheiros com outra extensão, escolhe «Todos os ficheiros» no tipo de ficheiro.
 
 **Resultado:** a barra lateral mostra o nome do ficheiro e a lista de «Tabelas». Se a base estiver vazia, aparece «A base de dados está vazia. Pode importar um CSV.»
 
