@@ -113,7 +113,7 @@ pub const PT: T = T {
     about_author: "Autor",
     about_version: "Versão",
     about_license: "Licença",
-    about_copyright: "© 2025 NORMAXIS. Todos os direitos reservados.",
+    about_copyright: "© 2025 Normordis. Licença EUPL-1.2.",
     about_repository: "Repositório",
     about_close: "Fechar",
     err_open: "Não foi possível abrir a base de dados: {detail}",

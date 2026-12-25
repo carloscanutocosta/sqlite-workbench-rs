@@ -4,6 +4,10 @@ As alterações deste projeto, da mais recente para a mais antiga. O formato seg
 
 ## [Não publicado]
 
+### Mudado
+
+- A janela «Acerca» mostra a organização como Normordis e, no lugar de «Todos os direitos reservados», a licença EUPL-1.2.
+
 ## [0.2.0] — 2026-12-25
 
 ### Acrescentado
