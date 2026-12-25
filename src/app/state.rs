@@ -5,7 +5,7 @@ use serde::{Deserialize, Serialize};
 
 use crate::db::{ColumnStats, DatabaseManager, DbError, FilterConfig};
 use crate::i18n::Language;
-use crate::ui::{CreateTableDialog, EditRecordDialog, ErdWindow};
+use crate::ui::ErdWindow;
 
 pub const SQL_KEYWORDS: &[&str] = &[
     "SELECT", "FROM", "WHERE", "INSERT", "INTO", "VALUES", "UPDATE", "SET", "DELETE", "CREATE",
@@ -57,7 +57,7 @@ pub struct StatsState {
 }
 
 use super::integrity::AsyncIntegrity;
-use super::Notice;
+use super::{NameForm, Notice, PendingAction, RecordForm, TableForm};
 
 pub type AsyncStatsResult = Arc<Mutex<Option<Result<(Vec<(String, ColumnStats)>, i64), DbError>>>>;
 pub type AsyncTableData = Arc<Mutex<Option<Result<(Vec<String>, Vec<Vec<String>>), DbError>>>>;
@@ -109,14 +109,15 @@ pub struct App {
 
     pub(crate) active_tab: ActiveTab,
 
-    // Dialogs
-    pub(crate) create_table_dialog: Option<CreateTableDialog>,
-    pub(crate) edit_dialog: Option<EditRecordDialog>,
+    // Forms being filled in
+    pub(crate) table_form: Option<TableForm>,
+    pub(crate) record_form: Option<RecordForm>,
+    pub(crate) name_form: Option<NameForm>,
+    /// Waiting to be confirmed; only `confirm` runs it.
+    pub(super) pending: Option<PendingAction>,
+
+    /// The diagram on screen, with the positions the interface gives it.
     pub(crate) erd_window: Option<ErdWindow>,
-    pub(crate) input_dialog: Option<InputDialog>,
-    pub(crate) confirm_vacuum: bool,
-    pub(crate) confirm_drop_table: Option<String>,
-    pub(crate) confirm_delete_record: Option<(String, i64)>,
 
     // Context menus
     pub(crate) tree_ctx_row: Option<(i64, Vec<String>, egui::Pos2)>,
@@ -138,16 +139,4 @@ pub struct App {
 
     /// The integrity check in progress or its result, while its window is open.
     pub(crate) integrity: Option<AsyncIntegrity>,
-}
-
-/// A value being asked for; the interface words the question from the action.
-pub struct InputDialog {
-    pub value: String,
-    pub action: InputAction,
-}
-
-#[derive(Clone)]
-pub enum InputAction {
-    RenameTable(String),
-    ImportCsvName(String),
 }

@@ -1,8 +1,7 @@
 use std::path::Path;
 
-use super::{ActiveTab, App, InputAction, InputDialog, Notice};
+use super::{ActiveTab, App, NameAction, NameForm, Notice};
 use crate::db::DatabaseManager;
-use crate::ui::{EditRecordDialog, ErdWindow};
 
 impl App {
     /// Creates an empty database, replacing the file if there is one.
@@ -16,6 +15,7 @@ impl App {
         let path_str = path.to_string_lossy().to_string();
         match DatabaseManager::open(&path_str) {
             Ok(db) => {
+                self.discard_forms();
                 self.db = Some(db);
                 self.db_path = path_str;
                 self.integrity = None;
@@ -34,6 +34,7 @@ impl App {
         let path_str = path.to_string_lossy().to_string();
         match DatabaseManager::open(&path_str) {
             Ok(db) => {
+                self.discard_forms();
                 self.db = Some(db);
                 self.db_path = path_str;
                 self.integrity = None;
@@ -61,51 +62,11 @@ impl App {
     /// Asks for the name of the table that will receive the CSV.
     pub(crate) fn start_csv_import(&mut self, path: &Path) {
         if self.ready_to_import() {
-            self.input_dialog = Some(InputDialog {
+            self.name_form = Some(NameForm {
                 value: String::new(),
-                action: InputAction::ImportCsvName(path.to_string_lossy().to_string()),
+                action: NameAction::ImportCsv(path.to_string_lossy().to_string()),
             });
         }
-    }
-
-    pub(crate) fn do_vacuum(&mut self) {
-        if let Some(db) = &self.db {
-            match db.vacuum() {
-                Ok(()) => self.notify(Notice::Vacuumed),
-                Err(e) => self.notify(Notice::Database(e)),
-            }
-        }
-    }
-
-    pub(crate) fn open_create_table_dialog(&mut self) {
-        use crate::ui::CreateTableDialog;
-        self.create_table_dialog = Some(CreateTableDialog::new());
-    }
-
-    pub(crate) fn open_erd(&mut self) {
-        if let Some(db) = &self.db {
-            let tables: Vec<(String, Vec<String>, Vec<crate::db::ForeignKey>)> = self
-                .tables
-                .iter()
-                .map(|t| {
-                    let cols = db.get_columns(t).unwrap_or_default();
-                    let fks = db.get_foreign_keys(t).unwrap_or_default();
-                    (t.clone(), cols, fks)
-                })
-                .collect();
-            self.erd_window = Some(ErdWindow::new(tables));
-        }
-    }
-
-    pub(crate) fn open_insert_dialog(&mut self) {
-        let cols: Vec<String> = self.columns.iter().skip(1).cloned().collect();
-        self.edit_dialog = Some(EditRecordDialog::for_insert(cols));
-    }
-
-    pub(crate) fn open_edit_dialog(&mut self, rowid: i64, vals: Vec<String>) {
-        let cols: Vec<String> = self.columns.iter().skip(1).cloned().collect();
-        let values: Vec<String> = vals.into_iter().skip(1).collect();
-        self.edit_dialog = Some(EditRecordDialog::for_edit(rowid, cols, values));
     }
 
     pub(crate) fn run_query(&mut self) {

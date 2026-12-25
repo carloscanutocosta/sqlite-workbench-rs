@@ -7,6 +7,12 @@ As alterações deste projeto, da mais recente para a mais antiga. O formato seg
 ### Mudado
 
 - A janela «Acerca» mostra a organização como Normordis e, no lugar de «Todos os direitos reservados», a licença EUPL-1.2.
+- A janela de inserir ou editar um registo mostra no título o nome da tabela.
+
+### Corrigido
+
+- Gravar um registo depois de escolher outra tabela, com a janela aberta, escrevia na tabela escolhida depois; agora escreve sempre na tabela onde a janela foi aberta (#40).
+- Abrir ou criar uma base de dados fecha as janelas de registo, de criar tabela e de pedir um nome, que eram da base anterior (#40).
 
 ## [0.2.0] — 2026-12-25
 

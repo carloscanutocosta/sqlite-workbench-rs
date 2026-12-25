@@ -2,6 +2,7 @@
 
 use egui::{Color32, Ui};
 
+use crate::app::{App, DiagramTable};
 use crate::db::ForeignKey;
 
 const ERD_BOX_WIDTH: f32 = 200.0;
@@ -25,8 +26,17 @@ pub struct ErdWindow {
     drag_offset: egui::Vec2,
 }
 
+impl App {
+    /// Opens the diagram of the current tables, laid out afresh.
+    pub(crate) fn show_erd(&mut self) {
+        if let Some(tables) = self.diagram() {
+            self.erd_window = Some(ErdWindow::new(tables));
+        }
+    }
+}
+
 impl ErdWindow {
-    pub fn new(tables_data: Vec<(String, Vec<String>, Vec<ForeignKey>)>) -> Self {
+    fn new(tables_data: Vec<DiagramTable>) -> Self {
         let n = tables_data.len();
         let center_x = 400.0f32;
         let center_y = 300.0f32;
@@ -35,7 +45,12 @@ impl ErdWindow {
         let tables: Vec<ErdTable> = tables_data
             .into_iter()
             .enumerate()
-            .map(|(i, (name, cols, fks))| {
+            .map(|(i, table)| {
+                let DiagramTable {
+                    name,
+                    columns: cols,
+                    foreign_keys: fks,
+                } = table;
                 let h = ERD_HEADER_HEIGHT + 6.0 + cols.len() as f32 * ERD_ROW_HEIGHT;
                 let w = ERD_BOX_WIDTH;
                 let angle = std::f32::consts::TAU * i as f32 / n as f32;

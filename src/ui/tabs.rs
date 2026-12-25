@@ -33,7 +33,7 @@ impl App {
                     )
                     .clicked()
                 {
-                    self.open_insert_dialog();
+                    self.open_insert_form();
                 }
                 if ui
                     .add_enabled(

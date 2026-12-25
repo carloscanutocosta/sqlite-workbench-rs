@@ -28,9 +28,10 @@ Diretriz adaptada: a norma prevê portas e adaptadores em crates separados; este
 | `ui` | `app`, `db` (tipos), `i18n`, egui, `rfd` | — |
 | `main` | `app`, `ui` | — |
 
-**Por cumprir até ao passo 2 da [#40](https://github.com/carloscanutocosta/sqlite-workbench-rs/issues/40):** `app` ainda usa tipos do `egui` e guarda o estado de alguns diálogos de `ui` ([ADR 0005](../adr/0005-separar-o-codigo-em-db-i18n-app-e-ui.md)). Código novo não acrescenta mais.
+**Por cumprir até ao passo 2 da [#40](https://github.com/carloscanutocosta/sqlite-workbench-rs/issues/40):** `app` ainda usa tipos do `egui`, e `App` guarda o estado do diagrama e dos menus da `ui` ([ADR 0005](../adr/0005-separar-o-codigo-em-db-i18n-app-e-ui.md)). Código novo não acrescenta mais.
 
 - **A lógica devolve códigos, a interface escreve as frases:** o `db` devolve um `DbError` e o `app` um `Notice`, ambos com parâmetros; a tradução vive em `src/ui/error_text.rs` e `src/ui/notices.rs`. Nem o `db` nem o `i18n` conhecem o outro. **Regra.**
+- **O que apaga ou reescreve dados só corre depois de confirmado:** a interface pede com `App::ask`, e só `App::confirm` executa (`src/app/confirmations.rs`). A interface não chama o `db` para alterar dados. **Regra.**
 - **A interface escolhe os ficheiros, o `app` recebe caminhos:** as janelas do sistema vivem em `src/ui/file_dialogs.rs`, o que permite testar o `app` sem janela (`src/app/tests.rs`). **Regra.**
 - **Só o módulo `db` (`src/db/`) usa o `rusqlite`.** A interface chama o `DatabaseManager`, nunca escreve SQL para os seus próprios dados. **Regra.**
 - **Valores de quem usa entram como parâmetros** (`?`), nunca concatenados no SQL. Nomes de tabelas e colunas passam pelo escape do `DatabaseManager`. **Regra.**
@@ -41,7 +42,7 @@ Diretriz adaptada: a norma prevê portas e adaptadores em crates separados; este
 | Princípio | Neste projeto |
 |---|---|
 | Responsabilidade única | Um ficheiro por painel, separador ou janela em `src/ui/`; o acesso aos dados só em `db/`, um ficheiro por assunto. Um ficheiro que mistura desenho, regras e SQL divide-se. |
-| Aberto/fechado | Variantes conhecidas e fechadas: `enum` + `match` exaustivo (`ActiveTab`, `InputAction`, `Language`). |
+| Aberto/fechado | Variantes conhecidas e fechadas: `enum` + `match` exaustivo (`ActiveTab`, `NameAction`, `PendingAction`, `Language`). |
 | Segregação de interfaces | Funções pequenas no `DatabaseManager`, uma por operação. |
 | Inversão de dependências | Ainda não há traits entre a interface e os dados; se for preciso testar a interface sem SQLite, introduz-se uma porta (com ADR). |
 

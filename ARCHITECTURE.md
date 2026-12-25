@@ -43,7 +43,7 @@ A pessoa usa a aplicação para abrir um ficheiro SQLite no seu computador. A ap
 | Cenário | Onde |
 | --- | --- |
 | Carregar uma página de dados | `App::start_data_load` (`src/app/async_ops.rs`) → thread → `DatabaseManager::get_table_data` |
-| Confirmar uma ação destrutiva | `show_destructive_confirm` (`src/ui/confirm.rs`) |
+| Confirmar uma ação destrutiva | `App::ask` e `App::confirm` (`src/app/confirmations.rs`), desenhada por `show_destructive_confirm` (`src/ui/confirm.rs`) |
 
 ## Dados e persistência
 

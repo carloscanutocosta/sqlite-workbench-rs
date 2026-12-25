@@ -2,7 +2,7 @@
 
 use egui::{Color32, RichText};
 
-use crate::app::{App, InputAction, InputDialog};
+use crate::app::{App, PendingAction};
 
 use super::confirm::show_context_area;
 
@@ -15,17 +15,14 @@ impl App {
         if let Some((ref table, pos)) = self.sidebar_ctx_table.clone() {
             let dismissed = show_context_area(ctx, "sidebar_ctx", pos, just_opened, |ui| {
                 if ui.button(self.t().rename).clicked() {
-                    self.input_dialog = Some(InputDialog {
-                        value: table.clone(),
-                        action: InputAction::RenameTable(table.clone()),
-                    });
+                    self.open_rename_form(table);
                     self.sidebar_ctx_table = None;
                 }
                 if ui
                     .button(RichText::new(self.t().delete).color(Color32::RED))
                     .clicked()
                 {
-                    self.confirm_drop_table = Some(table.clone());
+                    self.ask(PendingAction::DropTable(table.clone()));
                     self.sidebar_ctx_table = None;
                 }
             });
@@ -39,15 +36,16 @@ impl App {
         if let Some((rowid, ref vals, pos)) = self.tree_ctx_row.clone() {
             let dismissed = show_context_area(ctx, "tree_ctx", pos, just_opened, |ui| {
                 if ui.button(self.t().edit).clicked() {
-                    self.open_edit_dialog(rowid, vals.clone());
+                    self.open_edit_form(rowid, vals.clone());
                     self.tree_ctx_row = None;
                 }
                 if ui
                     .button(RichText::new(self.t().delete).color(Color32::RED))
                     .clicked()
                 {
-                    self.confirm_delete_record =
-                        self.selected_table.clone().map(|table| (table, rowid));
+                    if let Some(table) = self.selected_table.clone() {
+                        self.ask(PendingAction::DeleteRecord { table, rowid });
+                    }
                     self.tree_ctx_row = None;
                 }
             });

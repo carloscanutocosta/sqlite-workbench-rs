@@ -2,7 +2,7 @@
 
 use std::path::{Path, PathBuf};
 
-use super::{ActiveTab, App, InputAction, Notice};
+use super::{ActiveTab, App, ColumnRow, NameAction, Notice, PendingAction};
 
 /// A folder of its own for each test, removed at the end.
 struct Folder(PathBuf);
@@ -71,7 +71,7 @@ fn import_and_export_without_a_database_or_data_are_refused() {
         notices(&mut app),
         [Notice::LoadDatabaseFirst, Notice::NoDataToExport]
     );
-    assert!(app.input_dialog.is_none());
+    assert!(app.name_form.is_none());
     assert!(!dir.file("out.csv").exists());
 }
 
@@ -81,9 +81,10 @@ fn a_csv_is_imported_once_the_table_is_named() {
     let mut app = with_table(&dir);
     std::fs::write(dir.file("in.csv"), "n;v\n1;2\n3;4\n").unwrap();
     app.start_csv_import(&dir.file("in.csv"));
-    let action = app.input_dialog.take().unwrap().action;
-    assert!(matches!(action, InputAction::ImportCsvName(_)));
-    app.execute_input_action(action, "imported".into());
+    let form = app.name_form.as_mut().unwrap();
+    assert!(matches!(form.action, NameAction::ImportCsv(_)));
+    form.value = "imported".into();
+    app.submit_name_form();
     assert_eq!(notices(&mut app), [Notice::Imported(2)]);
     assert!(app.tables.contains(&"imported".to_string()));
 }
@@ -113,4 +114,174 @@ fn an_export_that_cannot_be_written_is_reported() {
     app.run_query();
     app.export_data(&dir.file("missing").join("out.csv"));
     assert!(matches!(notices(&mut app)[..], [Notice::ExportFailed(_)]));
+}
+
+/// The rows of `t`, read directly from the database.
+fn rows(app: &App) -> Vec<Vec<String>> {
+    let db = app.db.as_ref().unwrap();
+    db.execute_query("SELECT a FROM t ORDER BY rowid")
+        .unwrap()
+        .1
+}
+
+#[test]
+fn a_table_is_dropped_only_when_confirmed() {
+    let dir = Folder::new("drop");
+    let mut app = with_table(&dir);
+
+    app.ask(PendingAction::DropTable("t".into()));
+    app.cancel();
+    app.confirm();
+    assert_eq!(app.tables, ["t"]);
+    assert!(notices(&mut app).is_empty());
+
+    app.ask(PendingAction::DropTable("t".into()));
+    assert_eq!(app.tables, ["t"], "asking does not drop");
+    app.confirm();
+    assert!(app.tables.is_empty());
+    assert!(app.pending_action().is_none());
+    assert_eq!(notices(&mut app), [Notice::Success]);
+}
+
+#[test]
+fn a_record_is_deleted_only_when_confirmed() {
+    let dir = Folder::new("delete");
+    let mut app = with_table(&dir);
+    let delete = PendingAction::DeleteRecord {
+        table: "t".into(),
+        rowid: 1,
+    };
+
+    app.ask(delete.clone());
+    app.cancel();
+    app.confirm();
+    assert_eq!(rows(&app).len(), 1);
+
+    app.ask(delete);
+    app.confirm();
+    assert!(rows(&app).is_empty());
+    assert_eq!(notices(&mut app), [Notice::Success]);
+}
+
+#[test]
+fn compacting_waits_for_confirmation_and_needs_a_database() {
+    let dir = Folder::new("compact");
+    let mut app = App::load(&dir.0);
+    app.ask(PendingAction::Compact);
+    assert!(app.pending_action().is_none());
+
+    let mut app = with_table(&dir);
+    app.ask(PendingAction::Compact);
+    assert!(notices(&mut app).is_empty());
+    app.confirm();
+    assert_eq!(notices(&mut app), [Notice::Vacuumed]);
+}
+
+#[test]
+fn the_table_form_needs_a_name_and_stays_open_on_failure() {
+    let dir = Folder::new("table-form");
+    let mut app = with_table(&dir);
+
+    app.open_table_form();
+    app.submit_table_form();
+    assert!(app.table_form.is_some());
+    assert!(notices(&mut app).is_empty());
+
+    app.table_form.as_mut().unwrap().table_name = "t".into();
+    app.submit_table_form();
+    assert!(app.table_form.is_some());
+    assert!(matches!(notices(&mut app)[..], [Notice::Database(_)]));
+
+    let form = app.table_form.as_mut().unwrap();
+    form.table_name = "new".into();
+    form.columns.push(ColumnRow {
+        name: "b".into(),
+        ..Default::default()
+    });
+    app.submit_table_form();
+    assert!(app.table_form.is_none());
+    assert!(app.tables.contains(&"new".to_string()));
+    assert_eq!(notices(&mut app), [Notice::Success]);
+}
+
+#[test]
+fn the_record_form_inserts_and_updates() {
+    let dir = Folder::new("record-form");
+    let mut app = with_table(&dir);
+    app.selected_table = Some("t".into());
+    app.columns = vec!["rowid".into(), "a".into()];
+
+    app.open_insert_form();
+    app.record_form.as_mut().unwrap().values[0] = "y".into();
+    app.submit_record_form();
+    assert_eq!(notices(&mut app), [Notice::RecordInserted]);
+
+    app.open_edit_form(1, vec!["1".into(), "x".into()]);
+    app.record_form.as_mut().unwrap().values[0] = "z".into();
+    app.submit_record_form();
+    assert_eq!(notices(&mut app), [Notice::RecordUpdated]);
+    assert!(app.record_form.is_none());
+    assert_eq!(rows(&app), [["z"], ["y"]]);
+}
+
+#[test]
+fn a_table_is_renamed_from_the_name_form() {
+    let dir = Folder::new("rename");
+    let mut app = with_table(&dir);
+    app.open_rename_form("t");
+    app.name_form.as_mut().unwrap().value = " u ".into();
+    app.submit_name_form();
+    assert_eq!(app.tables, ["u"]);
+    assert_eq!(notices(&mut app), [Notice::Success]);
+}
+
+#[test]
+fn the_diagram_lists_the_tables_of_the_open_database() {
+    let dir = Folder::new("diagram");
+    assert!(App::load(&dir.0).diagram().is_none());
+    let tables = with_table(&dir).diagram().unwrap();
+    assert_eq!(tables.len(), 1);
+    assert_eq!(tables[0].name, "t");
+    assert_eq!(tables[0].columns, ["a"]);
+}
+
+#[test]
+fn an_edit_goes_to_the_table_it_was_opened_on() {
+    let dir = Folder::new("edit-target");
+    let mut app = with_table(&dir);
+    app.sql_input = "CREATE TABLE u (a TEXT)".into();
+    app.run_query();
+    app.sql_input = "INSERT INTO u VALUES ('untouched')".into();
+    app.run_query();
+    app.selected_table = Some("t".into());
+    app.columns = vec!["rowid".into(), "a".into()];
+
+    app.open_edit_form(1, vec!["1".into(), "x".into()]);
+    app.record_form.as_mut().unwrap().values[0] = "changed".into();
+    app.selected_table = Some("u".into());
+    app.submit_record_form();
+
+    assert_eq!(rows(&app), [["changed"]]);
+    let db = app.db.as_ref().unwrap();
+    let other = db.execute_query("SELECT a FROM u").unwrap().1;
+    assert_eq!(other, [["untouched"]]);
+}
+
+#[test]
+fn opening_another_database_discards_what_was_being_asked() {
+    let dir = Folder::new("discard");
+    let mut app = with_table(&dir);
+    app.selected_table = Some("t".into());
+    app.columns = vec!["rowid".into(), "a".into()];
+    app.open_edit_form(1, vec!["1".into(), "x".into()]);
+    app.open_table_form();
+    app.open_rename_form("t");
+    app.ask(PendingAction::DropTable("t".into()));
+
+    app.open_database(&dir.file("a.db"));
+
+    assert!(app.record_form.is_none());
+    assert!(app.table_form.is_none());
+    assert!(app.name_form.is_none());
+    assert!(app.pending_action().is_none());
 }
