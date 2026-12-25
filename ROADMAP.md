@@ -34,7 +34,7 @@ Estados: `[ ]` planeado · `[~]` em curso (#issue) · `[x]` feito (#PR)
 - [ ] **Avisar logo que o CSV está vazio:** ao escolher o ficheiro, antes de pedir o nome da tabela.
 - [x] **Aumentar o tamanho da letra** (#38): texto a 16 pt e nada abaixo de 12 pt.
 - [x] **Verificar a integridade da base** (#41): `integrity_check` e `foreign_key_check` numa ação própria.
-- [ ] **Pedir confirmação antes de compactar** (#39): o `VACUUM` corre hoje sem perguntar.
+- [~] **Pedir confirmação antes de compactar** (#39): o `VACUUM` corre hoje sem perguntar.
 - [ ] **Testes do `DatabaseManager`:** testes de integração do `src/db.rs` sobre uma base SQLite em memória, a começar pelos filtros e pelo escape de nomes.
 
 ## Por confirmar

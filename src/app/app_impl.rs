@@ -98,6 +98,7 @@ impl App {
             erd_window: None,
             integrity: None,
             input_dialog: None,
+            confirm_vacuum: false,
             confirm_drop_table: None,
             confirm_delete_record: None,
             tree_ctx_row: None,

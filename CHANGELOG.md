@@ -19,6 +19,7 @@ As alterações deste projeto, da mais recente para a mais antiga. O formato seg
 
 ### Corrigido
 
+- «Compactar DB» pede confirmação antes de reescrever o ficheiro (#39).
 - Filtrar por uma coluna chamada `All` ou `Todos` pesquisava em todas as colunas (#21).
 - Uma língua desconhecida em `settings.json` fazia perder também o tema e as linhas por página (#21).
 - O aviso de exportação das estatísticas passa a dizer para onde o ficheiro foi (#21).

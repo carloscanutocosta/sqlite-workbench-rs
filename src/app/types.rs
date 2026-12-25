@@ -114,6 +114,7 @@ pub struct App {
     pub(super) edit_dialog: Option<EditRecordDialog>,
     pub(super) erd_window: Option<ErdWindow>,
     pub(super) input_dialog: Option<InputDialog>,
+    pub(super) confirm_vacuum: bool,
     pub(super) confirm_drop_table: Option<String>,
     pub(super) confirm_delete_record: Option<(String, i64)>,
 

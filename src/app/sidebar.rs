@@ -23,7 +23,7 @@ impl App {
                 self.open_create_table_dialog();
             }
             if ui.button(self.t().compact_db).clicked() {
-                self.do_vacuum(_ctx);
+                self.confirm_vacuum = true;
             }
             if ui.button(self.t().check_integrity).clicked() {
                 self.start_integrity_check();

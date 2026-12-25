@@ -44,7 +44,7 @@ impl eframe::App for App {
                         .add_enabled(self.db.is_some(), egui::Button::new(self.t().compact_db))
                         .clicked()
                     {
-                        self.do_vacuum(ctx);
+                        self.confirm_vacuum = true;
                         ui.close();
                     }
                     if ui
