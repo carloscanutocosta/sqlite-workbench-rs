@@ -43,6 +43,7 @@ As entradas estão agrupadas por assunto; o estado é de cada subentrada.
 
 - **Estrutura e testes**
   - [~] **Separar o código em `db`, `i18n`, `app` e `ui` e dividir os ficheiros grandes** (#40): `dialogs_ui.rs`, `localization.rs`, `db.rs` e `dialogs.rs` passavam das 400 linhas de referência da diretriz [coding.md](docs/guidelines/coding.md). Divide-se por assunto, só a mover código.
+  - [ ] **Uma crate por interface, num workspace:** hoje há uma só interface, em `src/ui/`, e a separação entre pastas depende de disciplina e de verificações. Quando chegar a segunda interface (por exemplo, `iced` ou Qt), passa a haver uma crate com `db`, `app` e `i18n` e uma crate por interface: o compilador impõe a fronteira e cada binário leva só as suas dependências. Exige tornar pública a API do `app`, preparada pela #40, e um ADR que substitua o [0003](docs/adr/0003-manter-a-aplicacao-num-so-crate.md). Não se faz antes, para não antecipar.
   - [ ] **Testes do `DatabaseManager`:** testes de integração do `src/db/` sobre uma base SQLite em memória, a começar pelos filtros e pelo escape de nomes.
   - [x] **Verificar o projeto com o `scripts/verificar.sh`** (#9): fmt, Clippy, testes, `cargo deny`, segredos e fins de linha, na CI e localmente.
 - **Normas e documentação**
