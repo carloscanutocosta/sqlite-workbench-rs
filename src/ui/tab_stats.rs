@@ -31,7 +31,7 @@ impl App {
         let table = self.selected_table.clone().unwrap_or_default();
         ui.horizontal(|ui| {
             if ui.button(self.t().export_stats).clicked() {
-                self.export_stats_json(&table);
+                self.choose_stats_file(&table);
             }
         });
         ui.separator();

@@ -2,9 +2,9 @@
 
 use egui::Vec2;
 
-use crate::app::App;
+use crate::app::{App, InputAction, Notice};
 use crate::db::{ColumnDef, ForeignKeyDef};
-use crate::i18n::fill;
+use crate::i18n::{self, fill};
 
 use super::confirm::{show_confirm, show_destructive_confirm};
 
@@ -14,10 +14,17 @@ impl App {
         if let Some(ref mut dialog) = self.input_dialog {
             let mut open = true;
             let action = dialog.action.clone();
-            let title = dialog.title.clone();
-            let label = dialog.label.clone();
+            let t = i18n::get(&self.settings.language);
+            let (title, label) = match &action {
+                InputAction::RenameTable(table) => {
+                    (t.rename, fill(t.rename_table_prompt, &[("table", table)]))
+                }
+                InputAction::ImportCsvName(_) => {
+                    (t.table_name_title, t.enter_table_name.to_string())
+                }
+            };
 
-            egui::Window::new(&title)
+            egui::Window::new(title)
                 .collapsible(false)
                 .resizable(false)
                 .open(&mut open)
@@ -70,10 +77,10 @@ impl App {
                             Ok(()) => {
                                 self.refresh_tables();
                                 self.load_table(&name);
-                                self.toast(self.t().success.to_string());
+                                self.notify(Notice::Success);
                                 self.create_table_dialog = None;
                             }
-                            Err(e) => self.toast_db_error(&e),
+                            Err(e) => self.notify(Notice::Database(e)),
                         }
                     }
                 }
@@ -121,15 +128,15 @@ impl App {
                         };
                         match result {
                             Ok(()) => {
-                                self.toast(if rowid.is_some() {
-                                    self.t().record_updated
+                                self.notify(if rowid.is_some() {
+                                    Notice::RecordUpdated
                                 } else {
-                                    self.t().record_inserted
+                                    Notice::RecordInserted
                                 });
                                 self.edit_dialog = None;
                                 self.start_data_load(self.current_page, rowid.is_none());
                             }
-                            Err(e) => self.toast_db_error(&e),
+                            Err(e) => self.notify(Notice::Database(e)),
                         }
                     }
                     Some(Err(())) => self.edit_dialog = None,

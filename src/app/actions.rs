@@ -1,85 +1,69 @@
-use super::{ActiveTab, App, InputAction, InputDialog};
+use std::path::Path;
+
+use super::{ActiveTab, App, InputAction, InputDialog, Notice};
 use crate::db::DatabaseManager;
-use crate::i18n::fill;
 use crate::ui::{EditRecordDialog, ErdWindow};
 
 impl App {
-    pub(crate) fn create_new_db(&mut self) {
-        let path = rfd::FileDialog::new()
-            .add_filter(self.t().filter_sqlite, &["db", "sqlite", "sqlite3"])
-            .set_file_name(self.t().new_db_file)
-            .save_file();
-
-        if let Some(p) = path {
-            let path_str = p.to_string_lossy().to_string();
-            if p.exists() {
-                if let Err(e) = std::fs::remove_file(&p) {
-                    self.toast_error(&e);
-                    return;
-                }
+    /// Creates an empty database, replacing the file if there is one.
+    pub(crate) fn create_database(&mut self, path: &Path) {
+        if path.exists() {
+            if let Err(e) = std::fs::remove_file(path) {
+                self.notify(Notice::Failed(e.to_string()));
+                return;
             }
-            match DatabaseManager::open(&path_str) {
-                Ok(db) => {
-                    self.db = Some(db);
-                    self.db_path = path_str;
-                    self.integrity = None;
-                    self.selected_table = None;
-                    self.columns.clear();
-                    self.rows.clear();
-                    self.schema_text = None;
-                    self.tables.clear();
-                    self.toast(self.t().success.to_string());
-                }
-                Err(e) => self.toast_db_error(&e),
+        }
+        let path_str = path.to_string_lossy().to_string();
+        match DatabaseManager::open(&path_str) {
+            Ok(db) => {
+                self.db = Some(db);
+                self.db_path = path_str;
+                self.integrity = None;
+                self.selected_table = None;
+                self.columns.clear();
+                self.rows.clear();
+                self.schema_text = None;
+                self.tables.clear();
+                self.notify(Notice::Success);
             }
+            Err(e) => self.notify(Notice::Database(e)),
         }
     }
 
-    pub(crate) fn open_db_file(&mut self) {
-        let path = rfd::FileDialog::new()
-            .add_filter(self.t().filter_sqlite, &["db", "sqlite", "sqlite3"])
-            .add_filter(self.t().filter_all_files, &["*"])
-            .pick_file();
-
-        if let Some(p) = path {
-            let path_str = p.to_string_lossy().to_string();
-            match DatabaseManager::open(&path_str) {
-                Ok(db) => {
-                    self.db = Some(db);
-                    self.db_path = path_str;
-                    self.integrity = None;
-                    self.selected_table = None;
-                    self.columns.clear();
-                    self.rows.clear();
-                    self.schema_text = None;
-                    self.refresh_tables();
-                    if self.tables.is_empty() {
-                        self.toast(self.t().db_empty_warning.to_string());
-                    }
+    pub(crate) fn open_database(&mut self, path: &Path) {
+        let path_str = path.to_string_lossy().to_string();
+        match DatabaseManager::open(&path_str) {
+            Ok(db) => {
+                self.db = Some(db);
+                self.db_path = path_str;
+                self.integrity = None;
+                self.selected_table = None;
+                self.columns.clear();
+                self.rows.clear();
+                self.schema_text = None;
+                self.refresh_tables();
+                if self.tables.is_empty() {
+                    self.notify(Notice::DatabaseEmpty);
                 }
-                Err(e) => self.toast_db_error(&e),
             }
+            Err(e) => self.notify(Notice::Database(e)),
         }
     }
 
-    pub(crate) fn open_import_csv(&mut self) {
+    /// Whether a CSV can be imported now; says why not.
+    pub(crate) fn ready_to_import(&mut self) -> bool {
         if self.db.is_none() {
-            self.toast(self.t().load_db_first.to_string());
-            return;
+            self.notify(Notice::LoadDatabaseFirst);
         }
-        let path = rfd::FileDialog::new()
-            .add_filter(self.t().filter_csv, &["csv"])
-            .add_filter(self.t().filter_all_files, &["*"])
-            .set_title(self.t().select_csv_title)
-            .pick_file();
+        self.db.is_some()
+    }
 
-        if let Some(p) = path {
-            let csv_path = p.to_string_lossy().to_string();
+    /// Asks for the name of the table that will receive the CSV.
+    pub(crate) fn start_csv_import(&mut self, path: &Path) {
+        if self.ready_to_import() {
             self.input_dialog = Some(InputDialog {
-                title: self.t().table_name_title.to_string(),
-                label: self.t().enter_table_name.to_string(),
                 value: String::new(),
-                action: InputAction::ImportCsvName(csv_path),
+                action: InputAction::ImportCsvName(path.to_string_lossy().to_string()),
             });
         }
     }
@@ -87,8 +71,8 @@ impl App {
     pub(crate) fn do_vacuum(&mut self) {
         if let Some(db) = &self.db {
             match db.vacuum() {
-                Ok(()) => self.toast(self.t().vacuum_success.to_string()),
-                Err(e) => self.toast_db_error(&e),
+                Ok(()) => self.notify(Notice::Vacuumed),
+                Err(e) => self.notify(Notice::Database(e)),
             }
         }
     }
@@ -126,7 +110,7 @@ impl App {
 
     pub(crate) fn run_query(&mut self) {
         if self.db.is_none() {
-            self.toast(self.t().load_db_first.to_string());
+            self.notify(Notice::LoadDatabaseFirst);
             return;
         }
         let query = self.sql_input.trim().to_string();
@@ -152,43 +136,45 @@ impl App {
         }
     }
 
-    pub(crate) fn export_data(&mut self) {
-        let (cols, rows) = match self.active_tab {
+    /// The columns and rows the active tab would export.
+    fn visible_data(&self) -> (&[String], &[Vec<String>]) {
+        match self.active_tab {
             ActiveTab::Sql => (&self.sql_columns, &self.sql_rows),
             _ => (&self.columns, &self.rows),
-        };
-        if rows.is_empty() {
-            self.toast(self.t().no_data_export.to_string());
+        }
+    }
+
+    /// Whether there is anything to export; says so when there is not.
+    pub(crate) fn ready_to_export(&mut self) -> bool {
+        let empty = self.visible_data().1.is_empty();
+        if empty {
+            self.notify(Notice::NoDataToExport);
+        }
+        !empty
+    }
+
+    /// Writes JSON if the name ends in `.json`, CSV otherwise.
+    pub(crate) fn export_data(&mut self, path: &Path) {
+        if !self.ready_to_export() {
             return;
         }
-
-        let base = self
-            .selected_table
-            .clone()
-            .unwrap_or_else(|| "export".to_string());
-        let path = rfd::FileDialog::new()
-            .add_filter("CSV", &["csv"])
-            .add_filter("JSON", &["json"])
-            .set_file_name(format!("{base}_export.csv"))
-            .save_file();
-
-        if let Some(p) = path {
-            let p_str = p.to_string_lossy().to_string();
-            let skip = if matches!(self.active_tab, ActiveTab::Data) {
-                1
-            } else {
-                0
-            };
-            let display_cols: Vec<&String> = cols.iter().skip(skip).collect();
-            let result = if p_str.to_lowercase().ends_with(".json") {
-                self.export_json(&p_str, &display_cols, rows, skip)
-            } else {
-                self.export_csv(&p_str, &display_cols, rows, skip)
-            };
-            match result {
-                Ok(()) => self.toast(self.t().export_success.to_string()),
-                Err(e) => self.toast(fill(self.t().export_error, &[("detail", &e)])),
-            }
+        let (cols, rows) = self.visible_data();
+        let p_str = path.to_string_lossy().to_string();
+        // The first column of the data tab is the rowid, which is not data.
+        let skip = if matches!(self.active_tab, ActiveTab::Data) {
+            1
+        } else {
+            0
+        };
+        let display_cols: Vec<&String> = cols.iter().skip(skip).collect();
+        let result = if p_str.to_lowercase().ends_with(".json") {
+            self.export_json(&p_str, &display_cols, rows, skip)
+        } else {
+            self.export_csv(&p_str, &display_cols, rows, skip)
+        };
+        match result {
+            Ok(()) => self.notify(Notice::Exported),
+            Err(e) => self.notify(Notice::ExportFailed(e)),
         }
     }
 
@@ -236,38 +222,36 @@ impl App {
         Ok(())
     }
 
-    pub(crate) fn export_stats_json(&mut self, table: &str) {
-        if let Some(ref data) = self.stats_export_data.clone() {
-            let path = rfd::FileDialog::new()
-                .add_filter("JSON", &["json"])
-                .set_file_name(format!("stats_{table}.json"))
-                .save_file();
-            if let Some(p) = path {
-                let obj: serde_json::Map<String, serde_json::Value> = data.iter()
-                    .map(|(col, s)| {
-                        let v = serde_json::json!({
-                            "non_null_count": s.non_null_count,
-                            "null_count": s.null_count,
-                            "unique_count": s.unique_count,
-                            "min_value": s.min_value,
-                            "max_value": s.max_value,
-                            "avg_value": s.avg_value,
-                            "top_values": s.top_values.iter().map(|(v,c)| serde_json::json!({"value": v, "count": c})).collect::<Vec<_>>(),
-                        });
-                        (col.clone(), v)
-                    })
+    pub(crate) fn export_stats(&mut self, path: &Path) {
+        let Some(data) = &self.stats_export_data else {
+            return;
+        };
+        let obj: serde_json::Map<String, serde_json::Value> = data
+            .iter()
+            .map(|(col, s)| {
+                let top_values: Vec<serde_json::Value> = s
+                    .top_values
+                    .iter()
+                    .map(|(v, c)| serde_json::json!({"value": v, "count": c}))
                     .collect();
-                match serde_json::to_string_pretty(&obj) {
-                    Ok(s) => match std::fs::write(&p, s) {
-                        Ok(()) => {
-                            let path = p.display().to_string();
-                            self.toast(fill(self.t().stats_saved, &[("path", &path)]))
-                        }
-                        Err(e) => self.toast_error(&e),
-                    },
-                    Err(e) => self.toast_error(&e),
-                }
-            }
+                let v = serde_json::json!({
+                    "non_null_count": s.non_null_count,
+                    "null_count": s.null_count,
+                    "unique_count": s.unique_count,
+                    "min_value": s.min_value,
+                    "max_value": s.max_value,
+                    "avg_value": s.avg_value,
+                    "top_values": top_values,
+                });
+                (col.clone(), v)
+            })
+            .collect();
+        let written = serde_json::to_string_pretty(&obj)
+            .map_err(|e| e.to_string())
+            .and_then(|s| std::fs::write(path, s).map_err(|e| e.to_string()));
+        match written {
+            Ok(()) => self.notify(Notice::StatsSaved(path.display().to_string())),
+            Err(e) => self.notify(Notice::Failed(e)),
         }
     }
 }

@@ -24,13 +24,14 @@ Diretriz adaptada: a norma prevê portas e adaptadores em crates separados; este
 |---|---|---|
 | `db` | `std`, `rusqlite`, `serde`, `csv` | `egui`, `eframe`, `app`, `ui` |
 | `i18n` | `std`, `serde` | qualquer outro módulo |
-| `app` | `db`, `i18n` (a língua), `rfd` | `egui`, `ui` |
-| `ui` | `app`, `db` (tipos), `i18n`, egui | — |
+| `app` | `db`, `i18n` (a língua) | `egui`, `rfd`, `ui` |
+| `ui` | `app`, `db` (tipos), `i18n`, egui, `rfd` | — |
 | `main` | `app`, `ui` | — |
 
 **Por cumprir até ao passo 2 da [#40](https://github.com/carloscanutocosta/sqlite-workbench-rs/issues/40):** `app` ainda usa tipos do `egui` e guarda o estado de alguns diálogos de `ui` ([ADR 0005](../adr/0005-separar-o-codigo-em-db-i18n-app-e-ui.md)). Código novo não acrescenta mais.
 
-- **Os dados devolvem códigos, a interface escreve as frases:** o `db` devolve um `DbError` com parâmetros, e a tradução vive em `src/ui/error_text.rs`. Nem o `db` nem o `i18n` conhecem o outro. **Regra.**
+- **A lógica devolve códigos, a interface escreve as frases:** o `db` devolve um `DbError` e o `app` um `Notice`, ambos com parâmetros; a tradução vive em `src/ui/error_text.rs` e `src/ui/notices.rs`. Nem o `db` nem o `i18n` conhecem o outro. **Regra.**
+- **A interface escolhe os ficheiros, o `app` recebe caminhos:** as janelas do sistema vivem em `src/ui/file_dialogs.rs`, o que permite testar o `app` sem janela (`src/app/tests.rs`). **Regra.**
 - **Só o módulo `db` (`src/db/`) usa o `rusqlite`.** A interface chama o `DatabaseManager`, nunca escreve SQL para os seus próprios dados. **Regra.**
 - **Valores de quem usa entram como parâmetros** (`?`), nunca concatenados no SQL. Nomes de tabelas e colunas passam pelo escape do `DatabaseManager`. **Regra.**
 - **As operações longas não bloqueiam a interface:** correm numa thread com a sua própria ligação ao ficheiro e devolvem o resultado por um tipo `Async*` (`src/app/state.rs`, `src/app/integrity.rs`). **Regra.**

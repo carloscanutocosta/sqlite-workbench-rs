@@ -1,16 +1,16 @@
 //! What the confirmations and input dialogs run once answered.
 
-use super::{App, InputAction};
+use super::{App, InputAction, Notice};
 
 impl App {
     pub(crate) fn execute_delete_record(&mut self, table: &str, rowid: i64) {
         if let Some(db) = &self.db {
             match db.delete_record(table, rowid) {
                 Ok(()) => {
-                    self.toast(self.t().success.to_string());
+                    self.notify(Notice::Success);
                     self.start_data_load(self.current_page, true);
                 }
-                Err(e) => self.toast_db_error(&e),
+                Err(e) => self.notify(Notice::Database(e)),
             }
         }
     }
@@ -25,9 +25,9 @@ impl App {
                         self.rows.clear();
                     }
                     self.refresh_tables();
-                    self.toast(self.t().success.to_string());
+                    self.notify(Notice::Success);
                 }
-                Err(e) => self.toast_db_error(&e),
+                Err(e) => self.notify(Notice::Database(e)),
             }
         }
     }
@@ -43,9 +43,9 @@ impl App {
                                     self.selected_table = Some(value.trim().to_string());
                                 }
                                 self.refresh_tables();
-                                self.toast(self.t().success.to_string());
+                                self.notify(Notice::Success);
                             }
-                            Err(e) => self.toast_db_error(&e),
+                            Err(e) => self.notify(Notice::Database(e)),
                         }
                     }
                 }
@@ -58,9 +58,9 @@ impl App {
                             Ok(n) => {
                                 self.refresh_tables();
                                 self.load_table(&name);
-                                self.toast(self.t().imported_summary(n));
+                                self.notify(Notice::Imported(n));
                             }
-                            Err(e) => self.toast_db_error(&e),
+                            Err(e) => self.notify(Notice::Database(e)),
                         }
                     }
                 }

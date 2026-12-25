@@ -3,7 +3,7 @@ use std::thread;
 
 use crate::db::{DatabaseManager, DbError, FilterConfig};
 
-use super::{App, AsyncStatsResult, AsyncTableData, StatsState};
+use super::{App, AsyncStatsResult, AsyncTableData, Notice, StatsState};
 
 impl App {
     pub(crate) fn start_data_load(&mut self, page: usize, recalc_total: bool) {
@@ -100,7 +100,7 @@ impl App {
                         self.rows = rows;
                         self.current_page = self.pending_page;
                     }
-                    Err(e) => self.toast_db_error(&e),
+                    Err(e) => self.notify(Notice::Database(e)),
                 }
             } else {
                 self.pending_load = Some(arc);
@@ -116,7 +116,7 @@ impl App {
                         let rpp = self.settings.rows_per_page;
                         self.total_pages = (n as usize).div_ceil(rpp).max(1);
                     }
-                    Err(e) => self.toast_db_error(&e),
+                    Err(e) => self.notify(Notice::Database(e)),
                 }
             } else {
                 self.pending_total = Some(arc);

@@ -31,7 +31,7 @@ A pessoa usa a aplicação para abrir um ficheiro SQLite no seu computador. A ap
 ## Responsabilidades e fronteiras
 
 - O módulo `db` (`src/db/`) é o único que fala com o SQLite (`DatabaseManager`). Não depende do egui.
-- `src/app/` é a aplicação: o estado, as ações, as operações em segundo plano e as preferências. Chama o `DatabaseManager`.
+- `src/app/` é a aplicação: o estado, as ações, as operações em segundo plano e as preferências. Chama o `DatabaseManager`, recebe caminhos e devolve avisos como códigos (`Notice`).
 - `src/ui/` é a interface: desenha com o egui e reage ao utilizador. Não usa o `rusqlite` diretamente.
 - `src/i18n/` tem as línguas e os textos; não depende de nenhum outro módulo.
 - As operações longas (carregar uma página, contar linhas, calcular estatísticas) correm numa thread própria, com uma ligação própria ao ficheiro, e devolvem o resultado por um `Arc<Mutex<Option<…>>>` que a interface consulta a cada frame.
