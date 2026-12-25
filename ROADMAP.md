@@ -14,6 +14,7 @@ Estados: `[ ]` planeado · `[~]` em curso (#issue) · `[x]` feito (#PR)
 - [x] **Verificar o projeto com o `scripts/verificar.sh`** (#9): fmt, Clippy, testes, `cargo deny`, segredos e fins de linha, na CI e localmente.
 - [x] **Documentar o projeto como o `project-starter`** (#11): perfil Standard, com as diretrizes de código, testes, arquitetura e acessibilidade.
 - [x] **Harmonizar com o `project-starter` e o `engineering-handbook`** (#23, #24, #25, #27): memória local em `.tmp/NOTES.md` e internacionalização (catálogo completo, códigos de erro, BCP 47).
+- [~] **Atualizar e reduzir as dependências** (#32): `rusqlite` 0.44, `rfd` 0.18, `ico` 0.6 e `egui_extras` sem as funcionalidades por omissão.
 - [ ] **Aplicar o que falta do `project-starter` e do `engineering-handbook`** (#26): os pontos que dependem de alterações ainda não integradas lá.
 - [ ] **Rever as exceções do `cargo deny`:** quando o egui for atualizado, retirar as exceções do [ADR 0001](docs/adr/0001-aceitar-excecoes-do-cargo-deny-vindas-do-egui.md) que deixarem de ser precisas.
 - [ ] **Dividir os ficheiros de código grandes:** `dialogs_ui.rs`, `localization.rs`, `db.rs` e `dialogs.rs` passam das 400 linhas de referência da diretriz [coding.md](docs/guidelines/coding.md). Divide-se por assunto, só a mover código.
