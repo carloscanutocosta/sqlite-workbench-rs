@@ -15,7 +15,7 @@ A instalação está no [guia de instalação](../../installation-guide.md). As 
 | [Editar registos](03-editar-registos.md) | inserir, alterar e apagar |
 | [Executar SQL](04-executar-sql.md) | consultas, histórico e favoritos |
 | [Importar e exportar](05-importar-e-exportar.md) | CSV e JSON |
-| [Gerir tabelas](06-gerir-tabelas.md) | criar, renomear, apagar, compactar e ver o diagrama ER |
+| [Gerir tabelas](06-gerir-tabelas.md) | criar, renomear, apagar, compactar, verificar a integridade e ver o diagrama ER |
 | [Ver estatísticas](07-ver-estatisticas.md) | resumo de cada coluna |
 
 ## Primeiro acesso

@@ -17,6 +17,7 @@ Application de bureau pour explorer et éditer des bases de données SQLite, dé
 - **Renommer / supprimer des tables** — via le menu contextuel (clic droit)
 - **Vue MRD** — diagramme entité-association affichant les tables et les clés étrangères
 - **Compacter** — optimiser et réduire la taille du fichier de base de données (VACUUM)
+- **Vérifier l'intégrité** — détecter la corruption et les clés étrangères rompues, sans modifier le fichier
 - **Thème sombre / clair** — basculable en cours d'exécution
 - **Interface multilingue** — Portugais et Anglais
 

@@ -33,3 +33,14 @@
 ## Ver o diagrama ER
 
 «Tabela → Diagrama ER» mostra as tabelas e as chaves estrangeiras entre elas. Arrasta as tabelas pelo cabeçalho para organizar o diagrama.
+
+## Verificar a integridade da base
+
+«Ficheiro → Verificar integridade», ou o botão com o mesmo nome na barra lateral. Corre o `PRAGMA integrity_check` e o `PRAGMA foreign_key_check`, sem alterar a base. Em bases grandes pode demorar.
+
+**Resultado:** uma janela diz que não foram encontrados problemas, ou lista-os:
+
+- **Chave estrangeira partida:** a tabela, a linha e a tabela referida.
+- **Ficheiro corrompido:** as mensagens do SQLite, em inglês.
+
+A lista mostra até 100 problemas de cada verificação. Se o ficheiro estiver corrompido, guarda uma cópia antes de o alterar.

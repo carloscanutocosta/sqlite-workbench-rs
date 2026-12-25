@@ -47,6 +47,16 @@ impl eframe::App for App {
                         self.do_vacuum(ctx);
                         ui.close();
                     }
+                    if ui
+                        .add_enabled(
+                            self.db.is_some(),
+                            egui::Button::new(self.t().check_integrity),
+                        )
+                        .clicked()
+                    {
+                        self.start_integrity_check();
+                        ui.close();
+                    }
                 });
                 ui.menu_button(self.t().menu_table, |ui| {
                     if ui
@@ -151,5 +161,6 @@ impl eframe::App for App {
         self.show_dialogs(ctx);
         self.show_context_menus(ctx);
         self.show_about_window(ctx);
+        self.show_integrity_window(ctx);
     }
 }

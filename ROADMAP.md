@@ -17,7 +17,7 @@ Estados: `[ ]` planeado · `[~]` em curso (#issue) · `[x]` feito (#PR)
 - [x] **Atualizar e reduzir as dependências** (#33, #34, #35): `rusqlite` 0.44, `rfd` 0.18, `ico` 0.6 e `egui_extras` sem as funcionalidades por omissão.
 - [ ] **Aplicar o que falta do `project-starter` e do `engineering-handbook`** (#26): os pontos que dependem de alterações ainda não integradas lá.
 - [ ] **Rever as exceções do `cargo deny`:** quando o egui for atualizado, retirar as exceções do [ADR 0001](docs/adr/0001-aceitar-excecoes-do-cargo-deny-vindas-do-egui.md) que deixarem de ser precisas.
-- [ ] **Dividir os ficheiros de código grandes:** `dialogs_ui.rs`, `localization.rs`, `db.rs` e `dialogs.rs` passam das 400 linhas de referência da diretriz [coding.md](docs/guidelines/coding.md). Divide-se por assunto, só a mover código.
+- [ ] **Separar o código em `db`, `i18n`, `app` e `ui` e dividir os ficheiros grandes** (#40): `dialogs_ui.rs`, `localization.rs`, `db.rs` e `dialogs.rs` passam das 400 linhas de referência da diretriz [coding.md](docs/guidelines/coding.md). Divide-se por assunto, só a mover código. Faz-se depois da versão 0.2.0.
 - [x] **Atualizar o egui para a 0.38** (#37): não retira nenhum dos avisos de crates sem manutenção.
 
 ## Publicação
@@ -33,6 +33,8 @@ Estados: `[ ]` planeado · `[~]` em curso (#issue) · `[x]` feito (#PR)
 - [ ] **Importar CSV com outros separadores:** hoje só se aceita `;`, e um ficheiro separado por vírgulas fica todo numa coluna. Detetar o separador ou deixar escolhê-lo.
 - [ ] **Avisar logo que o CSV está vazio:** ao escolher o ficheiro, antes de pedir o nome da tabela.
 - [x] **Aumentar o tamanho da letra** (#38): texto a 16 pt e nada abaixo de 12 pt.
+- [~] **Verificar a integridade da base** (#18): `integrity_check` e `foreign_key_check` numa ação própria.
+- [ ] **Pedir confirmação antes de compactar** (#39): o `VACUUM` corre hoje sem perguntar.
 - [ ] **Testes do `DatabaseManager`:** testes de integração do `src/db.rs` sobre uma base SQLite em memória, a começar pelos filtros e pelo escape de nomes.
 
 ## Por confirmar

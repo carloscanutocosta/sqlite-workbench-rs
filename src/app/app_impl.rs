@@ -96,6 +96,7 @@ impl App {
             create_table_dialog: None,
             edit_dialog: None,
             erd_window: None,
+            integrity: None,
             input_dialog: None,
             confirm_drop_table: None,
             confirm_delete_record: None,

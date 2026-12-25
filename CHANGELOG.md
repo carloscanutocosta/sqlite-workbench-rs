@@ -4,6 +4,10 @@ As alterações deste projeto, da mais recente para a mais antiga. O formato seg
 
 ## [Não publicado]
 
+### Acrescentado
+
+- «Verificar integridade», em «Ficheiro» e na barra lateral: procura corrupção e chaves estrangeiras partidas, sem alterar a base (#18).
+
 ### Mudado
 
 - O SQLite embutido passa da versão 3.54.1 para a 3.55.0, com correções de erros (#32).

@@ -17,6 +17,7 @@ A desktop GUI application for browsing and editing SQLite databases, built with 
 - **Rename / drop tables** — via right-click context menu
 - **ERD view** — entity-relationship diagram showing tables and foreign keys
 - **Vacuum** — compact and optimise the database file
+- **Integrity check** — find corruption and broken foreign keys, without changing the file
 - **Dark / Light theme** — switchable at runtime
 - **Multilingual UI** — Portuguese and English
 

@@ -26,7 +26,7 @@ Diretriz adaptada: a norma prevê portas e adaptadores em crates separados; este
 | `main` | `app` | — |
 
 - **Os dados devolvem códigos, a interface escreve as frases:** o `db.rs` devolve um `DbError` com parâmetros, e a tradução vive em `src/app/error_text.rs`. Nem o `db` nem o `localization` conhecem o outro. **Regra.**
-- **Só o `db.rs` usa o `rusqlite`.** A interface chama o `DatabaseManager`, nunca escreve SQL para os seus próprios dados. **Regra.**
+- **Só o módulo `db` (`db.rs` e `db/`) usa o `rusqlite`.** A interface chama o `DatabaseManager`, nunca escreve SQL para os seus próprios dados. **Regra.**
 - **Valores de quem usa entram como parâmetros** (`?`), nunca concatenados no SQL. Nomes de tabelas e colunas passam pelo escape do `DatabaseManager`. **Regra.**
 - **As operações longas não bloqueiam a interface:** correm numa thread com a sua própria ligação ao ficheiro e devolvem o resultado por um tipo `Async*` (`src/app/types.rs`). **Regra.**
 
