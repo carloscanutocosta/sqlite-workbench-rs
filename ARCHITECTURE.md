@@ -74,7 +74,7 @@ A pessoa usa a aplicação para abrir um ficheiro SQLite no seu computador. A ap
 | [0003](docs/adr/0003-manter-a-aplicacao-num-so-crate.md) | manter a aplicação num só crate, sem camadas hexagonais | aceite |
 | [0004](docs/adr/0004-manter-um-catalogo-proprio-de-textos.md) | manter um catálogo próprio de textos, com línguas em BCP 47 | aceite |
 | [0005](docs/adr/0005-separar-o-codigo-em-db-i18n-app-e-ui.md) | separar o código em `db`, `i18n`, `app` e `ui` | aceite |
-| [0006](docs/adr/0006-separar-backups-local-e-remoto.md) | separar o backup local (árvore no SSD) do remoto (snapshots cifrados no Drive) | aceite |
+| [0006](docs/adr/0006-separar-backups-local-e-remoto.md) | separar o backup local (árvore no SSD) do remoto (snapshots cifrados no Drive) | aceite; a retirar (#55) |
 
 ## Riscos e questões em aberto
 

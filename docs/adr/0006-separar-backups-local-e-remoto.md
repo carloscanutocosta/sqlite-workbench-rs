@@ -1,6 +1,6 @@
 # 0006 Separar backups local e remoto
 
-- Estado: aceite (2026-12-25)
+- Estado: aceite (2026-12-25); a retirar, ver «Atualização»
 - Decisores: Carlos Costa
 
 ## Contexto
@@ -26,6 +26,10 @@ Manter uma árvore normal no SSD externo, atualizada sem eliminar ficheiros de d
 - Positivas: recuperar ficheiros individuais do SSD sem descompactar um arquivo; escolher um snapshot do Drive; preparação sem sobrescrever o repositório atual; cópia remota cifrada e acessível em Windows, Linux e macOS com restic, rclone e a palavra-passe.
 - Negativas / custos: a cópia local não tem histórico de versões; não é cifrada, salvo se o disco o for; os modos Unix de ficheiros não versionados perdem-se (o helper só repõe `+x` nos `.sh`); sem retenção automática, os snapshots do Drive acumulam-se.
 - O que passa a ser verificado: sintaxe PowerShell e Bash; cópia local de teste sem escrita nos destinos reais; filtros de exclusão do restic com dados sintéticos.
+
+## Atualização (2026-12-25)
+
+Decidido retirar do repositório os scripts de backup e restauro (#55). São configuração pessoal de quem mantém o projeto, não servem a quem contribui e duplicam uma ferramenta pessoal que já copia todos os projetos. Os scripts mantêm-se até o restauro deste projeto ser provado a partir dessa ferramenta; nessa altura, este registo passa a substituído.
 
 ## Referências
 
