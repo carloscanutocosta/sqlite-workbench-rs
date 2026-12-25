@@ -1,6 +1,6 @@
 use egui::{Color32, RichText};
 
-use crate::localization::Language;
+use crate::i18n::Language;
 
 use super::{App, AppTheme, SIDEBAR_WIDTH};
 

@@ -2,7 +2,7 @@ use egui::{Color32, RichText, ScrollArea, Ui};
 
 use super::error_text::db_error;
 use super::App;
-use crate::localization::fill;
+use crate::i18n::fill;
 
 impl App {
     pub(super) fn show_stats_tab(&mut self, ui: &mut Ui) {

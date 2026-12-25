@@ -1,8 +1,8 @@
 //! Sentences for the failures of the data layer: the only place where a `DbError`
-//! meets the catalogue, so that neither `db` nor `localization` knows the other.
+//! meets the catalogue, so that neither `db` nor `i18n` knows the other.
 
 use crate::db::DbError;
-use crate::localization::{fill, T};
+use crate::i18n::{fill, T};
 
 /// Full sentence, in the language of the catalogue, for a database failure.
 pub fn db_error(t: &T, error: &DbError) -> String {

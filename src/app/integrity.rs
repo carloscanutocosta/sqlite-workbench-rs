@@ -6,7 +6,7 @@ use std::thread;
 use egui::ScrollArea;
 
 use crate::db::{check_integrity_of, DbError, IntegrityProblem, IntegrityReport};
-use crate::localization::{fill, T};
+use crate::i18n::{fill, T};
 
 use super::error_text::db_error;
 use super::App;

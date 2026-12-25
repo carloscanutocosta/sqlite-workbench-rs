@@ -1,7 +1,7 @@
 use super::{ActiveTab, App, InputAction, InputDialog};
 use crate::db::DatabaseManager;
 use crate::dialogs::{EditRecordDialog, ErdWindow};
-use crate::localization::fill;
+use crate::i18n::fill;
 
 impl App {
     pub(super) fn create_new_db(&mut self) {

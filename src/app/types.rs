@@ -5,7 +5,7 @@ use serde::{Deserialize, Serialize};
 
 use crate::db::{ColumnStats, DatabaseManager, DbError, FilterConfig};
 use crate::dialogs::{CreateTableDialog, EditRecordDialog, ErdWindow};
-use crate::localization::Language;
+use crate::i18n::Language;
 
 pub const SIDEBAR_WIDTH: f32 = 250.0;
 pub const SQL_KEYWORDS: &[&str] = &[

@@ -25,7 +25,7 @@ O que se testa neste projeto, onde, e o que fica de fora. As regras para escreve
 | Ficheiro | O que cobre |
 | --- | --- |
 | `src/db/tests.rs` | os erros e o filtro do `DatabaseManager`, sobre uma base em memória |
-| `src/localization_tests.rs` | paridade das línguas, plurais, parâmetros, BCP 47 e pseudolocalização |
+| `src/i18n/tests.rs` | paridade das línguas, plurais, parâmetros, BCP 47 e pseudolocalização |
 | `src/app/error_text_tests.rs` | a frase de cada erro dos dados, nas duas línguas |
 | `src/app/dialogs_ui.rs`, módulo `tests` | menus de contexto e confirmação, com frames do egui simulados, sem abrir janela |
 

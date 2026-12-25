@@ -1,6 +1,6 @@
 use super::db_error;
 use crate::db::DbError;
-use crate::localization::{get, Language, EN, PT};
+use crate::i18n::{get, Language, EN, PT};
 
 /// Every variant, with the parameters its sentence has to show.
 fn cases() -> Vec<(DbError, Vec<&'static str>)> {

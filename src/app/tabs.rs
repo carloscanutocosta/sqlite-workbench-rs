@@ -1,7 +1,7 @@
 use egui::{Color32, RichText, ScrollArea, Ui};
 
 use super::{ActiveTab, App};
-use crate::localization::fill;
+use crate::i18n::fill;
 
 impl App {
     pub(super) fn show_main(&mut self, ui: &mut Ui, ctx: &egui::Context) {

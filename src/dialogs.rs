@@ -1,7 +1,7 @@
 use egui::{Color32, RichText, ScrollArea, Ui};
 
 use crate::db::{ColumnDef, ForeignKey, ForeignKeyDef};
-use crate::localization::T;
+use crate::i18n::T;
 
 // ── Create Table Dialog ───────────────────────────────────────────────────────
 

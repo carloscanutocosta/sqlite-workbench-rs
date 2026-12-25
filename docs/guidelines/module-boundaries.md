@@ -12,7 +12,7 @@ Diretriz adaptada: a norma prevê portas e adaptadores em crates separados; este
         │  app/, dialogs.rs (interface)│  egui; reage ao utilizador
         └──────┬──────────────┬────────┘
    ┌───────────▼───┐   ┌──────▼──────────┐
-   │ db/ (dados)   │   │ localization.rs │
+   │ db/ (dados)   │   │ i18n/           │
    │ rusqlite      │   │ textos          │
    └───────────────┘   └─────────────────┘
 ```
@@ -20,12 +20,12 @@ Diretriz adaptada: a norma prevê portas e adaptadores em crates separados; este
 | Módulo | Pode depender de | Não pode depender de |
 |---|---|---|
 | `db` | `std`, `rusqlite`, `serde`, `csv` | `egui`, `eframe`, `app`, `dialogs` |
-| `localization` | `std`, `serde` | qualquer outro módulo |
-| `dialogs` | `db`, `localization`, egui | `app` |
+| `i18n` | `std`, `serde` | qualquer outro módulo |
+| `dialogs` | `db`, `i18n`, egui | `app` |
 | `app` | todos os anteriores, egui, `rfd` | — |
 | `main` | `app` | — |
 
-- **Os dados devolvem códigos, a interface escreve as frases:** o `db` devolve um `DbError` com parâmetros, e a tradução vive em `src/app/error_text.rs`. Nem o `db` nem o `localization` conhecem o outro. **Regra.**
+- **Os dados devolvem códigos, a interface escreve as frases:** o `db` devolve um `DbError` com parâmetros, e a tradução vive em `src/app/error_text.rs`. Nem o `db` nem o `i18n` conhecem o outro. **Regra.**
 - **Só o módulo `db` (`src/db/`) usa o `rusqlite`.** A interface chama o `DatabaseManager`, nunca escreve SQL para os seus próprios dados. **Regra.**
 - **Valores de quem usa entram como parâmetros** (`?`), nunca concatenados no SQL. Nomes de tabelas e colunas passam pelo escape do `DatabaseManager`. **Regra.**
 - **As operações longas não bloqueiam a interface:** correm numa thread com a sua própria ligação ao ficheiro e devolvem o resultado por um tipo `Async*` (`src/app/types.rs`). **Regra.**

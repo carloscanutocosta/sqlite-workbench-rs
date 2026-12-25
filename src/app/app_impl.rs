@@ -1,7 +1,7 @@
 use std::collections::VecDeque;
 
 use crate::db::{DbError, FilterConfig};
-use crate::localization;
+use crate::i18n;
 
 use super::error_text::db_error;
 use super::{ActiveTab, App, AppTheme, StatsState};
@@ -53,7 +53,7 @@ impl App {
 
         let sql_input = format!(
             "-- {}\nSELECT * FROM sqlite_master;",
-            localization::get(&settings.language).sql_hint
+            i18n::get(&settings.language).sql_hint
         );
         Self {
             settings,
@@ -117,8 +117,8 @@ impl App {
         super::SQL_KEYWORDS.iter().map(|s| s.to_string()).collect()
     }
 
-    pub(super) fn t(&self) -> &'static localization::T {
-        localization::get(&self.settings.language)
+    pub(super) fn t(&self) -> &'static i18n::T {
+        i18n::get(&self.settings.language)
     }
 
     pub(super) fn save_settings(&self) {
@@ -146,7 +146,7 @@ impl App {
 
     pub(super) fn toast_error(&mut self, detail: &dyn std::fmt::Display) {
         let detail = detail.to_string();
-        self.toast(localization::fill(
+        self.toast(i18n::fill(
             self.t().error_with_detail,
             &[("detail", &detail)],
         ));

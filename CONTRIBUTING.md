@@ -14,7 +14,7 @@ Correções, testes, traduções e melhorias à documentação são bem-vindos. 
 
 - Documentação em português de Portugal. O [README.md](README.md), na raiz, é em inglês; as versões em [português](docs/i18n/README.pt-PT.md) e em [francês](docs/i18n/README.fr.md) estão em `docs/i18n/` e mudam no mesmo PR.
 - Mensagens de commit, títulos de PR e nomes no código em inglês. Os commits anteriores a dezembro de 2026 estão em português e ficam como estão.
-- A interface da aplicação existe em português e em inglês: um texto novo entra nas duas línguas, em `src/localization.rs`, como frase completa com parâmetros nomeados (`{table}`).
+- A interface da aplicação existe em português e em inglês: um texto novo entra nas duas línguas, em `src/i18n/` (`pt.rs` e `en.rs`, com a chave em `mod.rs`), como frase completa com parâmetros nomeados (`{table}`).
 
 ## Roadmap e ficheiros locais
 

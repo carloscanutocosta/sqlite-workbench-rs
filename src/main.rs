@@ -4,7 +4,7 @@
 mod app;
 mod db;
 mod dialogs;
-mod localization;
+mod i18n;
 
 use app::App;
 

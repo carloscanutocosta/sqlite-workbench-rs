@@ -84,7 +84,7 @@ A pessoa usa a aplicação para abrir um ficheiro SQLite no seu computador. A ap
 | Interface | `src/app/` (um ficheiro por separador e painel) |
 | Diálogos e diagrama ER | `src/dialogs.rs` |
 | Acesso aos dados | `src/db/` |
-| Textos da interface | `src/localization.rs` |
+| Textos da interface | `src/i18n/` |
 | Ícone do Windows | `build.rs` |
 
 Onde estão os testes e o que cobrem: [plano de testes](docs/test-plan.md).

@@ -2,7 +2,7 @@ use egui::{Color32, RichText, Vec2};
 
 use super::{App, InputAction, InputDialog};
 use crate::db::{ColumnDef, ForeignKeyDef};
-use crate::localization::fill;
+use crate::i18n::fill;
 
 /// Shows a floating popup at `pos`. Returns `true` when a click landed outside
 /// it, unless `just_opened` says that click is the one that opened the popup.
