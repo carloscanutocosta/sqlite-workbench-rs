@@ -4,6 +4,8 @@ As alterações deste projeto, da mais recente para a mais antiga. O formato seg
 
 ## [Não publicado]
 
+## [0.2.1] — 2026-12-25
+
 ### Mudado
 
 - A janela «Acerca» mostra a organização como Normordis e, no lugar de «Todos os direitos reservados», a licença EUPL-1.2.
@@ -89,7 +91,8 @@ As alterações deste projeto, da mais recente para a mais antiga. O formato seg
 
 - Primeira versão: abrir bases de dados SQLite, consultar, filtrar e editar dados, esquema, estatísticas, editor SQL com histórico e favoritos, importar CSV, exportar CSV e JSON, criar, renomear e apagar tabelas, diagrama ER, compactar, tema claro e escuro, interface em português e em inglês.
 
-[Não publicado]: https://github.com/carloscanutocosta/sqlite-workbench-rs/compare/v0.2.0...HEAD
+[Não publicado]: https://github.com/carloscanutocosta/sqlite-workbench-rs/compare/v0.2.1...HEAD
+[0.2.1]: https://github.com/carloscanutocosta/sqlite-workbench-rs/releases/tag/v0.2.1
 [0.2.0]: https://github.com/carloscanutocosta/sqlite-workbench-rs/releases/tag/v0.2.0
 [0.1.3]: https://github.com/carloscanutocosta/sqlite-workbench-rs/releases/tag/v0.1.3
 [0.1.2]: https://github.com/carloscanutocosta/sqlite-workbench-rs/releases/tag/v0.1.2
