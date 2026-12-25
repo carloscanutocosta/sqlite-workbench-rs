@@ -17,6 +17,7 @@ Aplicação de ambiente de trabalho para explorar e editar bases de dados SQLite
 - **Renomear / eliminar tabelas** — via menu de contexto (clique direito)
 - **Vista ERD** — diagrama entidade-relacionamento com tabelas e chaves estrangeiras
 - **Compactar** — otimizar e reduzir o tamanho do ficheiro de base de dados (VACUUM)
+- **Verificar integridade** — encontrar corrupção e chaves estrangeiras partidas, sem alterar o ficheiro
 - **Tema Escuro / Claro** — alternável em tempo de execução
 - **Interface multilingue** — Português e Inglês
 

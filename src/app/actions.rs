@@ -22,6 +22,7 @@ impl App {
                 Ok(db) => {
                     self.db = Some(db);
                     self.db_path = path_str;
+                    self.integrity = None;
                     self.selected_table = None;
                     self.columns.clear();
                     self.rows.clear();
@@ -46,6 +47,7 @@ impl App {
                 Ok(db) => {
                     self.db = Some(db);
                     self.db_path = path_str;
+                    self.integrity = None;
                     self.selected_table = None;
                     self.columns.clear();
                     self.rows.clear();

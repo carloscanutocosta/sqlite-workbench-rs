@@ -3,6 +3,7 @@ mod app_impl;
 mod async_ops;
 mod dialogs_ui;
 mod error_text;
+mod integrity;
 mod sidebar;
 mod style;
 mod tab_data;

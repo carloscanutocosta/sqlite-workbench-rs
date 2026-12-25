@@ -1,6 +1,9 @@
 use rusqlite::{params, Connection, Result as SqlResult};
 use std::path::Path;
 
+mod integrity;
+pub use integrity::{check_integrity_of, IntegrityProblem, IntegrityReport};
+
 /// Database failure: a stable code with its parameters. The interface translates it.
 #[derive(Debug, Clone, PartialEq)]
 pub enum DbError {

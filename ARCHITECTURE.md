@@ -30,7 +30,7 @@ A pessoa usa a aplicação para abrir um ficheiro SQLite no seu computador. A ap
 
 ## Responsabilidades e fronteiras
 
-- `src/db.rs` é o único módulo que fala com o SQLite (`DatabaseManager`). Não depende do egui.
+- O módulo `db` (`src/db.rs` e `src/db/`) é o único que fala com o SQLite (`DatabaseManager`). Não depende do egui.
 - `src/app/` é a interface: desenha os painéis, reage ao utilizador e chama o `DatabaseManager`. Não usa o `rusqlite` diretamente.
 - As operações longas (carregar uma página, contar linhas, calcular estatísticas) correm numa thread própria, com uma ligação própria ao ficheiro, e devolvem o resultado por um `Arc<Mutex<Option<…>>>` que a interface consulta a cada frame.
 - Os valores introduzidos por quem usa entram nas consultas como parâmetros; os nomes de tabelas e colunas são escapados.
@@ -83,7 +83,7 @@ A pessoa usa a aplicação para abrir um ficheiro SQLite no seu computador. A ap
 | Arranque e janela | `src/main.rs` |
 | Interface | `src/app/` (um ficheiro por separador e painel) |
 | Diálogos e diagrama ER | `src/dialogs.rs` |
-| Acesso aos dados | `src/db.rs` |
+| Acesso aos dados | `src/db.rs`, `src/db/` |
 | Textos da interface | `src/localization.rs` |
 | Ícone do Windows | `build.rs` |
 

@@ -25,6 +25,9 @@ impl App {
             if ui.button(self.t().compact_db).clicked() {
                 self.do_vacuum(_ctx);
             }
+            if ui.button(self.t().check_integrity).clicked() {
+                self.start_integrity_check();
+            }
             if ui.button(self.t().erd_view).clicked() {
                 self.open_erd();
             }

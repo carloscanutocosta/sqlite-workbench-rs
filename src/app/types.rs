@@ -57,6 +57,8 @@ pub struct StatsState {
     pub error: Option<DbError>,
 }
 
+use super::integrity::AsyncIntegrity;
+
 pub type AsyncStatsResult = Arc<Mutex<Option<Result<(Vec<(String, ColumnStats)>, i64), DbError>>>>;
 pub type AsyncTableData = Arc<Mutex<Option<Result<(Vec<String>, Vec<Vec<String>>), DbError>>>>;
 pub type AsyncRowCount = Arc<Mutex<Option<Result<i64, DbError>>>>;
@@ -129,6 +131,9 @@ pub struct App {
     pub(super) pending_load: Option<AsyncTableData>,
     pub(super) pending_page: usize,
     pub(super) pending_total: Option<AsyncRowCount>,
+
+    /// The integrity check in progress or its result, while its window is open.
+    pub(super) integrity: Option<AsyncIntegrity>,
 }
 
 pub struct InputDialog {
