@@ -17,14 +17,14 @@ O que se testa neste projeto, onde, e o que fica de fora. As regras para escreve
 | Nível | O que verifica | Ferramenta | Onde corre |
 | --- | --- | --- | --- |
 | Unitário | interação dos menus e diálogos, sem janela; frases, plurais e parâmetros do catálogo | `cargo test` | local e CI |
-| Integração | `src/db.rs` sobre uma base SQLite em memória: erros e filtro | `cargo test` | local e CI; as restantes operações por fazer |
+| Integração | `src/db/` sobre uma base SQLite em memória: erros e filtro | `cargo test` | local e CI; as restantes operações por fazer |
 | Manual | os fluxos do [manual do utilizador](manuals/user/), os dois temas e as duas línguas | checklist abaixo | antes de cada versão |
 
 ## Onde estão os testes
 
 | Ficheiro | O que cobre |
 | --- | --- |
-| `src/db_tests.rs` | os erros e o filtro do `DatabaseManager`, sobre uma base em memória |
+| `src/db/tests.rs` | os erros e o filtro do `DatabaseManager`, sobre uma base em memória |
 | `src/localization_tests.rs` | paridade das línguas, plurais, parâmetros, BCP 47 e pseudolocalização |
 | `src/app/error_text_tests.rs` | a frase de cada erro dos dados, nas duas línguas |
 | `src/app/dialogs_ui.rs`, módulo `tests` | menus de contexto e confirmação, com frames do egui simulados, sem abrir janela |
@@ -65,5 +65,5 @@ A evidência fica em `docs/evidence/`, um ficheiro por verificação. Estados: `
 
 ## Limitações conhecidas
 
-- Os testes do `src/db.rs` cobrem os erros e o filtro, não todas as operações.
+- Os testes do `src/db/` cobrem os erros e o filtro, não todas as operações.
 - Em cada PR, os testes automáticos correm só em Linux; em Windows correm no `release.yml`, ao publicar uma versão, e no computador de quem desenvolve.
