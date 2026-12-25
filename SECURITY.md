@@ -4,7 +4,7 @@
 
 | Versão | Recebe correções de segurança |
 | --- | --- |
-| a mais recente (0.1.x) | sim |
+| a [mais recente](https://github.com/carloscanutocosta/sqlite-workbench-rs/releases/latest) | sim |
 | anteriores | não |
 
 ## Reportar uma vulnerabilidade
@@ -17,6 +17,10 @@ Inclui:
 - a descrição e o impacto;
 - os passos para reproduzir.
 
+## Ficheiros preparados por terceiros
+
+A aplicação abre ficheiros que podem vir de outras pessoas. É uma vulnerabilidade, e deve ser reportada, um ficheiro (base de dados ou CSV) que, ao ser aberto ou usado na aplicação, execute código ou a faça escrever onde não deve.
+
 ## O que acontece a seguir
 
 1. Confirmamos a receção em 5 dias úteis.
@@ -28,4 +32,4 @@ Inclui:
 
 - Versões não suportadas.
 - Vulnerabilidades em dependências que já têm aviso público: atualiza a dependência. O `cargo deny` corre na CI em cada PR; as exceções aceites estão no [ADR 0001](docs/adr/0001-aceitar-excecoes-do-cargo-deny-vindas-do-egui.md).
-- Uma base de dados SQLite que a própria pessoa abre: a aplicação executa o SQL que lhe é dado, com as permissões de quem a usa.
+- O SQL que a própria pessoa escreve no separador «SQL»: a aplicação executa-o tal como está, com as permissões de quem a usa.

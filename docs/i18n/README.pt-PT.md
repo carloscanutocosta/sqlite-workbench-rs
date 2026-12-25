@@ -11,12 +11,12 @@ Aplicação de ambiente de trabalho para explorar e editar bases de dados SQLite
 - **Separador Esquema** — visualizar a instrução SQL CREATE de cada tabela
 - **Separador Estatísticas** — estatísticas por coluna (total de linhas, nulos, valores únicos, mín/máx/média, valores mais frequentes); exportar para JSON
 - **Editor SQL** — executar consultas livres, autocompletar palavras-chave e nomes de tabelas/colunas, atalho Ctrl+Enter, histórico e consultas favoritas
-- **Importar CSV** — carregar um ficheiro CSV para uma nova tabela
+- **Importar CSV** — carregar um ficheiro CSV para uma nova tabela (separador `;`, UTF-8)
 - **Exportar CSV / JSON** — exportar a vista atual ou os resultados de uma consulta SQL
 - **Criar tabela** — diálogo visual com definição de colunas e suporte a chaves estrangeiras
 - **Renomear / eliminar tabelas** — via menu de contexto (clique direito)
 - **Vista ERD** — diagrama entidade-relacionamento com tabelas e chaves estrangeiras
-- **Compactar** — otimizar e reduzir o tamanho do ficheiro de base de dados (VACUUM)
+- **Compactar** — otimizar e reduzir o tamanho do ficheiro de base de dados (VACUUM), com confirmação
 - **Verificar integridade** — encontrar corrupção e chaves estrangeiras partidas, sem alterar o ficheiro
 - **Tema Escuro / Claro** — alternável em tempo de execução
 - **Interface multilingue** — Português e Inglês
@@ -34,6 +34,7 @@ Abre uma base de dados em **Ficheiro → Carregar .DB**. As tarefas estão no [m
 | Atalho | Ação |
 |--------|------|
 | `Ctrl+Enter` | Executar consulta SQL |
+| `Ctrl` + `+` / `Ctrl` + `-` | Ampliar / reduzir (não fica guardado) |
 
 As definições (idioma, tema, linhas por página) são guardadas em `settings.json`, o histórico de consultas em `history.json` e os favoritos em `favorites.json`, na pasta atual: ao lado do executável, quando o abres com duplo clique.
 
