@@ -1,6 +1,6 @@
 use egui::{Color32, RichText, ScrollArea, Ui};
 
-use crate::app::App;
+use crate::app::{App, PendingAction};
 use crate::i18n::fill;
 
 impl App {
@@ -20,16 +20,16 @@ impl App {
                 self.choose_csv();
             }
             if ui.button(self.t().new_table).clicked() {
-                self.open_create_table_dialog();
+                self.open_table_form();
             }
             if ui.button(self.t().compact_db).clicked() {
-                self.confirm_vacuum = true;
+                self.ask(PendingAction::Compact);
             }
             if ui.button(self.t().check_integrity).clicked() {
                 self.start_integrity_check();
             }
             if ui.button(self.t().erd_view).clicked() {
-                self.open_erd();
+                self.show_erd();
             }
         });
 

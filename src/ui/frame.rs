@@ -2,7 +2,7 @@ use egui::{Color32, RichText};
 
 use crate::i18n::Language;
 
-use crate::app::{App, AppTheme};
+use crate::app::{App, AppTheme, PendingAction};
 
 use super::style::SIDEBAR_WIDTH;
 
@@ -47,7 +47,7 @@ impl eframe::App for App {
                         .add_enabled(self.db.is_some(), egui::Button::new(self.t().compact_db))
                         .clicked()
                     {
-                        self.confirm_vacuum = true;
+                        self.ask(PendingAction::Compact);
                         ui.close();
                     }
                     if ui
@@ -66,14 +66,14 @@ impl eframe::App for App {
                         .add_enabled(self.db.is_some(), egui::Button::new(self.t().new_table))
                         .clicked()
                     {
-                        self.open_create_table_dialog();
+                        self.open_table_form();
                         ui.close();
                     }
                     if ui
                         .add_enabled(self.db.is_some(), egui::Button::new(self.t().erd_view))
                         .clicked()
                     {
-                        self.open_erd();
+                        self.show_erd();
                         ui.close();
                     }
                 });

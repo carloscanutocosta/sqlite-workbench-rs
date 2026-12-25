@@ -20,6 +20,4 @@ mod tab_sql;
 mod tab_stats;
 mod tabs;
 
-pub use create_table::CreateTableDialog;
-pub use edit_record::EditRecordDialog;
 pub use erd::ErdWindow;
