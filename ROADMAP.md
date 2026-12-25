@@ -18,7 +18,7 @@ Estados: `[ ]` planeado · `[~]` em curso (#issue) · `[x]` feito (#PR)
 - [ ] **Aplicar o que falta do `project-starter` e do `engineering-handbook`** (#26): os pontos que dependem de alterações ainda não integradas lá.
 - [ ] **Rever as exceções do `cargo deny`:** quando o egui for atualizado, retirar as exceções do [ADR 0001](docs/adr/0001-aceitar-excecoes-do-cargo-deny-vindas-do-egui.md) que deixarem de ser precisas.
 - [ ] **Dividir os ficheiros de código grandes:** `dialogs_ui.rs`, `localization.rs`, `db.rs` e `dialogs.rs` passam das 400 linhas de referência da diretriz [coding.md](docs/guidelines/coding.md). Divide-se por assunto, só a mover código.
-- [~] **Atualizar o egui para a 0.38** (#32): não retira nenhum dos avisos de crates sem manutenção.
+- [x] **Atualizar o egui para a 0.38** (#37): não retira nenhum dos avisos de crates sem manutenção.
 
 ## Publicação
 
