@@ -81,7 +81,8 @@ As regras para usar a cor estão em [guidelines/user-interface.md](guidelines/us
 
 ### Diálogos de confirmação
 
-- Mostram o aviso «Esta ação é irreversível» e só confirmam com o botão de confirmar; Enter sem mudar o foco, Escape ou um clique fora cancelam.
+- Só confirmam com o botão de confirmar; Enter sem mudar o foco, Escape ou um clique fora cancelam.
+- O que apaga dados mostra o aviso «Esta ação é irreversível» e o botão vermelho; «Compactar DB» pede confirmação sem eles.
 
 ## Interação
 

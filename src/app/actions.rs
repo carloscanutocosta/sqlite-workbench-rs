@@ -84,7 +84,7 @@ impl App {
         }
     }
 
-    pub(super) fn do_vacuum(&mut self, _ctx: &egui::Context) {
+    pub(super) fn do_vacuum(&mut self) {
         if let Some(db) = &self.db {
             match db.vacuum() {
                 Ok(()) => self.toast(self.t().vacuum_success.to_string()),

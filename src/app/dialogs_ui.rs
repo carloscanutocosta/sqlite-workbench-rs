@@ -24,9 +24,7 @@ fn show_context_area(
     response.clicked_elsewhere() && !just_opened
 }
 
-/// Blocking confirmation for an action that cannot be undone. Returns
-/// `Some(true)` if confirmed, `Some(false)` if cancelled (button, Esc or a click
-/// outside) and `None` while unanswered.
+/// Blocking confirmation for an action that cannot be undone. Answers as `show_confirm`.
 fn show_destructive_confirm(
     ctx: &egui::Context,
     title: &str,
@@ -35,26 +33,58 @@ fn show_destructive_confirm(
     confirm_label: &str,
     cancel_label: &str,
 ) -> Option<bool> {
-    let modal = egui::Modal::new(egui::Id::unique("destructive_confirm")).show(ctx, |ui| {
+    show_confirm(
+        ctx,
+        title,
+        message,
+        Some(warning),
+        confirm_label,
+        cancel_label,
+    )
+}
+
+/// Blocking confirmation. A `warning` marks the action as destructive, with the red
+/// that is kept for what deletes data. Returns `Some(true)` if confirmed,
+/// `Some(false)` if cancelled (button, Esc or a click outside) and `None` while
+/// unanswered.
+fn show_confirm(
+    ctx: &egui::Context,
+    title: &str,
+    message: &str,
+    warning: Option<&str>,
+    confirm_label: &str,
+    cancel_label: &str,
+) -> Option<bool> {
+    let modal = egui::Modal::new(egui::Id::unique("confirm")).show(ctx, |ui| {
         ui.set_width(460.0);
-        ui.label(
-            RichText::new(format!("⚠ {title}"))
-                .heading()
-                .strong()
-                .color(Color32::from_rgb(230, 160, 40)),
-        );
+        if warning.is_some() {
+            ui.label(
+                RichText::new(format!("⚠ {title}"))
+                    .heading()
+                    .strong()
+                    .color(Color32::from_rgb(230, 160, 40)),
+            );
+        } else {
+            ui.label(RichText::new(title).heading().strong());
+        }
         ui.add_space(8.0);
         ui.label(message);
-        ui.add_space(4.0);
-        ui.label(RichText::new(warning).strong().color(Color32::RED));
+        if let Some(warning) = warning {
+            ui.add_space(4.0);
+            ui.label(RichText::new(warning).strong().color(Color32::RED));
+        }
         ui.add_space(12.0);
 
         ui.horizontal(|ui| {
             let cancel = ui.button(cancel_label);
-            let confirm = ui.add(
-                egui::Button::new(RichText::new(confirm_label).color(Color32::WHITE))
-                    .fill(Color32::from_rgb(180, 40, 40)),
-            );
+            let confirm = if warning.is_some() {
+                ui.add(
+                    egui::Button::new(RichText::new(confirm_label).color(Color32::WHITE))
+                        .fill(Color32::from_rgb(180, 40, 40)),
+                )
+            } else {
+                ui.button(confirm_label)
+            };
             // Keep focus on the safe choice, so a stray Enter cannot confirm.
             if !cancel.has_focus() && !confirm.has_focus() {
                 cancel.request_focus();
@@ -227,6 +257,25 @@ impl App {
                 if !open {
                     self.erd_window = None;
                 }
+            }
+        }
+
+        // ── VACUUM confirmation ──────────────────────────────────────────────
+        if self.confirm_vacuum {
+            let t = self.t();
+            let answer = show_confirm(
+                ctx,
+                t.compact_db,
+                t.vacuum_confirm,
+                None,
+                t.compact,
+                t.cancel,
+            );
+            if answer.is_some() {
+                self.confirm_vacuum = false;
+            }
+            if answer == Some(true) {
+                self.do_vacuum();
             }
         }
 
@@ -485,7 +534,7 @@ impl App {
 
 #[cfg(test)]
 mod tests {
-    use super::{show_context_area, show_destructive_confirm};
+    use super::{show_confirm, show_context_area, show_destructive_confirm};
     use egui::{Event, Key, Modifiers, PointerButton, Pos2, RawInput, Rect, Vec2};
 
     const MENU_POS: Pos2 = Pos2::new(200.0, 200.0);
@@ -658,5 +707,32 @@ mod tests {
         let ctx = open_confirm();
         assert_eq!(press(&ctx, Key::Tab), None);
         assert_eq!(press(&ctx, Key::Enter), Some(true));
+    }
+
+    #[test]
+    fn a_confirmation_without_warning_also_cancels_by_default() {
+        for key in [Key::Enter, Key::Escape] {
+            let ctx = egui::Context::default();
+            let mut answer = None;
+            let mut frame = |events| {
+                run_frame(&ctx, events, |ctx| {
+                    let shown = show_confirm(ctx, "Compact", "Compact?", None, "Yes", "No");
+                    answer = answer.or(shown);
+                });
+            };
+            for _ in 0..3 {
+                frame(vec![]);
+            }
+            for pressed in [true, false] {
+                frame(vec![Event::Key {
+                    key,
+                    physical_key: None,
+                    pressed,
+                    repeat: false,
+                    modifiers: Modifiers::NONE,
+                }]);
+            }
+            assert_eq!(answer, Some(false), "{key:?}");
+        }
     }
 }

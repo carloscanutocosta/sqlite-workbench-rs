@@ -26,7 +26,7 @@
 
 ## Compactar a base de dados
 
-«Ficheiro → Compactar DB» corre o `VACUUM`, que reorganiza o ficheiro e recupera o espaço livre. Pede confirmação.
+«Ficheiro → Compactar DB» corre o `VACUUM`, que reorganiza o ficheiro e recupera o espaço livre. Pede confirmação: Enter sem mudar o foco, Escape ou um clique fora cancelam. Em bases grandes pode demorar.
 
 **Resultado:** «A base de dados foi compactada com sucesso.»
 
