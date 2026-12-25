@@ -52,4 +52,4 @@ Permite selecionar e repor um backup guardado anteriormente de forma interativa.
 *Último build realizado em:* ---
 
 ---
-*© 2025 NORMAXIS — SQLite Workbench RS*
+*© 2025 Normordis — SQLite Workbench RS*

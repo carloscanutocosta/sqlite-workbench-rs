@@ -4,6 +4,10 @@ As alterações deste projeto, da mais recente para a mais antiga. O formato seg
 
 ## [Não publicado]
 
+### Mudado
+
+- A organização mostrada na janela «Acerca» passa a ser Normordis.
+
 ## [0.2.0] — 2026-12-25
 
 ### Acrescentado

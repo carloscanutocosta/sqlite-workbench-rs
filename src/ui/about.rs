@@ -53,7 +53,7 @@ impl App {
                     .spacing([12.0, 6.0])
                     .show(ui, |ui| {
                         ui.label(RichText::new(t.about_org).strong());
-                        ui.label("NORMAXIS");
+                        ui.label("Normordis");
                         ui.end_row();
 
                         ui.label(RichText::new(t.about_author).strong());

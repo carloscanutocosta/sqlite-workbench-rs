@@ -112,7 +112,7 @@ pub const EN: T = T {
     about_author: "Author",
     about_version: "Version",
     about_license: "Licence",
-    about_copyright: "© 2025 NORMAXIS. All rights reserved.",
+    about_copyright: "© 2025 Normordis. All rights reserved.",
     about_repository: "Repository",
     about_close: "Close",
     err_open: "Could not open the database: {detail}",
