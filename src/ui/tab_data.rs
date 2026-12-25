@@ -2,61 +2,61 @@ use egui::{Color32, RichText, ScrollArea, Ui};
 use egui_extras::{Column, TableBuilder};
 
 use super::style::{HEADER_HEIGHT, MIN_TARGET, ROW_HEIGHT};
-use crate::app::App;
+use super::Gui;
 
-impl App {
+impl Gui {
     pub(crate) fn show_data_tab(&mut self, ui: &mut Ui) {
         ui.horizontal(|ui| {
             let t = self.t();
             let all_col = t.all_columns.to_string();
-            let opts: Vec<String> = self.filter_col_options.clone();
+            let opts: Vec<String> = self.app.filter_col_options.clone();
 
             egui::ComboBox::from_id_salt("filter_col")
-                .selected_text(if self.filter.column.is_empty() {
+                .selected_text(if self.app.filter.column.is_empty() {
                     &all_col
                 } else {
-                    &self.filter.column
+                    &self.app.filter.column
                 })
                 .width(150.0)
                 .show_ui(ui, |ui| {
                     // The empty column stands for all of them, whatever the language.
-                    ui.selectable_value(&mut self.filter.column, String::new(), &all_col);
+                    ui.selectable_value(&mut self.app.filter.column, String::new(), &all_col);
                     for opt in &opts {
-                        ui.selectable_value(&mut self.filter.column, opt.clone(), opt);
+                        ui.selectable_value(&mut self.app.filter.column, opt.clone(), opt);
                     }
                 });
 
             let ops = ["LIKE", "=", "!=", ">", "<", ">=", "<="];
             egui::ComboBox::from_id_salt("filter_op")
-                .selected_text(&self.filter.operator)
+                .selected_text(&self.app.filter.operator)
                 .width(90.0)
                 .show_ui(ui, |ui| {
                     for op in ops {
-                        ui.selectable_value(&mut self.filter.operator, op.to_string(), op);
+                        ui.selectable_value(&mut self.app.filter.operator, op.to_string(), op);
                     }
                 });
 
             let resp = ui.add(
-                egui::TextEdit::singleline(&mut self.filter.value)
+                egui::TextEdit::singleline(&mut self.app.filter.value)
                     .hint_text(t.search_data_placeholder)
                     .desired_width(240.0),
             );
             if resp.lost_focus() && ui.input(|i| i.key_pressed(egui::Key::Enter)) {
-                self.start_data_load(1, true);
+                self.app.start_data_load(1, true);
             }
 
             if ui.button(t.search_btn).clicked() {
-                self.start_data_load(1, true);
+                self.app.start_data_load(1, true);
             }
             if ui.button(t.clear_btn).clicked() {
-                self.filter.value.clear();
-                self.filter.column.clear();
-                self.filter.operator = "LIKE".into();
-                self.start_data_load(1, true);
+                self.app.filter.value.clear();
+                self.app.filter.column.clear();
+                self.app.filter.operator = "LIKE".into();
+                self.app.start_data_load(1, true);
             }
         });
 
-        if self.loading_data {
+        if self.app.loading_data {
             ui.add_space(4.0);
             ui.add(
                 egui::ProgressBar::new(f32::NAN)
@@ -76,36 +76,40 @@ impl App {
         ui.horizontal(|ui| {
             let t = self.t();
             if ui
-                .add_enabled(self.current_page > 1, egui::Button::new(t.prev))
+                .add_enabled(self.app.current_page > 1, egui::Button::new(t.prev))
                 .clicked()
             {
-                let p = self.current_page - 1;
-                self.start_data_load(p, false);
+                let p = self.app.current_page - 1;
+                self.app.start_data_load(p, false);
             }
 
-            ui.label(t.page_summary(self.current_page, self.total_pages, self.total_rows));
+            ui.label(t.page_summary(
+                self.app.current_page,
+                self.app.total_pages,
+                self.app.total_rows,
+            ));
 
             if ui
                 .add_enabled(
-                    self.current_page < self.total_pages,
+                    self.app.current_page < self.app.total_pages,
                     egui::Button::new(t.next),
                 )
                 .clicked()
             {
-                let p = self.current_page + 1;
-                self.start_data_load(p, false);
+                let p = self.app.current_page + 1;
+                self.app.start_data_load(p, false);
             }
         });
     }
 
     pub(crate) fn show_data_table(&mut self, ui: &mut Ui) {
-        let col_count = self.columns.len();
+        let col_count = self.app.columns.len();
         if col_count == 0 {
             ui.label(RichText::new(self.t().no_file).color(Color32::GRAY));
             return;
         }
 
-        let display_cols: Vec<&String> = self.columns.iter().skip(1).collect();
+        let display_cols: Vec<&String> = self.app.columns.iter().skip(1).collect();
         let display_count = display_cols.len();
 
         let mut table = TableBuilder::new(ui)
@@ -118,8 +122,8 @@ impl App {
             table = table.column(Column::auto().at_least(80.0).clip(true));
         }
 
-        let sort_col_clone = self.sort_col.clone();
-        let sort_asc = self.sort_asc;
+        let sort_col_clone = self.app.sort_col.clone();
+        let sort_asc = self.app.sort_asc;
         let mut new_sort: Option<(String, bool)> = None;
         let mut ctx_row: Option<(i64, Vec<String>, egui::Pos2)> = None;
 
@@ -151,10 +155,10 @@ impl App {
             .body(|body| {
                 body.rows(
                     ROW_HEIGHT,
-                    self.rows.len(),
+                    self.app.rows.len(),
                     |mut row: egui_extras::TableRow| {
                         let row_idx = row.index();
-                        let data = &self.rows[row_idx];
+                        let data = &self.app.rows[row_idx];
                         let rowid: i64 = data.first().and_then(|v| v.parse().ok()).unwrap_or(-1);
 
                         row.col(|ui: &mut egui::Ui| {
@@ -178,9 +182,9 @@ impl App {
             });
 
         if let Some((col, asc)) = new_sort {
-            self.sort_col = Some(col);
-            self.sort_asc = asc;
-            self.start_data_load(1, true);
+            self.app.sort_col = Some(col);
+            self.app.sort_asc = asc;
+            self.app.start_data_load(1, true);
         }
 
         if let Some((rowid, vals, pos)) = ctx_row {

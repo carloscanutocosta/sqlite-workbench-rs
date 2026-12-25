@@ -183,5 +183,13 @@ secao "Projeto"
 # Verificações próprias deste projeto (ligações, nomes de ficheiros, etc.). Exemplo:
 # correr "ligações" python3 scripts/verificar-ligacoes.py
 
+# docs/guidelines/module-boundaries.md: db, i18n e app não conhecem nenhuma interface
+fronteiras() {
+    if git grep --untracked -nE '(^|[^A-Za-z0-9_])(egui|egui_extras|eframe|rfd)(::|;| as )|(crate|super)::(\{[^}]*[{ ,])?ui([^A-Za-z0-9_]|$)' -- src/app src/db src/i18n; then
+        echo "^ a interface não entra em app, db nem i18n"; return 1
+    fi
+}
+correr "app, db e i18n sem interface" fronteiras
+
 echo
 if [ "$falhas" -eq 0 ]; then echo "Tudo certo."; else echo "$falhas verificação(ões) falharam."; exit 1; fi

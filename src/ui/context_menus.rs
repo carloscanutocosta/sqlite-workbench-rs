@@ -2,11 +2,12 @@
 
 use egui::{Color32, RichText};
 
-use crate::app::{App, PendingAction};
+use super::Gui;
+use crate::app::PendingAction;
 
 use super::confirm::show_context_area;
 
-impl App {
+impl Gui {
     pub(crate) fn show_context_menus(&mut self, ctx: &egui::Context) {
         // The click that opens a menu must not also dismiss it.
         let just_opened = std::mem::take(&mut self.ctx_menu_just_opened);
@@ -15,14 +16,14 @@ impl App {
         if let Some((ref table, pos)) = self.sidebar_ctx_table.clone() {
             let dismissed = show_context_area(ctx, "sidebar_ctx", pos, just_opened, |ui| {
                 if ui.button(self.t().rename).clicked() {
-                    self.open_rename_form(table);
+                    self.app.open_rename_form(table);
                     self.sidebar_ctx_table = None;
                 }
                 if ui
                     .button(RichText::new(self.t().delete).color(Color32::RED))
                     .clicked()
                 {
-                    self.ask(PendingAction::DropTable(table.clone()));
+                    self.app.ask(PendingAction::DropTable(table.clone()));
                     self.sidebar_ctx_table = None;
                 }
             });
@@ -36,15 +37,15 @@ impl App {
         if let Some((rowid, ref vals, pos)) = self.tree_ctx_row.clone() {
             let dismissed = show_context_area(ctx, "tree_ctx", pos, just_opened, |ui| {
                 if ui.button(self.t().edit).clicked() {
-                    self.open_edit_form(rowid, vals.clone());
+                    self.app.open_edit_form(rowid, vals.clone());
                     self.tree_ctx_row = None;
                 }
                 if ui
                     .button(RichText::new(self.t().delete).color(Color32::RED))
                     .clicked()
                 {
-                    if let Some(table) = self.selected_table.clone() {
-                        self.ask(PendingAction::DeleteRecord { table, rowid });
+                    if let Some(table) = self.app.selected_table.clone() {
+                        self.app.ask(PendingAction::DeleteRecord { table, rowid });
                     }
                     self.tree_ctx_row = None;
                 }

@@ -2,7 +2,7 @@
 
 use egui::ScrollArea;
 
-use crate::app::App;
+use super::Gui;
 use crate::db::IntegrityProblem;
 use crate::i18n::{fill, T};
 
@@ -34,9 +34,9 @@ fn problem_text(t: &T, problem: &IntegrityProblem) -> String {
     }
 }
 
-impl App {
+impl Gui {
     pub(crate) fn show_integrity_window(&mut self, ctx: &egui::Context) {
-        let Some(result) = self.integrity.clone() else {
+        let Some(result) = self.app.integrity.clone() else {
             return;
         };
         let t = self.t();
@@ -79,7 +79,7 @@ impl App {
             });
 
         if !open || close_clicked {
-            self.integrity = None;
+            self.app.integrity = None;
         }
     }
 }

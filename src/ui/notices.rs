@@ -1,6 +1,7 @@
 //! Puts the notices of the application on screen, in the current language.
 
-use crate::app::{App, Notice};
+use super::Gui;
+use crate::app::Notice;
 use crate::i18n::{self, fill, T};
 
 use super::error_text::db_error;
@@ -27,14 +28,14 @@ fn sentence(t: &T, notice: &Notice) -> String {
     }
 }
 
-impl App {
+impl Gui {
     pub(crate) fn t(&self) -> &'static T {
-        i18n::get(&self.settings.language)
+        i18n::get(&self.app.settings.language)
     }
 
     /// Takes the pending notices; the footer has room for the last one.
     pub(crate) fn show_notices(&mut self) {
-        if let Some(notice) = std::mem::take(&mut self.notices).pop() {
+        if let Some(notice) = std::mem::take(&mut self.app.notices).pop() {
             self.toast = Some((sentence(self.t(), &notice), SECONDS));
         }
     }

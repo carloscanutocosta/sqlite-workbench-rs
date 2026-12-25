@@ -1,10 +1,9 @@
 //! The «About» window.
 
+use super::Gui;
 use egui::{Color32, RichText, Vec2};
 
-use crate::app::App;
-
-impl App {
+impl Gui {
     pub(crate) fn show_about_window(&mut self, ctx: &egui::Context) {
         if !self.show_about {
             return;

@@ -2,7 +2,8 @@
 
 use egui::{Color32, Ui};
 
-use crate::app::{App, DiagramTable};
+use super::Gui;
+use crate::app::DiagramTable;
 use crate::db::ForeignKey;
 
 const ERD_BOX_WIDTH: f32 = 200.0;
@@ -26,10 +27,10 @@ pub struct ErdWindow {
     drag_offset: egui::Vec2,
 }
 
-impl App {
+impl Gui {
     /// Opens the diagram of the current tables, laid out afresh.
     pub(crate) fn show_erd(&mut self) {
-        if let Some(tables) = self.diagram() {
+        if let Some(tables) = self.app.diagram() {
             self.erd_window = Some(ErdWindow::new(tables));
         }
     }

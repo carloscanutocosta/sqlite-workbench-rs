@@ -30,8 +30,6 @@ impl App {
             .and_then(|s| serde_json::from_str(&s).ok())
             .unwrap_or_default();
 
-        let rows_per_page_str = settings.rows_per_page.to_string();
-
         Self {
             settings,
             settings_path,
@@ -51,7 +49,6 @@ impl App {
             current_page: 1,
             total_pages: 1,
             total_rows: 0,
-            rows_per_page_str,
             columns: vec![],
             rows: vec![],
             sort_col: None,
@@ -74,15 +71,8 @@ impl App {
             record_form: None,
             name_form: None,
             pending: None,
-            erd_window: None,
             integrity: None,
-            tree_ctx_row: None,
-            sidebar_ctx_table: None,
-            ctx_menu_just_opened: false,
             notices: vec![],
-            toast: None,
-            show_about: false,
-            about_icon: None,
             pending_load: None,
             pending_page: 1,
             pending_total: None,

@@ -1,11 +1,12 @@
 use egui::{Color32, RichText, ScrollArea, Ui};
 
-use crate::app::{ActiveTab, App};
+use super::Gui;
+use crate::app::ActiveTab;
 use crate::i18n::fill;
 
-impl App {
+impl Gui {
     pub(crate) fn show_main(&mut self, ui: &mut Ui, ctx: &egui::Context) {
-        if self.db.is_none() {
+        if self.app.db.is_none() {
             ui.centered_and_justified(|ui| {
                 ui.label(
                     RichText::new(self.t().no_file)
@@ -17,7 +18,7 @@ impl App {
         }
 
         ui.horizontal(|ui| {
-            let table_name = self.selected_table.clone().unwrap_or_default();
+            let table_name = self.app.selected_table.clone().unwrap_or_default();
             if table_name.is_empty() {
                 ui.label(RichText::new(self.t().no_file).color(Color32::GRAY));
             } else {
@@ -28,16 +29,16 @@ impl App {
             ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
                 if ui
                     .add_enabled(
-                        self.selected_table.is_some(),
+                        self.app.selected_table.is_some(),
                         egui::Button::new(self.t().new_record),
                     )
                     .clicked()
                 {
-                    self.open_insert_form();
+                    self.app.open_insert_form();
                 }
                 if ui
                     .add_enabled(
-                        self.selected_table.is_some(),
+                        self.app.selected_table.is_some(),
                         egui::Button::new(self.t().export),
                     )
                     .clicked()
@@ -52,33 +53,33 @@ impl App {
         ui.horizontal(|ui| {
             let t = self.t();
             if ui
-                .selectable_label(self.active_tab == ActiveTab::Data, t.tab_data)
+                .selectable_label(self.app.active_tab == ActiveTab::Data, t.tab_data)
                 .clicked()
             {
-                self.active_tab = ActiveTab::Data;
+                self.app.active_tab = ActiveTab::Data;
             }
             if ui
-                .selectable_label(self.active_tab == ActiveTab::Schema, t.tab_schema)
+                .selectable_label(self.app.active_tab == ActiveTab::Schema, t.tab_schema)
                 .clicked()
             {
-                self.active_tab = ActiveTab::Schema;
+                self.app.active_tab = ActiveTab::Schema;
             }
             if ui
-                .selectable_label(self.active_tab == ActiveTab::Stats, t.tab_stats)
+                .selectable_label(self.app.active_tab == ActiveTab::Stats, t.tab_stats)
                 .clicked()
             {
-                self.active_tab = ActiveTab::Stats;
+                self.app.active_tab = ActiveTab::Stats;
             }
             if ui
-                .selectable_label(self.active_tab == ActiveTab::Sql, t.tab_sql)
+                .selectable_label(self.app.active_tab == ActiveTab::Sql, t.tab_sql)
                 .clicked()
             {
-                self.active_tab = ActiveTab::Sql;
+                self.app.active_tab = ActiveTab::Sql;
             }
         });
         ui.separator();
 
-        match self.active_tab.clone() {
+        match self.app.active_tab.clone() {
             ActiveTab::Data => self.show_data_tab(ui),
             ActiveTab::Schema => self.show_schema_tab(ui),
             ActiveTab::Stats => self.show_stats_tab(ui),
@@ -87,9 +88,9 @@ impl App {
     }
 
     pub(crate) fn show_schema_tab(&mut self, ui: &mut Ui) {
-        let mut schema = match &self.schema_text {
+        let mut schema = match &self.app.schema_text {
             Some(sql) => sql.clone(),
-            None if self.selected_table.is_some() => self.t().schema_unavailable.to_string(),
+            None if self.app.selected_table.is_some() => self.t().schema_unavailable.to_string(),
             None => String::new(),
         };
         ScrollArea::both().show(ui, |ui| {
