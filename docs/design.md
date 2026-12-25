@@ -1,6 +1,6 @@
 # Design de SQLite Workbench
 
-Uma interface de trabalho, densa e previsível, para ver e editar dados em tabela. Este documento diz **o que** a interface deve ser; a implementação está em `src/app/` e `src/dialogs.rs`.
+Uma interface de trabalho, densa e previsível, para ver e editar dados em tabela. Este documento diz **o que** a interface deve ser; a implementação está em `src/ui/`.
 
 - Revisto em: 2026-12-08, na versão v0.1.2
 - Aplica-se a: GUI (egui), em Windows e Linux
@@ -41,17 +41,17 @@ As cores são as dos temas do egui, com quatro exceções definidas no código. 
 
 | Uso | Cor | Onde | Contraste verificado |
 | --- | --- | --- | --- |
-| aviso nas confirmações | `rgb(230, 160, 40)` | `src/app/dialogs_ui.rs` | <a confirmar, nos dois temas> |
-| botão de ação destrutiva | fundo `rgb(180, 40, 40)` | `src/app/dialogs_ui.rs` | <a confirmar> |
-| «Apagar» nos menus de contexto | `Color32::RED` | `src/app/dialogs_ui.rs` | <a confirmar, no tema claro> |
-| cabeçalho das tabelas no diagrama ER | `rgb(31, 83, 141)` com texto claro | `src/dialogs.rs` | <a confirmar> |
+| aviso nas confirmações | `rgb(230, 160, 40)` | `src/ui/confirm.rs` | <a confirmar, nos dois temas> |
+| botão de ação destrutiva | fundo `rgb(180, 40, 40)` | `src/ui/confirm.rs` | <a confirmar> |
+| «Apagar» nos menus de contexto | `Color32::RED` | `src/ui/context_menus.rs` | <a confirmar, no tema claro> |
+| cabeçalho das tabelas no diagrama ER | `rgb(31, 83, 141)` com texto claro | `src/ui/erd.rs` | <a confirmar> |
 
 As regras para usar a cor estão em [guidelines/user-interface.md](guidelines/user-interface.md) e em [guidelines/accessibility.md](guidelines/accessibility.md).
 
 ## Tipografia
 
 - Família: as fontes por omissão do egui (proporcional e monoespaçada).
-- Os tamanhos definem-se num só sítio, `src/app/style.rs`; o resto do código usa os estilos, sem tamanhos próprios.
+- Os tamanhos definem-se num só sítio, `src/ui/style.rs`; o resto do código usa os estilos, sem tamanhos próprios.
 
 | Estilo | Tamanho (pt) | Onde |
 | --- | --- | --- |

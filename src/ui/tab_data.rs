@@ -2,10 +2,10 @@ use egui::{Color32, RichText, ScrollArea, Ui};
 use egui_extras::{Column, TableBuilder};
 
 use super::style::{HEADER_HEIGHT, MIN_TARGET, ROW_HEIGHT};
-use super::App;
+use crate::app::App;
 
 impl App {
-    pub(super) fn show_data_tab(&mut self, ui: &mut Ui) {
+    pub(crate) fn show_data_tab(&mut self, ui: &mut Ui) {
         ui.horizontal(|ui| {
             let t = self.t();
             let all_col = t.all_columns.to_string();
@@ -98,7 +98,7 @@ impl App {
         });
     }
 
-    pub(super) fn show_data_table(&mut self, ui: &mut Ui) {
+    pub(crate) fn show_data_table(&mut self, ui: &mut Ui) {
         let col_count = self.columns.len();
         if col_count == 0 {
             ui.label(RichText::new(self.t().no_file).color(Color32::GRAY));

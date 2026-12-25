@@ -13,7 +13,7 @@ As entradas estão agrupadas por assunto; o estado é de cada subentrada.
 ## Segurança
 
 - **Ficheiros que não são de confiança**
-  - [ ] **Endurecer a abertura de ficheiros que não são de confiança:** `trusted_schema=OFF`, `SQLITE_DBCONFIG_DEFENSIVE` e `cell_size_check=ON` em `DatabaseManager::open`, como [recomenda o SQLite](https://www.sqlite.org/security.html). Confirmar que as bases legítimas continuam a funcionar, incluindo pesquisa de texto (FTS5) com triggers. Antes da separação em módulos.
+  - [ ] **Endurecer a abertura de ficheiros que não são de confiança:** `trusted_schema=OFF`, `SQLITE_DBCONFIG_DEFENSIVE` e `cell_size_check=ON` em `DatabaseManager::open`, como [recomenda o SQLite](https://www.sqlite.org/security.html). Confirmar que as bases legítimas continuam a funcionar, incluindo pesquisa de texto (FTS5) com triggers.
   - [ ] **Abrir só para leitura:** uma opção, ao lado da abertura normal, para inspecionar um ficheiro sem risco de o alterar (de origem duvidosa ou numa pasta sincronizada). O modo fica visível enquanto a base está aberta e desativa as ações que alteram dados.
   - [ ] **Avisar sobre fórmulas no CSV exportado:** um valor começado por `=`, `+`, `-` ou `@` pode correr como fórmula numa folha de cálculo. Só o aviso no manual; os dados exportados não mudam.
 - **Dependências**
@@ -42,8 +42,8 @@ As entradas estão agrupadas por assunto; o estado é de cada subentrada.
 ## Código e documentação
 
 - **Estrutura e testes**
-  - [ ] **Separar o código em `db`, `i18n`, `app` e `ui` e dividir os ficheiros grandes** (#40): `dialogs_ui.rs`, `localization.rs`, `db.rs` e `dialogs.rs` passam das 400 linhas de referência da diretriz [coding.md](docs/guidelines/coding.md). Divide-se por assunto, só a mover código. Faz-se depois da versão 0.2.0.
-  - [ ] **Testes do `DatabaseManager`:** testes de integração do `src/db.rs` sobre uma base SQLite em memória, a começar pelos filtros e pelo escape de nomes.
+  - [~] **Separar o código em `db`, `i18n`, `app` e `ui` e dividir os ficheiros grandes** (#40): `dialogs_ui.rs`, `localization.rs`, `db.rs` e `dialogs.rs` passavam das 400 linhas de referência da diretriz [coding.md](docs/guidelines/coding.md). Divide-se por assunto, só a mover código.
+  - [ ] **Testes do `DatabaseManager`:** testes de integração do `src/db/` sobre uma base SQLite em memória, a começar pelos filtros e pelo escape de nomes.
   - [x] **Verificar o projeto com o `scripts/verificar.sh`** (#9): fmt, Clippy, testes, `cargo deny`, segredos e fins de linha, na CI e localmente.
 - **Normas e documentação**
   - [x] **Documentar o projeto como o `project-starter`** (#11): perfil Standard, com as diretrizes de código, testes, arquitetura e acessibilidade.

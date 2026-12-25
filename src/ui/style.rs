@@ -2,6 +2,7 @@
 
 use egui::{Context, FontFamily, FontId, TextStyle};
 
+pub const SIDEBAR_WIDTH: f32 = 250.0;
 /// Height of a data row, tall enough for a 24 px target (WCAG 2.5.8).
 pub const ROW_HEIGHT: f32 = 26.0;
 pub const HEADER_HEIGHT: f32 = 28.0;

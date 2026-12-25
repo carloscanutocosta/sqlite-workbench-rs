@@ -1,10 +1,10 @@
 use egui::{Color32, RichText, ScrollArea, Ui};
 
-use super::{ActiveTab, App};
-use crate::localization::fill;
+use crate::app::{ActiveTab, App};
+use crate::i18n::fill;
 
 impl App {
-    pub(super) fn show_main(&mut self, ui: &mut Ui, ctx: &egui::Context) {
+    pub(crate) fn show_main(&mut self, ui: &mut Ui, ctx: &egui::Context) {
         if self.db.is_none() {
             ui.centered_and_justified(|ui| {
                 ui.label(
@@ -86,7 +86,7 @@ impl App {
         }
     }
 
-    pub(super) fn show_schema_tab(&mut self, ui: &mut Ui) {
+    pub(crate) fn show_schema_tab(&mut self, ui: &mut Ui) {
         let mut schema = match &self.schema_text {
             Some(sql) => sql.clone(),
             None if self.selected_table.is_some() => self.t().schema_unavailable.to_string(),

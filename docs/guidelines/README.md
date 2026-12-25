@@ -18,7 +18,7 @@ Cada regra tem um nível:
 
 | Diretriz | Ler quando | Resumo |
 |---|---|---|
-| [module-boundaries.md](module-boundaries.md) | Criar módulos, mexer no acesso aos dados ou em dependências entre módulos | Um só crate; só o `db.rs` usa o SQLite; operações longas fora da interface |
+| [module-boundaries.md](module-boundaries.md) | Criar módulos, mexer no acesso aos dados ou em dependências entre módulos | Um só crate; só o `db` usa o SQLite; operações longas fora da interface |
 | [coding.md](coding.md) | Sempre | Nomes, funções, erros, `unsafe`, comentários, TypeScript |
 | [test-writing.md](test-writing.md) | Sempre que há comportamento novo ou defeito | Teste primeiro; nomes em inglês; dados sintéticos |
 | [accessibility.md](accessibility.md) | Qualquer alteração à interface | WCAG 2.2 AA (EN 301 549) |

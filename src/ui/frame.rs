@@ -1,8 +1,10 @@
 use egui::{Color32, RichText};
 
-use crate::localization::Language;
+use crate::i18n::Language;
 
-use super::{App, AppTheme, SIDEBAR_WIDTH};
+use crate::app::{App, AppTheme};
+
+use super::style::SIDEBAR_WIDTH;
 
 impl eframe::App for App {
     fn logic(&mut self, ctx: &egui::Context, _frame: &mut eframe::Frame) {

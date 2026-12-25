@@ -1,10 +1,10 @@
 use super::{ActiveTab, App, InputAction, InputDialog};
 use crate::db::DatabaseManager;
-use crate::dialogs::{EditRecordDialog, ErdWindow};
-use crate::localization::fill;
+use crate::i18n::fill;
+use crate::ui::{EditRecordDialog, ErdWindow};
 
 impl App {
-    pub(super) fn create_new_db(&mut self) {
+    pub(crate) fn create_new_db(&mut self) {
         let path = rfd::FileDialog::new()
             .add_filter(self.t().filter_sqlite, &["db", "sqlite", "sqlite3"])
             .set_file_name(self.t().new_db_file)
@@ -35,7 +35,7 @@ impl App {
         }
     }
 
-    pub(super) fn open_db_file(&mut self) {
+    pub(crate) fn open_db_file(&mut self) {
         let path = rfd::FileDialog::new()
             .add_filter(self.t().filter_sqlite, &["db", "sqlite", "sqlite3"])
             .add_filter(self.t().filter_all_files, &["*"])
@@ -62,7 +62,7 @@ impl App {
         }
     }
 
-    pub(super) fn open_import_csv(&mut self) {
+    pub(crate) fn open_import_csv(&mut self) {
         if self.db.is_none() {
             self.toast(self.t().load_db_first.to_string());
             return;
@@ -84,7 +84,7 @@ impl App {
         }
     }
 
-    pub(super) fn do_vacuum(&mut self) {
+    pub(crate) fn do_vacuum(&mut self) {
         if let Some(db) = &self.db {
             match db.vacuum() {
                 Ok(()) => self.toast(self.t().vacuum_success.to_string()),
@@ -93,12 +93,12 @@ impl App {
         }
     }
 
-    pub(super) fn open_create_table_dialog(&mut self) {
-        use crate::dialogs::CreateTableDialog;
+    pub(crate) fn open_create_table_dialog(&mut self) {
+        use crate::ui::CreateTableDialog;
         self.create_table_dialog = Some(CreateTableDialog::new());
     }
 
-    pub(super) fn open_erd(&mut self) {
+    pub(crate) fn open_erd(&mut self) {
         if let Some(db) = &self.db {
             let tables: Vec<(String, Vec<String>, Vec<crate::db::ForeignKey>)> = self
                 .tables
@@ -113,18 +113,18 @@ impl App {
         }
     }
 
-    pub(super) fn open_insert_dialog(&mut self) {
+    pub(crate) fn open_insert_dialog(&mut self) {
         let cols: Vec<String> = self.columns.iter().skip(1).cloned().collect();
         self.edit_dialog = Some(EditRecordDialog::for_insert(cols));
     }
 
-    pub(super) fn open_edit_dialog(&mut self, rowid: i64, vals: Vec<String>) {
+    pub(crate) fn open_edit_dialog(&mut self, rowid: i64, vals: Vec<String>) {
         let cols: Vec<String> = self.columns.iter().skip(1).cloned().collect();
         let values: Vec<String> = vals.into_iter().skip(1).collect();
         self.edit_dialog = Some(EditRecordDialog::for_edit(rowid, cols, values));
     }
 
-    pub(super) fn run_query(&mut self) {
+    pub(crate) fn run_query(&mut self) {
         if self.db.is_none() {
             self.toast(self.t().load_db_first.to_string());
             return;
@@ -152,7 +152,7 @@ impl App {
         }
     }
 
-    pub(super) fn export_data(&mut self) {
+    pub(crate) fn export_data(&mut self) {
         let (cols, rows) = match self.active_tab {
             ActiveTab::Sql => (&self.sql_columns, &self.sql_rows),
             _ => (&self.columns, &self.rows),
@@ -236,7 +236,7 @@ impl App {
         Ok(())
     }
 
-    pub(super) fn export_stats_json(&mut self, table: &str) {
+    pub(crate) fn export_stats_json(&mut self, table: &str) {
         if let Some(ref data) = self.stats_export_data.clone() {
             let path = rfd::FileDialog::new()
                 .add_filter("JSON", &["json"])

@@ -6,7 +6,7 @@ use crate::db::{DatabaseManager, DbError, FilterConfig};
 use super::{App, AsyncStatsResult, AsyncTableData, StatsState};
 
 impl App {
-    pub(super) fn start_data_load(&mut self, page: usize, recalc_total: bool) {
+    pub(crate) fn start_data_load(&mut self, page: usize, recalc_total: bool) {
         let Some(db_path) = self.db.as_ref().map(|db| db.path.clone()) else {
             return;
         };
@@ -56,7 +56,7 @@ impl App {
         self.pending_load = Some(arc_data);
     }
 
-    pub(super) fn start_stats_load(&mut self) {
+    pub(crate) fn start_stats_load(&mut self) {
         let Some(db_path) = self.db.as_ref().map(|db| db.path.clone()) else {
             return;
         };
@@ -89,7 +89,7 @@ impl App {
         self.stats_result_chan = Some(arc);
     }
 
-    pub(super) fn poll_async(&mut self) {
+    pub(crate) fn poll_async(&mut self) {
         if let Some(arc) = self.pending_load.take() {
             if arc.lock().unwrap().is_some() {
                 let result = arc.lock().unwrap().take().unwrap();
