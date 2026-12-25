@@ -54,7 +54,13 @@ Uma alteração só está pronta quando:
 ## Versões
 
 - As versões seguem o [Versionamento Semântico](https://semver.org/lang/pt-BR/): MAJOR quando quem usa tem de se adaptar, MINOR para funcionalidades novas e PATCH para correções.
-- Fechar uma versão é um PR próprio, `chore(release): X.Y.Z`, que passa `[Não publicado]` a `[X.Y.Z] — AAAA-MM-DD`. Depois de integrado, o responsável põe a etiqueta anotada `vX.Y.Z` no commit do `main` e publica-a.
+- Fechar uma versão é um PR próprio, `chore(release): X.Y.Z`, que:
+  - passa `[Não publicado]` a `[X.Y.Z] — AAAA-MM-DD` no CHANGELOG e atualiza as ligações no fundo;
+  - sobe a versão no `Cargo.toml` e no `Cargo.lock` (o `release.yml` recusa uma etiqueta diferente);
+  - revê os manuais e atualiza a «Versão» e a data no topo do manual do utilizador e da referência;
+  - acrescenta a versão ao ROADMAP.
+- Depois de integrado e com a CI do `main` verde, o responsável põe a etiqueta anotada `vX.Y.Z` nesse commit e publica-a. **O `push` da etiqueta publica logo a release**, com os executáveis e o `SHA256SUMS.txt`. Uma etiqueta publicada não se move nem se apaga: um erro corrige-se com uma versão nova.
+- No fim, trocam-se as notas automáticas da release pela secção da versão no CHANGELOG.
 
 ## Pull requests
 
