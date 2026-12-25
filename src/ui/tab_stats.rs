@@ -1,23 +1,23 @@
 use egui::{Color32, RichText, ScrollArea, Ui};
 
 use super::error_text::db_error;
-use crate::app::App;
+use super::Gui;
 use crate::i18n::fill;
 
-impl App {
+impl Gui {
     pub(crate) fn show_stats_tab(&mut self, ui: &mut Ui) {
-        if self.stats.loading {
+        if self.app.stats.loading {
             ui.horizontal(|ui| {
                 ui.spinner();
                 ui.label(self.t().calculating_stats);
             });
             if ui.button(self.t().cancel).clicked() {
-                self.stats.cancelled = true;
+                self.app.stats.cancelled = true;
             }
             return;
         }
 
-        if let Some(ref err) = self.stats.error.clone() {
+        if let Some(ref err) = self.app.stats.error.clone() {
             ui.colored_label(
                 Color32::RED,
                 fill(
@@ -28,7 +28,7 @@ impl App {
             return;
         }
 
-        let table = self.selected_table.clone().unwrap_or_default();
+        let table = self.app.selected_table.clone().unwrap_or_default();
         ui.horizontal(|ui| {
             if ui.button(self.t().export_stats).clicked() {
                 self.choose_stats_file(&table);
@@ -36,8 +36,8 @@ impl App {
         });
         ui.separator();
 
-        if let Some(ref data) = self.stats.result.clone() {
-            let total = self.stats.total_rows;
+        if let Some(ref data) = self.app.stats.result.clone() {
+            let total = self.app.stats.total_rows;
             ScrollArea::vertical().show(ui, |ui| {
                 ui.label(RichText::new(self.t().stats_title(&table, total)).strong());
                 ui.separator();

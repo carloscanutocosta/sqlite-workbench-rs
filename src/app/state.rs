@@ -5,7 +5,6 @@ use serde::{Deserialize, Serialize};
 
 use crate::db::{ColumnStats, DatabaseManager, DbError, FilterConfig};
 use crate::i18n::Language;
-use crate::ui::ErdWindow;
 
 pub const SQL_KEYWORDS: &[&str] = &[
     "SELECT", "FROM", "WHERE", "INSERT", "INTO", "VALUES", "UPDATE", "SET", "DELETE", "CREATE",
@@ -82,7 +81,6 @@ pub struct App {
     pub(crate) current_page: usize,
     pub(crate) total_pages: usize,
     pub(crate) total_rows: i64,
-    pub(crate) rows_per_page_str: String,
     pub(crate) columns: Vec<String>,
     pub(crate) rows: Vec<Vec<String>>,
     pub(crate) sort_col: Option<String>,
@@ -116,21 +114,8 @@ pub struct App {
     /// Waiting to be confirmed; only `confirm` runs it.
     pub(super) pending: Option<PendingAction>,
 
-    /// The diagram on screen, with the positions the interface gives it.
-    pub(crate) erd_window: Option<ErdWindow>,
-
-    // Context menus
-    pub(crate) tree_ctx_row: Option<(i64, Vec<String>, egui::Pos2)>,
-    pub(crate) sidebar_ctx_table: Option<(String, egui::Pos2)>,
-    pub(crate) ctx_menu_just_opened: bool,
-
-    // Status
     /// Waiting for the interface to show them.
     pub(crate) notices: Vec<Notice>,
-    /// The message on screen and the seconds it has left; written by the interface.
-    pub(crate) toast: Option<(String, f64)>,
-    pub(crate) show_about: bool,
-    pub(crate) about_icon: Option<egui::TextureHandle>,
 
     // Pending async data load
     pub(crate) pending_load: Option<AsyncTableData>,

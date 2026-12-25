@@ -5,9 +5,9 @@ use std::path::Path;
 use crate::app::{App, AppTheme};
 use crate::i18n;
 
-use super::style;
+use super::{style, Gui};
 
-impl App {
+impl Gui {
     pub fn new(cc: &eframe::CreationContext) -> Self {
         // The preferences live in the current folder.
         let mut app = App::load(Path::new(""));
@@ -22,7 +22,7 @@ impl App {
         style::apply(&cc.egui_ctx);
         cc.egui_ctx.set_fonts(egui::FontDefinitions::default());
 
-        app.about_icon = {
+        let about_icon = {
             let bytes = include_bytes!("../../Assets/Icons/icon.png");
             image::load_from_memory(bytes).ok().map(|img| {
                 let rgba = img.into_rgba8();
@@ -38,6 +38,15 @@ impl App {
             "-- {}\nSELECT * FROM sqlite_master;",
             i18n::get(&app.settings.language).sql_hint
         );
-        app
+        Self {
+            app,
+            erd_window: None,
+            tree_ctx_row: None,
+            sidebar_ctx_table: None,
+            ctx_menu_just_opened: false,
+            toast: None,
+            show_about: false,
+            about_icon,
+        }
     }
 }

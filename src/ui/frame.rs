@@ -1,14 +1,15 @@
 use egui::{Color32, RichText};
 
+use super::Gui;
 use crate::i18n::Language;
 
-use crate::app::{App, AppTheme, PendingAction};
+use crate::app::{AppTheme, PendingAction};
 
 use super::style::SIDEBAR_WIDTH;
 
-impl eframe::App for App {
+impl eframe::App for Gui {
     fn logic(&mut self, ctx: &egui::Context, _frame: &mut eframe::Frame) {
-        self.poll_async();
+        self.app.poll_async();
 
         if let Some((_, ref mut t)) = self.toast {
             *t -= ctx.input(|i| i.stable_dt) as f64;
@@ -37,40 +38,46 @@ impl eframe::App for App {
                         ui.close();
                     }
                     if ui
-                        .add_enabled(self.db.is_some(), egui::Button::new(self.t().import_csv))
+                        .add_enabled(
+                            self.app.db.is_some(),
+                            egui::Button::new(self.t().import_csv),
+                        )
                         .clicked()
                     {
                         self.choose_csv();
                         ui.close();
                     }
                     if ui
-                        .add_enabled(self.db.is_some(), egui::Button::new(self.t().compact_db))
+                        .add_enabled(
+                            self.app.db.is_some(),
+                            egui::Button::new(self.t().compact_db),
+                        )
                         .clicked()
                     {
-                        self.ask(PendingAction::Compact);
+                        self.app.ask(PendingAction::Compact);
                         ui.close();
                     }
                     if ui
                         .add_enabled(
-                            self.db.is_some(),
+                            self.app.db.is_some(),
                             egui::Button::new(self.t().check_integrity),
                         )
                         .clicked()
                     {
-                        self.start_integrity_check();
+                        self.app.start_integrity_check();
                         ui.close();
                     }
                 });
                 ui.menu_button(self.t().menu_table, |ui| {
                     if ui
-                        .add_enabled(self.db.is_some(), egui::Button::new(self.t().new_table))
+                        .add_enabled(self.app.db.is_some(), egui::Button::new(self.t().new_table))
                         .clicked()
                     {
-                        self.open_table_form();
+                        self.app.open_table_form();
                         ui.close();
                     }
                     if ui
-                        .add_enabled(self.db.is_some(), egui::Button::new(self.t().erd_view))
+                        .add_enabled(self.app.db.is_some(), egui::Button::new(self.t().erd_view))
                         .clicked()
                     {
                         self.show_erd();
@@ -81,50 +88,49 @@ impl eframe::App for App {
                     let t = self.t();
                     ui.label(t.language_label);
                     if ui
-                        .selectable_label(self.settings.language == Language::Pt, "Português")
+                        .selectable_label(self.app.settings.language == Language::Pt, "Português")
                         .clicked()
                     {
-                        self.settings.language = Language::Pt;
-                        self.save_settings();
+                        self.app.settings.language = Language::Pt;
+                        self.app.save_settings();
                     }
                     if ui
-                        .selectable_label(self.settings.language == Language::En, "English")
+                        .selectable_label(self.app.settings.language == Language::En, "English")
                         .clicked()
                     {
-                        self.settings.language = Language::En;
-                        self.save_settings();
+                        self.app.settings.language = Language::En;
+                        self.app.save_settings();
                     }
                     ui.separator();
                     ui.label(t.theme);
                     if ui
-                        .selectable_label(self.settings.theme == AppTheme::Dark, t.theme_dark)
+                        .selectable_label(self.app.settings.theme == AppTheme::Dark, t.theme_dark)
                         .clicked()
                     {
-                        self.settings.theme = AppTheme::Dark;
+                        self.app.settings.theme = AppTheme::Dark;
                         ctx.set_visuals(egui::Visuals::dark());
-                        self.save_settings();
+                        self.app.save_settings();
                     }
                     if ui
-                        .selectable_label(self.settings.theme == AppTheme::Light, t.theme_light)
+                        .selectable_label(self.app.settings.theme == AppTheme::Light, t.theme_light)
                         .clicked()
                     {
-                        self.settings.theme = AppTheme::Light;
+                        self.app.settings.theme = AppTheme::Light;
                         ctx.set_visuals(egui::Visuals::light());
-                        self.save_settings();
+                        self.app.save_settings();
                     }
                     ui.separator();
                     ui.label(t.rows_per_page);
                     for &n in &[100usize, 500, 1000, 5000] {
                         if ui
-                            .selectable_label(self.settings.rows_per_page == n, n.to_string())
+                            .selectable_label(self.app.settings.rows_per_page == n, n.to_string())
                             .clicked()
                         {
-                            self.settings.rows_per_page = n;
-                            self.rows_per_page_str = n.to_string();
-                            self.save_settings();
-                            if self.selected_table.is_some() {
-                                let table = self.selected_table.clone().unwrap();
-                                self.load_table(&table.clone());
+                            self.app.settings.rows_per_page = n;
+                            self.app.save_settings();
+                            if self.app.selected_table.is_some() {
+                                let table = self.app.selected_table.clone().unwrap();
+                                self.app.load_table(&table.clone());
                             }
                         }
                     }

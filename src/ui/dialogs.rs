@@ -2,17 +2,18 @@
 
 use egui::Vec2;
 
-use crate::app::{App, NameAction, PendingAction};
+use super::Gui;
+use crate::app::{NameAction, PendingAction};
 use crate::i18n::{self, fill};
 
 use super::confirm::{show_confirm, show_destructive_confirm};
 use super::{create_table, edit_record};
 
-impl App {
+impl Gui {
     pub(crate) fn show_dialogs(&mut self, ctx: &egui::Context) {
         // ── Single-field name dialog ──────────────────────────────────────────
-        if let Some(form) = &self.name_form {
-            let t = i18n::get(&self.settings.language);
+        if let Some(form) = &self.app.name_form {
+            let t = i18n::get(&self.app.settings.language);
             let (title, label) = match &form.action {
                 NameAction::RenameTable(table) => {
                     (t.rename, fill(t.rename_table_prompt, &[("table", table)]))
@@ -27,36 +28,36 @@ impl App {
                 .open(&mut open)
                 .show(ctx, |ui| {
                     ui.label(&label);
-                    let Some(form) = self.name_form.as_mut() else {
+                    let Some(form) = self.app.name_form.as_mut() else {
                         return;
                     };
                     let resp = ui.text_edit_singleline(&mut form.value);
                     if resp.lost_focus() && ui.input(|i| i.key_pressed(egui::Key::Enter)) {
-                        self.submit_name_form();
+                        self.app.submit_name_form();
                         return;
                     }
                     ui.horizontal(|ui| {
                         if ui.button(t.cancel).clicked() {
-                            self.name_form = None;
+                            self.app.name_form = None;
                         }
                         if ui.button(t.save).clicked() {
-                            self.submit_name_form();
+                            self.app.submit_name_form();
                         }
                     });
                 });
             if !open {
-                self.name_form = None;
+                self.app.name_form = None;
             }
         }
 
         // ── Create table dialog ───────────────────────────────────────────────
         {
-            let tables = self.tables.clone();
+            let tables = self.app.tables.clone();
             let t = self.t();
             let mut open = true;
             let mut save = false;
 
-            if let Some(form) = self.table_form.as_mut() {
+            if let Some(form) = self.app.table_form.as_mut() {
                 egui::Window::new(t.create_table_title)
                     .collapsible(false)
                     .min_width(680.0)
@@ -66,10 +67,10 @@ impl App {
                     });
             }
             if save {
-                self.submit_table_form();
+                self.app.submit_table_form();
             }
             if !open {
-                self.table_form = None;
+                self.app.table_form = None;
             }
         }
 
@@ -79,7 +80,7 @@ impl App {
             let mut open = true;
             let mut answer = None;
 
-            if let Some(form) = self.record_form.as_mut() {
+            if let Some(form) = self.app.record_form.as_mut() {
                 let action = if form.rowid.is_none() {
                     t.new_record
                 } else {
@@ -96,12 +97,12 @@ impl App {
                     });
             }
             match answer {
-                Some(true) => self.submit_record_form(),
-                Some(false) => self.record_form = None,
+                Some(true) => self.app.submit_record_form(),
+                Some(false) => self.app.record_form = None,
                 None => {}
             }
             if !open {
-                self.record_form = None;
+                self.app.record_form = None;
             }
         }
 
@@ -129,7 +130,7 @@ impl App {
 
     /// The confirmation of the pending action, if there is one.
     fn show_confirmation(&mut self, ctx: &egui::Context) {
-        let Some(action) = self.pending_action().cloned() else {
+        let Some(action) = self.app.pending_action().cloned() else {
             return;
         };
         let t = self.t();
@@ -160,8 +161,8 @@ impl App {
             ),
         };
         match answer {
-            Some(true) => self.confirm(),
-            Some(false) => self.cancel(),
+            Some(true) => self.app.confirm(),
+            Some(false) => self.app.cancel(),
             None => {}
         }
     }

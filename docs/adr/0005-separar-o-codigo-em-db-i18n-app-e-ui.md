@@ -10,6 +10,6 @@
 
   Faz-se em dois passos ([#40](https://github.com/carloscanutocosta/sqlite-workbench-rs/issues/40)): primeiro só mover e dividir os ficheiros, sem mudar o comportamento; depois separar a lógica do desenho, até `app` não depender do `egui` nem de `ui`.
 - Consequências: + cada assunto tem um sítio; + a lógica passa a poder ser testada sem interface (depois do passo 2);
-  − a fronteira continua a verificar-se na revisão, não na CI; − até ao passo 2, `app` ainda usa tipos do `egui` e guarda o estado de alguns diálogos de `ui`.
+  − a separação entre pastas não é imposta pelo compilador: o `scripts/verificar.sh`, que corre na CI, falha se `app`, `db` ou `i18n` usarem a interface.
 - Alternativas: dividir em crates (rejeitada pelas razões do ADR 0003); manter os textos dentro de `ui` (rejeitada: `app` guarda a língua nas preferências e passaria a depender da interface).
-- Validação: os 40 testes passam depois de mover o código (2026-12-25), sem alterar o que verificam.
+- Validação: os 40 testes passam depois de mover o código (2026-12-25), sem alterar o que verificam. Depois do passo 2, `app`, `db` e `i18n` não usam `egui`, `eframe`, `rfd` nem `ui`, e o `app` tem testes sem janela.

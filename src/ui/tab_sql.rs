@@ -3,9 +3,9 @@ use egui_extras::{Column, TableBuilder};
 
 use super::error_text::db_error;
 use super::style::{HEADER_HEIGHT, ROW_HEIGHT};
-use crate::app::App;
+use super::Gui;
 
-impl App {
+impl Gui {
     pub(crate) fn show_sql_tab(&mut self, ui: &mut Ui, _ctx: &egui::Context) {
         let available_height = ui.available_height();
         let editor_height = available_height * 0.35;
@@ -19,7 +19,7 @@ impl App {
                     .max_height(editor_height)
                     .show(ui, |ui| {
                         let resp = ui.add(
-                            egui::TextEdit::multiline(&mut self.sql_input)
+                            egui::TextEdit::multiline(&mut self.app.sql_input)
                                 .font(egui::TextStyle::Monospace)
                                 .desired_width(f32::INFINITY)
                                 .desired_rows(10)
@@ -29,31 +29,31 @@ impl App {
                         if resp.has_focus()
                             && ui.input(|i| i.modifiers.ctrl && i.key_pressed(egui::Key::Enter))
                         {
-                            self.run_query();
+                            self.app.run_query();
                         }
                     });
 
                 ui.horizontal(|ui| {
                     if ui
-                        .add_enabled(self.db.is_some(), egui::Button::new(self.t().exec_sql))
+                        .add_enabled(self.app.db.is_some(), egui::Button::new(self.t().exec_sql))
                         .clicked()
                     {
-                        self.run_query();
+                        self.app.run_query();
                     }
                     if ui
                         .button("★")
                         .on_hover_text(self.t().add_to_favorites)
                         .clicked()
                     {
-                        let q = self.sql_input.trim().to_string();
-                        if !q.is_empty() && !self.favorites.contains(&q) {
-                            self.favorites.push(q);
-                            self.save_favorites();
+                        let q = self.app.sql_input.trim().to_string();
+                        if !q.is_empty() && !self.app.favorites.contains(&q) {
+                            self.app.favorites.push(q);
+                            self.app.save_favorites();
                         }
                     }
                 });
 
-                if let Some(ref err) = self.sql_error.clone() {
+                if let Some(ref err) = self.app.sql_error.clone() {
                     ui.colored_label(Color32::RED, db_error(self.t(), err));
                 }
 
@@ -71,7 +71,7 @@ impl App {
                     .id_salt("history_scroll")
                     .max_height(available_height * 0.45)
                     .show(ui, |ui| {
-                        let history: Vec<String> = self.history.iter().cloned().collect();
+                        let history: Vec<String> = self.app.history.iter().cloned().collect();
                         for q in &history {
                             let label = q.replace('\n', " ");
                             let label = if label.len() > 40 {
@@ -80,7 +80,7 @@ impl App {
                                 label
                             };
                             if ui.button(label).clicked() {
-                                self.sql_input = q.clone();
+                                self.app.sql_input = q.clone();
                             }
                         }
                     });
@@ -90,7 +90,7 @@ impl App {
                 ScrollArea::vertical()
                     .id_salt("favorites_scroll")
                     .show(ui, |ui| {
-                        let favorites: Vec<String> = self.favorites.clone();
+                        let favorites: Vec<String> = self.app.favorites.clone();
                         let mut to_remove: Option<usize> = None;
                         for (i, q) in favorites.iter().enumerate() {
                             let label = q.replace('\n', " ");
@@ -104,13 +104,13 @@ impl App {
                                     to_remove = Some(i);
                                 }
                                 if ui.button(label).clicked() {
-                                    self.sql_input = q.clone();
+                                    self.app.sql_input = q.clone();
                                 }
                             });
                         }
                         if let Some(i) = to_remove {
-                            self.favorites.remove(i);
-                            self.save_favorites();
+                            self.app.favorites.remove(i);
+                            self.app.save_favorites();
                         }
                     });
             });
@@ -118,7 +118,7 @@ impl App {
     }
 
     fn show_sql_results(&mut self, ui: &mut Ui) {
-        let col_count = self.sql_columns.len();
+        let col_count = self.app.sql_columns.len();
         if col_count == 0 {
             return;
         }
@@ -134,7 +134,7 @@ impl App {
 
         table
             .header(HEADER_HEIGHT, |mut header: egui_extras::TableRow| {
-                for col in &self.sql_columns {
+                for col in &self.app.sql_columns {
                     header.col(|ui: &mut egui::Ui| {
                         ui.label(RichText::new(col.as_str()).strong());
                     });
@@ -143,9 +143,9 @@ impl App {
             .body(|body| {
                 body.rows(
                     ROW_HEIGHT,
-                    self.sql_rows.len(),
+                    self.app.sql_rows.len(),
                     |mut row: egui_extras::TableRow| {
-                        let row_data = &self.sql_rows[row.index()];
+                        let row_data = &self.app.sql_rows[row.index()];
                         for val in row_data {
                             let v = val.clone();
                             row.col(|ui: &mut egui::Ui| {

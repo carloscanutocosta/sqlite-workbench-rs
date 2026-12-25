@@ -28,8 +28,9 @@ Diretriz adaptada: a norma prevê portas e adaptadores em crates separados; este
 | `ui` | `app`, `db` (tipos), `i18n`, egui, `rfd` | — |
 | `main` | `app`, `ui` | — |
 
-**Por cumprir até ao passo 2 da [#40](https://github.com/carloscanutocosta/sqlite-workbench-rs/issues/40):** `app` ainda usa tipos do `egui`, e `App` guarda o estado do diagrama e dos menus da `ui` ([ADR 0005](../adr/0005-separar-o-codigo-em-db-i18n-app-e-ui.md)). Código novo não acrescenta mais.
+O `scripts/verificar.sh` falha se `app`, `db` ou `i18n` usarem `egui`, `eframe`, `rfd` ou `ui` ([ADR 0005](../adr/0005-separar-o-codigo-em-db-i18n-app-e-ui.md)).
 
+- **A interface é uma estrutura à parte:** `ui::Gui` contém o `App` e guarda só o que é do ecrã (menus, mensagem visível, posições do diagrama). Outra interface faz o mesmo sobre o mesmo `App`. **Regra.**
 - **A lógica devolve códigos, a interface escreve as frases:** o `db` devolve um `DbError` e o `app` um `Notice`, ambos com parâmetros; a tradução vive em `src/ui/error_text.rs` e `src/ui/notices.rs`. Nem o `db` nem o `i18n` conhecem o outro. **Regra.**
 - **O que apaga ou reescreve dados só corre depois de confirmado:** a interface pede com `App::ask`, e só `App::confirm` executa (`src/app/confirmations.rs`). A interface não chama o `db` para alterar dados. **Regra.**
 - **A interface escolhe os ficheiros, o `app` recebe caminhos:** as janelas do sistema vivem em `src/ui/file_dialogs.rs`, o que permite testar o `app` sem janela (`src/app/tests.rs`). **Regra.**

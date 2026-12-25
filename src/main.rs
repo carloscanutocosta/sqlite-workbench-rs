@@ -6,7 +6,7 @@ mod db;
 mod i18n;
 mod ui;
 
-use app::App;
+use ui::Gui;
 
 fn load_icon() -> Option<egui::IconData> {
     let icon_bytes = include_bytes!("../Assets/Icons/icon.png");
@@ -38,6 +38,6 @@ fn main() -> eframe::Result {
     eframe::run_native(
         "SQLite Workbench",
         options,
-        Box::new(|cc| Ok(Box::new(App::new(cc)))),
+        Box::new(|cc| Ok(Box::new(Gui::new(cc)))),
     )
 }
