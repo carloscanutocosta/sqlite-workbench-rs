@@ -2,7 +2,7 @@
 
 Para quem quer abrir, consultar e editar bases de dados SQLite sem linha de comandos. Os nomes dos menus e botões são os da interface em português.
 
-- Versão: v0.2.0 · Revisto em: 2026-12-25
+- Versão: v0.2.1 · Revisto em: 2026-12-25
 
 A instalação está no [guia de instalação](../../installation-guide.md). As preferências e os ficheiros exatos estão na referência (`../reference/`).
 
