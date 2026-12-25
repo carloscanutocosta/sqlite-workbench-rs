@@ -6,6 +6,7 @@ As alterações deste projeto, da mais recente para a mais antiga. O formato seg
 
 ### Mudado
 
+- O SQLite embutido passa da versão 3.54.1 para a 3.55.0, com correções de erros (#32).
 - Os pacotes das Releases levam só a licença em inglês. As outras versões da EUPL, com igual valor, estão na [página oficial](https://interoperable-europe.ec.europa.eu/collection/eupl/eupl-text-eupl-12).
 - A interface fica toda na língua escolhida, incluindo temas, janelas de ficheiros e mensagens de erro, com plurais certos e vírgula decimal em português. O detalhe devolvido pelo SQLite ou pelo leitor de CSV continua em inglês (#21).
 - A língua guarda-se como `pt-PT` ou `en-GB`, e a preferência já guardada mantém-se. Quem voltar a uma versão anterior repõe a língua, o tema e as linhas por página (#21).
