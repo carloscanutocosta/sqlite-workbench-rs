@@ -6,7 +6,7 @@ Para quem vai alterar o código. Para usar o programa, vê o manual do utilizado
 
 | Ferramenta | Versão | Confirmar | Para quê |
 | --- | --- | --- | --- |
-| Rust (rustup) | 1.95 ou superior, exigida pelo eframe 0.37 | `rustc --version` | compilar |
+| Rust (rustup) | 1.95 ou superior, exigida pelo eframe 0.38 | `rustc --version` | compilar |
 | Git; em Windows, o Git Bash | — | `git --version` | o código e o `verificar.sh` |
 | cargo-deny | — | `cargo deny --version` | a política de dependências |
 | ShellCheck | — | `shellcheck --version` | os scripts `.sh` |
