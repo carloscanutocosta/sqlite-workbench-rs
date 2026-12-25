@@ -4,6 +4,10 @@ As alterações deste projeto, da mais recente para a mais antiga. O formato seg
 
 ## [Não publicado]
 
+### Mudado
+
+- O backup passa a manter uma árvore navegável no SSD externo e snapshots cifrados no Google Drive; inclui ficheiros locais e `.tmp/`, exclui as pastas regeneráveis (como `target/`, `dist/`, `node_modules/` e `venv/`) e não apaga backups automaticamente. O restauro pode preparar ficheiros do SSD ou de um snapshot do Drive sem alterar o repositório atual (#53).
+
 ## [0.2.1] — 2026-12-25
 
 ### Mudado
