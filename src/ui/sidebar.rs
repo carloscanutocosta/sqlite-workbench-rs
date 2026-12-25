@@ -1,10 +1,10 @@
 use egui::{Color32, RichText, ScrollArea, Ui};
 
-use super::App;
+use crate::app::App;
 use crate::i18n::fill;
 
 impl App {
-    pub(super) fn show_sidebar(&mut self, ui: &mut Ui, _ctx: &egui::Context) {
+    pub(crate) fn show_sidebar(&mut self, ui: &mut Ui, _ctx: &egui::Context) {
         ui.add_space(8.0);
         ui.heading(self.t().db_explorer);
         ui.separator();

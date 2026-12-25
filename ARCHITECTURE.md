@@ -31,7 +31,9 @@ A pessoa usa a aplicação para abrir um ficheiro SQLite no seu computador. A ap
 ## Responsabilidades e fronteiras
 
 - O módulo `db` (`src/db/`) é o único que fala com o SQLite (`DatabaseManager`). Não depende do egui.
-- `src/app/` é a interface: desenha os painéis, reage ao utilizador e chama o `DatabaseManager`. Não usa o `rusqlite` diretamente.
+- `src/app/` é a aplicação: o estado, as ações, as operações em segundo plano e as preferências. Chama o `DatabaseManager`.
+- `src/ui/` é a interface: desenha com o egui e reage ao utilizador. Não usa o `rusqlite` diretamente.
+- `src/i18n/` tem as línguas e os textos; não depende de nenhum outro módulo.
 - As operações longas (carregar uma página, contar linhas, calcular estatísticas) correm numa thread própria, com uma ligação própria ao ficheiro, e devolvem o resultado por um `Arc<Mutex<Option<…>>>` que a interface consulta a cada frame.
 - Os valores introduzidos por quem usa entram nas consultas como parâmetros; os nomes de tabelas e colunas são escapados.
 - O SQL do separador «SQL» corre tal como foi escrito: é uma ferramenta para quem sabe o que faz.
@@ -41,7 +43,7 @@ A pessoa usa a aplicação para abrir um ficheiro SQLite no seu computador. A ap
 | Cenário | Onde |
 | --- | --- |
 | Carregar uma página de dados | `App::start_data_load` (`src/app/async_ops.rs`) → thread → `DatabaseManager::get_table_data` |
-| Confirmar uma ação destrutiva | `show_destructive_confirm` (`src/app/dialogs_ui.rs`) |
+| Confirmar uma ação destrutiva | `show_destructive_confirm` (`src/ui/confirm.rs`) |
 
 ## Dados e persistência
 
@@ -71,6 +73,7 @@ A pessoa usa a aplicação para abrir um ficheiro SQLite no seu computador. A ap
 | [0002](docs/adr/0002-trabalhar-so-com-o-main-e-branches-temporarios.md) | trabalhar só com o `main` e branches temporários | aceite |
 | [0003](docs/adr/0003-manter-a-aplicacao-num-so-crate.md) | manter a aplicação num só crate, sem camadas hexagonais | aceite |
 | [0004](docs/adr/0004-manter-um-catalogo-proprio-de-textos.md) | manter um catálogo próprio de textos, com línguas em BCP 47 | aceite |
+| [0005](docs/adr/0005-separar-o-codigo-em-db-i18n-app-e-ui.md) | separar o código em `db`, `i18n`, `app` e `ui` | aceite |
 
 ## Riscos e questões em aberto
 
@@ -81,8 +84,8 @@ A pessoa usa a aplicação para abrir um ficheiro SQLite no seu computador. A ap
 | Parte | Caminho |
 | --- | --- |
 | Arranque e janela | `src/main.rs` |
-| Interface | `src/app/` (um ficheiro por separador e painel) |
-| Diálogos e diagrama ER | `src/dialogs.rs` |
+| Estado e ações | `src/app/` |
+| Interface | `src/ui/` (um ficheiro por separador, janela e diálogo) |
 | Acesso aos dados | `src/db/` |
 | Textos da interface | `src/i18n/` |
 | Ícone do Windows | `build.rs` |

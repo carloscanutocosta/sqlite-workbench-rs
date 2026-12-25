@@ -9,7 +9,10 @@ Diretriz adaptada: a norma prevê portas e adaptadores em crates separados; este
         │  main.rs (composição)        │  cria a janela e a App
         └──────────────┬───────────────┘
         ┌──────────────▼───────────────┐
-        │  app/, dialogs.rs (interface)│  egui; reage ao utilizador
+        │  ui/ (interface)             │  egui; reage ao utilizador
+        └──────────────┬───────────────┘
+        ┌──────────────▼───────────────┐
+        │  app/ (aplicação)            │  estado e ações
         └──────┬──────────────┬────────┘
    ┌───────────▼───┐   ┌──────▼──────────┐
    │ db/ (dados)   │   │ i18n/           │
@@ -19,22 +22,24 @@ Diretriz adaptada: a norma prevê portas e adaptadores em crates separados; este
 
 | Módulo | Pode depender de | Não pode depender de |
 |---|---|---|
-| `db` | `std`, `rusqlite`, `serde`, `csv` | `egui`, `eframe`, `app`, `dialogs` |
+| `db` | `std`, `rusqlite`, `serde`, `csv` | `egui`, `eframe`, `app`, `ui` |
 | `i18n` | `std`, `serde` | qualquer outro módulo |
-| `dialogs` | `db`, `i18n`, egui | `app` |
-| `app` | todos os anteriores, egui, `rfd` | — |
-| `main` | `app` | — |
+| `app` | `db`, `i18n` (a língua), `rfd` | `egui`, `ui` |
+| `ui` | `app`, `db` (tipos), `i18n`, egui | — |
+| `main` | `app`, `ui` | — |
 
-- **Os dados devolvem códigos, a interface escreve as frases:** o `db` devolve um `DbError` com parâmetros, e a tradução vive em `src/app/error_text.rs`. Nem o `db` nem o `i18n` conhecem o outro. **Regra.**
+**Por cumprir até ao passo 2 da [#40](https://github.com/carloscanutocosta/sqlite-workbench-rs/issues/40):** `app` ainda usa tipos do `egui` e guarda o estado de alguns diálogos de `ui` ([ADR 0005](../adr/0005-separar-o-codigo-em-db-i18n-app-e-ui.md)). Código novo não acrescenta mais.
+
+- **Os dados devolvem códigos, a interface escreve as frases:** o `db` devolve um `DbError` com parâmetros, e a tradução vive em `src/ui/error_text.rs`. Nem o `db` nem o `i18n` conhecem o outro. **Regra.**
 - **Só o módulo `db` (`src/db/`) usa o `rusqlite`.** A interface chama o `DatabaseManager`, nunca escreve SQL para os seus próprios dados. **Regra.**
 - **Valores de quem usa entram como parâmetros** (`?`), nunca concatenados no SQL. Nomes de tabelas e colunas passam pelo escape do `DatabaseManager`. **Regra.**
-- **As operações longas não bloqueiam a interface:** correm numa thread com a sua própria ligação ao ficheiro e devolvem o resultado por um tipo `Async*` (`src/app/types.rs`). **Regra.**
+- **As operações longas não bloqueiam a interface:** correm numa thread com a sua própria ligação ao ficheiro e devolvem o resultado por um tipo `Async*` (`src/app/state.rs`, `src/app/integrity.rs`). **Regra.**
 
 ## SOLID, aplicado a Rust
 
 | Princípio | Neste projeto |
 |---|---|
-| Responsabilidade única | Um ficheiro por painel ou separador em `src/app/`; o acesso aos dados só em `db/`, um ficheiro por assunto. Um ficheiro que mistura desenho, regras e SQL divide-se. |
+| Responsabilidade única | Um ficheiro por painel, separador ou janela em `src/ui/`; o acesso aos dados só em `db/`, um ficheiro por assunto. Um ficheiro que mistura desenho, regras e SQL divide-se. |
 | Aberto/fechado | Variantes conhecidas e fechadas: `enum` + `match` exaustivo (`ActiveTab`, `InputAction`, `Language`). |
 | Segregação de interfaces | Funções pequenas no `DatabaseManager`, uma por operação. |
 | Inversão de dependências | Ainda não há traits entre a interface e os dados; se for preciso testar a interface sem SQLite, introduz-se uma porta (com ADR). |

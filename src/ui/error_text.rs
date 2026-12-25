@@ -1,6 +1,7 @@
 //! Sentences for the failures of the data layer: the only place where a `DbError`
 //! meets the catalogue, so that neither `db` nor `i18n` knows the other.
 
+use crate::app::App;
 use crate::db::DbError;
 use crate::i18n::{fill, T};
 
@@ -33,6 +34,12 @@ pub fn db_error(t: &T, error: &DbError) -> String {
         ),
         DbError::Csv(detail) => fill(t.err_csv, &[("detail", detail)]),
         DbError::Engine(detail) => fill(t.err_engine, &[("detail", detail)]),
+    }
+}
+
+impl App {
+    pub(crate) fn toast_db_error(&mut self, error: &DbError) {
+        self.toast_error(&db_error(self.t(), error));
     }
 }
 

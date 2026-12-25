@@ -1,20 +1,13 @@
-mod actions;
-mod app_impl;
-mod async_ops;
-mod dialogs_ui;
-mod error_text;
-mod integrity;
-mod sidebar;
-mod style;
-mod tab_data;
-mod tab_sql;
-mod tab_stats;
-mod tabs;
-mod types;
-mod update;
+//! State of the application and what it does. Drawing is in `ui`.
 
-pub use types::{
-    ActiveTab, AsyncStatsResult, AsyncTableData, InputAction, InputDialog, StatsState,
-    SIDEBAR_WIDTH, SQL_KEYWORDS,
+mod actions;
+mod async_ops;
+mod core;
+mod integrity;
+mod state;
+mod table_actions;
+
+pub use state::{
+    ActiveTab, App, AppTheme, InputAction, InputDialog, Settings, StatsState, SQL_KEYWORDS,
 };
-pub use types::{App, AppTheme, Settings};
+use state::{AsyncStatsResult, AsyncTableData};

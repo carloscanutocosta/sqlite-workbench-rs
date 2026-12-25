@@ -3,8 +3,8 @@
 
 mod app;
 mod db;
-mod dialogs;
 mod i18n;
+mod ui;
 
 use app::App;
 

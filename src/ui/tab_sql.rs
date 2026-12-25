@@ -3,10 +3,10 @@ use egui_extras::{Column, TableBuilder};
 
 use super::error_text::db_error;
 use super::style::{HEADER_HEIGHT, ROW_HEIGHT};
-use super::App;
+use crate::app::App;
 
 impl App {
-    pub(super) fn show_sql_tab(&mut self, ui: &mut Ui, _ctx: &egui::Context) {
+    pub(crate) fn show_sql_tab(&mut self, ui: &mut Ui, _ctx: &egui::Context) {
         let available_height = ui.available_height();
         let editor_height = available_height * 0.35;
         let result_height = available_height * 0.45;
