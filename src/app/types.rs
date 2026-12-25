@@ -7,7 +7,7 @@ use crate::db::{ColumnStats, DatabaseManager, DbError, FilterConfig};
 use crate::dialogs::{CreateTableDialog, EditRecordDialog, ErdWindow};
 use crate::localization::Language;
 
-pub const SIDEBAR_WIDTH: f32 = 210.0;
+pub const SIDEBAR_WIDTH: f32 = 250.0;
 pub const SQL_KEYWORDS: &[&str] = &[
     "SELECT", "FROM", "WHERE", "INSERT", "INTO", "VALUES", "UPDATE", "SET", "DELETE", "CREATE",
     "TABLE", "DROP", "ALTER", "INDEX", "VIEW", "TRIGGER", "AND", "OR", "NOT", "NULL", "IS", "IN",

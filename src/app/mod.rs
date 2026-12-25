@@ -4,6 +4,7 @@ mod async_ops;
 mod dialogs_ui;
 mod error_text;
 mod sidebar;
+mod style;
 mod tab_data;
 mod tab_sql;
 mod tab_stats;

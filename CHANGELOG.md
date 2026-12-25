@@ -7,6 +7,7 @@ As alterações deste projeto, da mais recente para a mais antiga. O formato seg
 ### Mudado
 
 - O SQLite embutido passa da versão 3.54.1 para a 3.55.0, com correções de erros (#32).
+- A letra é maior em toda a aplicação: o texto passa de 13 para 16 pt e o mais pequeno de 9 para 12 pt. As linhas das tabelas e a barra lateral crescem com ela (#22).
 - A interface usa o egui 0.38: muda ligeiramente o aspeto das tabelas e da janela «Acerca» (#32).
 - Os pacotes das Releases levam só a licença em inglês. As outras versões da EUPL, com igual valor, estão na [página oficial](https://interoperable-europe.ec.europa.eu/collection/eupl/eupl-text-eupl-12).
 - A interface fica toda na língua escolhida, incluindo temas, janelas de ficheiros e mensagens de erro, com plurais certos e vírgula decimal em português. O detalhe devolvido pelo SQLite ou pelo leitor de CSV continua em inglês (#21).

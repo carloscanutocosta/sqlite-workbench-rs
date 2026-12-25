@@ -32,6 +32,7 @@ Estados: `[ ]` planeado · `[~]` em curso (#issue) · `[x]` feito (#PR)
 - [ ] **Guardar as preferências nas pastas do sistema:** `settings.json`, `history.json` e `favorites.json` passam da pasta atual para a pasta de configuração e de dados do sistema (`%APPDATA%`, `~/.config`, `~/.local/share`), como pede a convenção «Onde guardar os ficheiros» do engineering-handbook. Precisa da transição para quem já os tem ao lado do executável e da avaliação da dependência `directories`.
 - [ ] **Importar CSV com outros separadores:** hoje só se aceita `;`, e um ficheiro separado por vírgulas fica todo numa coluna. Detetar o separador ou deixar escolhê-lo.
 - [ ] **Avisar logo que o CSV está vazio:** ao escolher o ficheiro, antes de pedir o nome da tabela.
+- [x] **Aumentar o tamanho da letra** (#38): texto a 16 pt e nada abaixo de 12 pt.
 - [ ] **Testes do `DatabaseManager`:** testes de integração do `src/db.rs` sobre uma base SQLite em memória, a começar pelos filtros e pelo escape de nomes.
 
 ## Por confirmar

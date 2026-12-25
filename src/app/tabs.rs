@@ -1,4 +1,4 @@
-use egui::{Color32, FontId, RichText, ScrollArea, Ui};
+use egui::{Color32, RichText, ScrollArea, Ui};
 
 use super::{ActiveTab, App};
 use crate::localization::fill;
@@ -9,7 +9,7 @@ impl App {
             ui.centered_and_justified(|ui| {
                 ui.label(
                     RichText::new(self.t().no_file)
-                        .size(18.0)
+                        .heading()
                         .color(Color32::GRAY),
                 );
             });
@@ -95,7 +95,7 @@ impl App {
         ScrollArea::both().show(ui, |ui| {
             ui.add(
                 egui::TextEdit::multiline(&mut schema)
-                    .font(FontId::monospace(13.0))
+                    .font(egui::TextStyle::Monospace)
                     .desired_width(f32::INFINITY)
                     .interactive(false),
             );

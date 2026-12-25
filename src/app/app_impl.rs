@@ -21,6 +21,7 @@ impl App {
         };
         visuals.override_text_color = None;
         cc.egui_ctx.set_visuals(visuals);
+        super::style::apply(&cc.egui_ctx);
         cc.egui_ctx.set_fonts(egui::FontDefinitions::default());
 
         let about_icon = {

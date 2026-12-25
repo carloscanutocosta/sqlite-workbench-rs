@@ -27,7 +27,7 @@ Não deve transmitir:
 | Zona | Contém | Regra |
 | --- | --- | --- |
 | Barra de menus | «Ficheiro», «Tabela», «Definições», «Acerca de» | todas as ações existem aqui, mesmo as que também têm botão |
-| Barra lateral (210 px) | «Explorador DB»: ações rápidas, o ficheiro aberto, a pesquisa e a lista de tabelas | o botão direito numa tabela abre «Renomear» e «Apagar» |
+| Barra lateral (250 px) | «Explorador DB»: ações rápidas, o ficheiro aberto, a pesquisa e a lista de tabelas | o botão direito numa tabela abre «Renomear» e «Apagar» |
 | Conteúdo | a tabela selecionada, «Novo Registo», «Exportar» e os separadores «Dados», «Esquema», «Estatísticas» e «SQL» | ocupa todo o espaço restante |
 | Rodapé | o autor | discreto; a versão está no título da janela |
 
@@ -51,13 +51,22 @@ As regras para usar a cor estão em [guidelines/user-interface.md](guidelines/us
 ## Tipografia
 
 - Família: as fontes por omissão do egui (proporcional e monoespaçada).
-- O editor SQL e o esquema usam a monoespaçada, 13 px.
-- <a confirmar: tamanho mínimo do corpo de texto face aos 16 px recomendados>
+- Os tamanhos definem-se num só sítio, `src/app/style.rs`; o resto do código usa os estilos, sem tamanhos próprios.
+
+| Estilo | Tamanho (pt) | Onde |
+| --- | --- | --- |
+| Título (`Heading`) | 20 | títulos, avisos das confirmações |
+| Texto e botões (`Body`, `Button`) | 16 | quase toda a interface e o diagrama ER |
+| Monoespaçada (`Monospace`) | 15 | editor SQL e esquema |
+| Pequeno (`Small`) | 12 | rodapé e notas; é o mínimo |
+
+- `Ctrl` + `+` e `Ctrl` + `-` ampliam e reduzem; o valor não fica guardado.
 
 ## Espaçamento e densidade
 
-- Linhas da tabela de dados com 22 px: densidade alta, para ver muitos registos.
-- <a confirmar: alvos clicáveis de pelo menos 24 × 24 px (WCAG 2.5.8), em especial o botão ✏ de cada linha>
+- Linhas das tabelas com 26 px e cabeçalho com 28 px: densas, para ver muitos registos.
+- Os botões têm pelo menos 24 px de altura, e o ✏ de cada linha 24 × 24 px (WCAG 2.5.8).
+- <a confirmar: os restantes alvos clicáveis, em especial as caixas de seleção>
 
 ## Componentes
 

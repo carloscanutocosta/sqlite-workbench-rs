@@ -1,6 +1,7 @@
 use egui::{Color32, RichText, ScrollArea, Ui};
 use egui_extras::{Column, TableBuilder};
 
+use super::style::{HEADER_HEIGHT, MIN_TARGET, ROW_HEIGHT};
 use super::App;
 
 impl App {
@@ -16,7 +17,7 @@ impl App {
                 } else {
                     &self.filter.column
                 })
-                .width(120.0)
+                .width(150.0)
                 .show_ui(ui, |ui| {
                     // The empty column stands for all of them, whatever the language.
                     ui.selectable_value(&mut self.filter.column, String::new(), &all_col);
@@ -28,7 +29,7 @@ impl App {
             let ops = ["LIKE", "=", "!=", ">", "<", ">=", "<="];
             egui::ComboBox::from_id_salt("filter_op")
                 .selected_text(&self.filter.operator)
-                .width(70.0)
+                .width(90.0)
                 .show_ui(ui, |ui| {
                     for op in ops {
                         ui.selectable_value(&mut self.filter.operator, op.to_string(), op);
@@ -38,7 +39,7 @@ impl App {
             let resp = ui.add(
                 egui::TextEdit::singleline(&mut self.filter.value)
                     .hint_text(t.search_data_placeholder)
-                    .desired_width(200.0),
+                    .desired_width(240.0),
             );
             if resp.lost_focus() && ui.input(|i| i.key_pressed(egui::Key::Enter)) {
                 self.start_data_load(1, true);
@@ -123,7 +124,7 @@ impl App {
         let mut ctx_row: Option<(i64, Vec<String>, egui::Pos2)> = None;
 
         table
-            .header(24.0, |mut header: egui_extras::TableRow| {
+            .header(HEADER_HEIGHT, |mut header: egui_extras::TableRow| {
                 header.col(|ui: &mut egui::Ui| {
                     ui.label("");
                 });
@@ -148,26 +149,32 @@ impl App {
                 }
             })
             .body(|body| {
-                body.rows(22.0, self.rows.len(), |mut row: egui_extras::TableRow| {
-                    let row_idx = row.index();
-                    let data = &self.rows[row_idx];
-                    let rowid: i64 = data.first().and_then(|v| v.parse().ok()).unwrap_or(-1);
+                body.rows(
+                    ROW_HEIGHT,
+                    self.rows.len(),
+                    |mut row: egui_extras::TableRow| {
+                        let row_idx = row.index();
+                        let data = &self.rows[row_idx];
+                        let rowid: i64 = data.first().and_then(|v| v.parse().ok()).unwrap_or(-1);
 
-                    row.col(|ui: &mut egui::Ui| {
-                        let resp = ui.small_button("✏");
-                        if resp.clicked() {
-                            let pos = resp.interact_pointer_pos().unwrap_or(resp.rect.center());
-                            ctx_row = Some((rowid, data.clone(), pos));
-                        }
-                    });
-
-                    for i in 1..col_count {
-                        let val = data.get(i).map(String::as_str).unwrap_or("").to_string();
                         row.col(|ui: &mut egui::Ui| {
-                            ui.label(val.as_str());
+                            let resp = ui.add(
+                                egui::Button::new("✏").min_size(egui::Vec2::splat(MIN_TARGET)),
+                            );
+                            if resp.clicked() {
+                                let pos = resp.interact_pointer_pos().unwrap_or(resp.rect.center());
+                                ctx_row = Some((rowid, data.clone(), pos));
+                            }
                         });
-                    }
-                });
+
+                        for i in 1..col_count {
+                            let val = data.get(i).map(String::as_str).unwrap_or("").to_string();
+                            row.col(|ui: &mut egui::Ui| {
+                                ui.label(val.as_str());
+                            });
+                        }
+                    },
+                );
             });
 
         if let Some((col, asc)) = new_sort {
