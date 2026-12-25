@@ -4,7 +4,7 @@ No fim, tens o SQLite Workbench a correr no teu computador, sem instalador: a ap
 
 ## Antes de começar
 
-- Windows 10 ou 11, de 64 bits; ou Linux de 64 bits com ambiente gráfico.
+- Windows 10 ou 11, de 64 bits; ou Linux de 64 bits com ambiente gráfico. O pacote de Linux publicado precisa da GLIBC 2.43 ou superior; numa distribuição mais antiga, como o Linux Mint 22, compila a partir do código (ver [Se correr mal](#se-correr-mal)).
 - Os ficheiros estão na página [Releases](https://github.com/carloscanutocosta/sqlite-workbench-rs/releases). Escolhe a versão mais recente.
 
 | Ficheiro | Para quê |
@@ -58,6 +58,7 @@ O título da janela mostra a versão. Abre uma base de dados em «Ficheiro → C
 | --- | --- |
 | o SHA-256 não coincide | apaga o ficheiro e descarrega-o outra vez; se continuar diferente, não o abras e abre uma issue |
 | no Linux, `error while loading shared libraries` | instala as bibliotecas gráficas que faltam (o nome aparece na mensagem) com o gestor de pacotes da distribuição |
+| no Linux, ``version `GLIBC_2.43' not found`` | a distribuição é mais antiga do que a usada para compilar o pacote. Na mesma release, descarrega «Source code» (`.zip` ou `.tar.gz`), extrai, e na pasta extraída corre `cargo build --release --locked`, com os [pré-requisitos](manuals/development/README.md#pré-requisitos) para Linux; não é preciso o Git. O executável fica em `target/release/` |
 | no Windows, o antivírus bloqueia o executável | confirma que o descarregaste da página Releases do projeto e que o SHA-256 coincide, e autoriza-o no antivírus |
 
 ## A seguir
