@@ -244,3 +244,44 @@ fn the_diagram_lists_the_tables_of_the_open_database() {
     assert_eq!(tables[0].name, "t");
     assert_eq!(tables[0].columns, ["a"]);
 }
+
+#[test]
+fn an_edit_goes_to_the_table_it_was_opened_on() {
+    let dir = Folder::new("edit-target");
+    let mut app = with_table(&dir);
+    app.sql_input = "CREATE TABLE u (a TEXT)".into();
+    app.run_query();
+    app.sql_input = "INSERT INTO u VALUES ('untouched')".into();
+    app.run_query();
+    app.selected_table = Some("t".into());
+    app.columns = vec!["rowid".into(), "a".into()];
+
+    app.open_edit_form(1, vec!["1".into(), "x".into()]);
+    app.record_form.as_mut().unwrap().values[0] = "changed".into();
+    app.selected_table = Some("u".into());
+    app.submit_record_form();
+
+    assert_eq!(rows(&app), [["changed"]]);
+    let db = app.db.as_ref().unwrap();
+    let other = db.execute_query("SELECT a FROM u").unwrap().1;
+    assert_eq!(other, [["untouched"]]);
+}
+
+#[test]
+fn opening_another_database_discards_what_was_being_asked() {
+    let dir = Folder::new("discard");
+    let mut app = with_table(&dir);
+    app.selected_table = Some("t".into());
+    app.columns = vec!["rowid".into(), "a".into()];
+    app.open_edit_form(1, vec!["1".into(), "x".into()]);
+    app.open_table_form();
+    app.open_rename_form("t");
+    app.ask(PendingAction::DropTable("t".into()));
+
+    app.open_database(&dir.file("a.db"));
+
+    assert!(app.record_form.is_none());
+    assert!(app.table_form.is_none());
+    assert!(app.name_form.is_none());
+    assert!(app.pending_action().is_none());
+}

@@ -15,6 +15,7 @@ impl App {
         let path_str = path.to_string_lossy().to_string();
         match DatabaseManager::open(&path_str) {
             Ok(db) => {
+                self.discard_forms();
                 self.db = Some(db);
                 self.db_path = path_str;
                 self.integrity = None;
@@ -33,6 +34,7 @@ impl App {
         let path_str = path.to_string_lossy().to_string();
         match DatabaseManager::open(&path_str) {
             Ok(db) => {
+                self.discard_forms();
                 self.db = Some(db);
                 self.db_path = path_str;
                 self.integrity = None;

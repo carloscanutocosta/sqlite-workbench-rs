@@ -2,6 +2,8 @@
 
 **Antes de começar:** uma tabela aberta no separador «Dados». Faz uma cópia do ficheiro antes de mudanças grandes: apagar não se desfaz.
 
+A janela de inserir ou alterar mostra no título o nome da tabela e grava sempre nela, mesmo que entretanto escolhas outra. Abrir ou criar uma base de dados fecha a janela sem gravar.
+
 ## Inserir um registo
 
 1. Carrega em «Novo Registo», por cima dos separadores.

@@ -80,12 +80,14 @@ impl App {
             let mut answer = None;
 
             if let Some(form) = self.record_form.as_mut() {
-                let title = if form.rowid.is_none() {
+                let action = if form.rowid.is_none() {
                     t.new_record
                 } else {
                     t.edit_values
                 };
-                egui::Window::new(title)
+                // The table is named because another one can be selected meanwhile.
+                egui::Window::new(format!("{action}: {}", form.table))
+                    .id(egui::Id::unique("record_form"))
                     .collapsible(false)
                     .min_width(440.0)
                     .open(&mut open)

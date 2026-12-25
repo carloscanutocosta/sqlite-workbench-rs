@@ -68,6 +68,8 @@ impl TableForm {
 
 /// A record being inserted (no `rowid`) or edited.
 pub struct RecordForm {
+    /// Where it is saved: the table selected when the form was opened.
+    pub table: String,
     pub rowid: Option<i64>,
     pub columns: Vec<String>,
     pub values: Vec<String>,
@@ -86,6 +88,14 @@ pub enum NameAction {
 }
 
 impl App {
+    /// Forms and pending actions belong to the database they were opened on.
+    pub(super) fn discard_forms(&mut self) {
+        self.table_form = None;
+        self.record_form = None;
+        self.name_form = None;
+        self.pending = None;
+    }
+
     pub(crate) fn open_table_form(&mut self) {
         self.table_form = Some(TableForm::new());
     }
@@ -137,8 +147,12 @@ impl App {
     }
 
     pub(crate) fn open_insert_form(&mut self) {
+        let Some(table) = self.selected_table.clone() else {
+            return;
+        };
         let columns = self.record_columns();
         self.record_form = Some(RecordForm {
+            table,
             rowid: None,
             values: vec![String::new(); columns.len()],
             columns,
@@ -147,19 +161,22 @@ impl App {
 
     /// `row` is the row as shown, starting with its `rowid`.
     pub(crate) fn open_edit_form(&mut self, rowid: i64, row: Vec<String>) {
+        let Some(table) = self.selected_table.clone() else {
+            return;
+        };
         self.record_form = Some(RecordForm {
+            table,
             rowid: Some(rowid),
             columns: self.record_columns(),
             values: row.into_iter().skip(1).collect(),
         });
     }
 
-    /// Saves the record in the selected table. If it fails, the form stays open.
+    /// Saves the record in the form's table. If it fails, the form stays open.
     pub(crate) fn submit_record_form(&mut self) {
         let (Some(db), Some(form)) = (&self.db, &self.record_form) else {
             return;
         };
-        let table = self.selected_table.clone().unwrap_or_default();
         let pairs: Vec<(String, String)> = form
             .columns
             .iter()
@@ -168,8 +185,8 @@ impl App {
             .collect();
         let rowid = form.rowid;
         let result = match rowid {
-            Some(rowid) => db.update_record(&table, rowid, &pairs),
-            None => db.insert_record(&table, &pairs),
+            Some(rowid) => db.update_record(&form.table, rowid, &pairs),
+            None => db.insert_record(&form.table, &pairs),
         };
         match result {
             Ok(()) => {
