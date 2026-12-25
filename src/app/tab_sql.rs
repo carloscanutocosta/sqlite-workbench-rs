@@ -1,7 +1,8 @@
-use egui::{Color32, FontId, RichText, ScrollArea, Ui};
+use egui::{Color32, RichText, ScrollArea, Ui};
 use egui_extras::{Column, TableBuilder};
 
 use super::error_text::db_error;
+use super::style::{HEADER_HEIGHT, ROW_HEIGHT};
 use super::App;
 
 impl App {
@@ -19,7 +20,7 @@ impl App {
                     .show(ui, |ui| {
                         let resp = ui.add(
                             egui::TextEdit::multiline(&mut self.sql_input)
-                                .font(FontId::monospace(13.0))
+                                .font(egui::TextStyle::Monospace)
                                 .desired_width(f32::INFINITY)
                                 .desired_rows(10)
                                 .hint_text(hint.as_str()),
@@ -132,7 +133,7 @@ impl App {
         }
 
         table
-            .header(24.0, |mut header: egui_extras::TableRow| {
+            .header(HEADER_HEIGHT, |mut header: egui_extras::TableRow| {
                 for col in &self.sql_columns {
                     header.col(|ui: &mut egui::Ui| {
                         ui.label(RichText::new(col.as_str()).strong());
@@ -141,7 +142,7 @@ impl App {
             })
             .body(|body| {
                 body.rows(
-                    22.0,
+                    ROW_HEIGHT,
                     self.sql_rows.len(),
                     |mut row: egui_extras::TableRow| {
                         let row_data = &self.sql_rows[row.index()];

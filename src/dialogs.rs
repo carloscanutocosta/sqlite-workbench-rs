@@ -74,29 +74,29 @@ impl CreateTableDialog {
         // Header
         ui.horizontal(|ui| {
             ui.add_sized(
-                [150.0, 18.0],
+                [150.0, 24.0],
                 egui::Label::new(RichText::new(t.col_name).strong()),
             );
             ui.add_sized(
-                [90.0, 18.0],
+                [110.0, 24.0],
                 egui::Label::new(RichText::new(t.col_type).strong()),
             );
-            ui.add_sized([30.0, 18.0], egui::Label::new(RichText::new(t.pk).strong()));
-            ui.add_sized([30.0, 18.0], egui::Label::new(RichText::new(t.ai).strong()));
-            ui.add_sized([30.0, 18.0], egui::Label::new(RichText::new(t.nn).strong()));
+            ui.add_sized([30.0, 24.0], egui::Label::new(RichText::new(t.pk).strong()));
+            ui.add_sized([30.0, 24.0], egui::Label::new(RichText::new(t.ai).strong()));
+            ui.add_sized([30.0, 24.0], egui::Label::new(RichText::new(t.nn).strong()));
         });
 
         ScrollArea::vertical()
             .id_salt("col_rows")
-            .max_height(180.0)
+            .max_height(220.0)
             .show(ui, |ui| {
                 let mut to_remove = None;
                 for (i, row) in self.columns.iter_mut().enumerate() {
                     ui.horizontal(|ui| {
-                        ui.add_sized([150.0, 20.0], egui::TextEdit::singleline(&mut row.name));
+                        ui.add_sized([150.0, 24.0], egui::TextEdit::singleline(&mut row.name));
                         egui::ComboBox::from_id_salt(format!("ct_{i}"))
                             .selected_text(&row.col_type)
-                            .width(90.0)
+                            .width(110.0)
                             .show_ui(ui, |ui| {
                                 for tp in &["TEXT", "INTEGER", "REAL", "BLOB", "NUMERIC"] {
                                     ui.selectable_value(&mut row.col_type, tp.to_string(), *tp);
@@ -127,13 +127,13 @@ impl CreateTableDialog {
 
         ScrollArea::vertical()
             .id_salt("fk_rows")
-            .max_height(120.0)
+            .max_height(150.0)
             .show(ui, |ui| {
                 let mut to_remove = None;
                 for (i, fk) in self.fks.iter_mut().enumerate() {
                     ui.horizontal(|ui| {
                         ui.add_sized(
-                            [120.0, 20.0],
+                            [120.0, 24.0],
                             egui::TextEdit::singleline(&mut fk.from_col).hint_text(t.col_name),
                         );
 
@@ -144,7 +144,7 @@ impl CreateTableDialog {
                         };
                         egui::ComboBox::from_id_salt(format!("fk_tbl_{i}"))
                             .selected_text(ref_table_display)
-                            .width(120.0)
+                            .width(140.0)
                             .show_ui(ui, |ui| {
                                 for tbl in existing_tables {
                                     ui.selectable_value(&mut fk.ref_table, tbl.clone(), tbl);
@@ -152,7 +152,7 @@ impl CreateTableDialog {
                             });
 
                         ui.add_sized(
-                            [100.0, 20.0],
+                            [100.0, 24.0],
                             egui::TextEdit::singleline(&mut fk.ref_col).hint_text("id"),
                         );
                         if ui
@@ -280,6 +280,10 @@ impl EditRecordDialog {
 
 // ── ERD Window ────────────────────────────────────────────────────────────────
 
+const ERD_BOX_WIDTH: f32 = 200.0;
+const ERD_HEADER_HEIGHT: f32 = 28.0;
+const ERD_ROW_HEIGHT: f32 = 22.0;
+
 #[derive(Clone)]
 struct ErdTable {
     name: String,
@@ -308,8 +312,8 @@ impl ErdWindow {
             .into_iter()
             .enumerate()
             .map(|(i, (name, cols, fks))| {
-                let h = 30.0 + cols.len() as f32 * 20.0;
-                let w = 160.0f32;
+                let h = ERD_HEADER_HEIGHT + 6.0 + cols.len() as f32 * ERD_ROW_HEIGHT;
+                let w = ERD_BOX_WIDTH;
                 let angle = std::f32::consts::TAU * i as f32 / n as f32;
                 let x = center_x + radius * angle.cos() - w / 2.0;
                 let y = center_y + radius * angle.sin() - h / 2.0;
@@ -371,7 +375,8 @@ impl ErdWindow {
         for (i, t) in self.tables.iter().enumerate() {
             let top_left = rect.left_top() + egui::Vec2::new(t.x, t.y);
             let box_rect = egui::Rect::from_min_size(top_left, egui::Vec2::new(t.w, t.h));
-            let header_rect = egui::Rect::from_min_size(top_left, egui::Vec2::new(t.w, 25.0));
+            let header_rect =
+                egui::Rect::from_min_size(top_left, egui::Vec2::new(t.w, ERD_HEADER_HEIGHT));
 
             painter.rect_filled(box_rect, 4.0, Color32::from_rgb(50, 50, 55));
             painter.rect_stroke(
@@ -386,22 +391,27 @@ impl ErdWindow {
                 header_rect.center(),
                 egui::Align2::CENTER_CENTER,
                 &t.name,
-                egui::FontId::proportional(12.0),
+                egui::TextStyle::Body.resolve(ui.style()),
                 Color32::WHITE,
             );
 
             for (ci, col) in t.cols.iter().enumerate() {
                 painter.text(
-                    top_left + egui::Vec2::new(8.0, 38.0 + ci as f32 * 20.0),
+                    top_left
+                        + egui::Vec2::new(
+                            8.0,
+                            ERD_HEADER_HEIGHT + 14.0 + ci as f32 * ERD_ROW_HEIGHT,
+                        ),
                     egui::Align2::LEFT_CENTER,
                     col,
-                    egui::FontId::proportional(11.0),
+                    egui::TextStyle::Body.resolve(ui.style()),
                     Color32::from_rgb(200, 200, 200),
                 );
             }
 
             // Hit-test for drag
-            let interact_rect = egui::Rect::from_min_size(top_left, egui::Vec2::new(t.w, 25.0));
+            let interact_rect =
+                egui::Rect::from_min_size(top_left, egui::Vec2::new(t.w, ERD_HEADER_HEIGHT));
             let pointer = ui.input(|i| i.pointer.hover_pos());
             if let Some(pos) = pointer {
                 if interact_rect.contains(pos) && ui.input(|i| i.pointer.primary_pressed()) {

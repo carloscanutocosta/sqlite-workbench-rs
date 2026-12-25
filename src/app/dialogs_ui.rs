@@ -36,10 +36,10 @@ fn show_destructive_confirm(
     cancel_label: &str,
 ) -> Option<bool> {
     let modal = egui::Modal::new(egui::Id::unique("destructive_confirm")).show(ctx, |ui| {
-        ui.set_width(420.0);
+        ui.set_width(460.0);
         ui.label(
             RichText::new(format!("⚠ {title}"))
-                .size(18.0)
+                .heading()
                 .strong()
                 .color(Color32::from_rgb(230, 160, 40)),
         );
@@ -126,7 +126,7 @@ impl App {
             if self.create_table_dialog.is_some() {
                 egui::Window::new(title)
                     .collapsible(false)
-                    .min_width(600.0)
+                    .min_width(680.0)
                     .open(&mut open)
                     .show(ctx, |ui| {
                         if let Some(dlg) = self.create_table_dialog.as_mut() {
@@ -172,7 +172,7 @@ impl App {
             if self.edit_dialog.is_some() {
                 egui::Window::new(title)
                     .collapsible(false)
-                    .min_width(400.0)
+                    .min_width(440.0)
                     .open(&mut open)
                     .show(ctx, |ui| {
                         if let Some(dlg) = self.edit_dialog.as_mut() {
@@ -401,7 +401,7 @@ impl App {
         egui::Window::new(t.about_title)
             .collapsible(false)
             .resizable(false)
-            .fixed_size(Vec2::new(360.0, 0.0))
+            .fixed_size(Vec2::new(500.0, 0.0))
             .anchor(egui::Align2::CENTER_CENTER, [0.0, 0.0])
             .open(&mut open)
             .show(ctx, |ui| {
@@ -417,13 +417,13 @@ impl App {
                     }
                     ui.label(
                         RichText::new("SQLite Workbench")
-                            .size(22.0)
+                            .heading()
                             .strong()
                             .color(Color32::from_rgb(100, 160, 230)),
                     );
                     ui.label(
                         RichText::new(t.about_description)
-                            .size(12.0)
+                            .small()
                             .color(Color32::GRAY),
                     );
                 });
@@ -467,7 +467,7 @@ impl App {
                 ui.vertical_centered(|ui| {
                     ui.label(
                         RichText::new(t.about_copyright)
-                            .size(11.0)
+                            .small()
                             .color(Color32::GRAY),
                     );
                     ui.add_space(8.0);
