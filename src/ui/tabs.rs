@@ -42,7 +42,7 @@ impl App {
                     )
                     .clicked()
                 {
-                    self.export_data();
+                    self.choose_export_file();
                 }
             });
         });

@@ -1,15 +1,10 @@
 use crate::db::FilterConfig;
-use crate::i18n;
 
 use super::{ActiveTab, App};
 
 impl App {
     pub(crate) fn base_keywords() -> Vec<String> {
         super::SQL_KEYWORDS.iter().map(|s| s.to_string()).collect()
-    }
-
-    pub(crate) fn t(&self) -> &'static i18n::T {
-        i18n::get(&self.settings.language)
     }
 
     pub(crate) fn save_settings(&self) {
@@ -29,18 +24,6 @@ impl App {
         if let Ok(s) = serde_json::to_string_pretty(&v) {
             let _ = std::fs::write(&self.history_path, s);
         }
-    }
-
-    pub(crate) fn toast_error(&mut self, detail: &dyn std::fmt::Display) {
-        let detail = detail.to_string();
-        self.toast(i18n::fill(
-            self.t().error_with_detail,
-            &[("detail", &detail)],
-        ));
-    }
-
-    pub(crate) fn toast(&mut self, msg: impl Into<String>) {
-        self.toast = Some((msg.into(), 3.0));
     }
 
     pub(crate) fn refresh_tables(&mut self) {

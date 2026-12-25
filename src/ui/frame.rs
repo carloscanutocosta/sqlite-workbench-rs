@@ -16,6 +16,7 @@ impl eframe::App for App {
                 self.toast = None;
             }
         }
+        self.show_notices();
     }
 
     fn ui(&mut self, ui: &mut egui::Ui, _frame: &mut eframe::Frame) {
@@ -28,18 +29,18 @@ impl eframe::App for App {
             egui::MenuBar::new().config(menu_config).ui(ui, |ui| {
                 ui.menu_button(self.t().menu_file, |ui| {
                     if ui.button(self.t().new_db).clicked() {
-                        self.create_new_db();
+                        self.choose_new_database();
                         ui.close();
                     }
                     if ui.button(self.t().load_db).clicked() {
-                        self.open_db_file();
+                        self.choose_database();
                         ui.close();
                     }
                     if ui
                         .add_enabled(self.db.is_some(), egui::Button::new(self.t().import_csv))
                         .clicked()
                     {
-                        self.open_import_csv();
+                        self.choose_csv();
                         ui.close();
                     }
                     if ui

@@ -57,6 +57,7 @@ pub struct StatsState {
 }
 
 use super::integrity::AsyncIntegrity;
+use super::Notice;
 
 pub type AsyncStatsResult = Arc<Mutex<Option<Result<(Vec<(String, ColumnStats)>, i64), DbError>>>>;
 pub type AsyncTableData = Arc<Mutex<Option<Result<(Vec<String>, Vec<Vec<String>>), DbError>>>>;
@@ -123,6 +124,9 @@ pub struct App {
     pub(crate) ctx_menu_just_opened: bool,
 
     // Status
+    /// Waiting for the interface to show them.
+    pub(crate) notices: Vec<Notice>,
+    /// The message on screen and the seconds it has left; written by the interface.
     pub(crate) toast: Option<(String, f64)>,
     pub(crate) show_about: bool,
     pub(crate) about_icon: Option<egui::TextureHandle>,
@@ -136,9 +140,8 @@ pub struct App {
     pub(crate) integrity: Option<AsyncIntegrity>,
 }
 
+/// A value being asked for; the interface words the question from the action.
 pub struct InputDialog {
-    pub title: String,
-    pub label: String,
     pub value: String,
     pub action: InputAction,
 }

@@ -3,7 +3,6 @@
 use egui::{Color32, RichText};
 
 use crate::app::{App, InputAction, InputDialog};
-use crate::i18n::fill;
 
 use super::confirm::show_context_area;
 
@@ -17,8 +16,6 @@ impl App {
             let dismissed = show_context_area(ctx, "sidebar_ctx", pos, just_opened, |ui| {
                 if ui.button(self.t().rename).clicked() {
                     self.input_dialog = Some(InputDialog {
-                        title: self.t().rename.to_string(),
-                        label: fill(self.t().rename_table_prompt, &[("table", table)]),
                         value: table.clone(),
                         action: InputAction::RenameTable(table.clone()),
                     });

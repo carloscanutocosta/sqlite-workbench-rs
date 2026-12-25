@@ -10,14 +10,14 @@ impl App {
         ui.separator();
 
         if ui.button(self.t().load_db).clicked() {
-            self.open_db_file();
+            self.choose_database();
         }
 
         let db_loaded = self.db.is_some();
 
         ui.add_enabled_ui(db_loaded, |ui| {
             if ui.button(self.t().import_csv).clicked() {
-                self.open_import_csv();
+                self.choose_csv();
             }
             if ui.button(self.t().new_table).clicked() {
                 self.open_create_table_dialog();
